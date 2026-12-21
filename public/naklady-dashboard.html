@@ -50,10 +50,6 @@ a{text-decoration:none;color:inherit}
 .float-btn:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
 .float-wa{background:#25D366}.float-ph{background:var(--gold)}
 
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
-.reveal.visible{opacity:1;transform:none}
-.reveal-d1{transition-delay:0.1s}.reveal-d2{transition-delay:0.2s}
 
 /* HERO */
 .hero-dash{
@@ -147,7 +143,6 @@ a{text-decoration:none;color:inherit}
 .mockup-carousel:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:20px}
 @media (prefers-reduced-motion: reduce) {
   .mockup-track{transition:none}
-  .reveal{transition:none;opacity:1;transform:none}
   .mockup-slide{transition:none!important}
   .mockup-bar-fill,.mockup-anim{transition:none!important;animation:none!important}
 }
@@ -325,7 +320,7 @@ a{text-decoration:none;color:inherit}
   <div class="mockup-eyebrow-row reveal">
     <p data-i18n="mockup_eyebrow">👆 Prezrite si appku naživo — prepínajte medzi náhľadmi</p>
   </div>
-  <div class="mockup-carousel reveal reveal-d1" role="region" aria-roledescription="karusel" aria-label="Ukážky appky Náklady Dashboard" tabindex="0">
+  <div class="mockup-carousel reveal" role="region" aria-roledescription="karusel" aria-label="Ukážky appky Náklady Dashboard" tabindex="0">
     <div class="mockup-viewport">
       <div class="mockup-track" id="mockupTrack">
 
@@ -519,32 +514,32 @@ a{text-decoration:none;color:inherit}
       <p class="section-p" data-i18n="feat_p">Postavená presne na mieru pre jarmočný predaj na dvoch stánkoch — ale rovnaký princíp funguje pre akýkoľvek malý biznis, ktorý si vedie náklady ručne.</p>
     </div>
     <div class="features-grid">
-      <div class="feature-card reveal reveal-d1">
+      <div class="feature-card reveal">
         <div class="feature-icon">📈</div>
         <h3 data-i18n="f1_title">Prehľad v reálnom čase</h3>
         <p data-i18n="f1_text">Príjmy, náklady a zisk za týždeň, mesiac či kvartál — s grafmi podľa kategórie a stánku, na jeden pohľad.</p>
       </div>
-      <div class="feature-card reveal reveal-d2">
+      <div class="feature-card reveal">
         <div class="feature-icon">📸</div>
         <h3 data-i18n="f2_title">Náklad jedným odfotením</h3>
         <p data-i18n="f2_text">Vyfoťte účtenku mobilom, doplňte sumu a kategóriu — hotovo. Žiadne prepisovanie do tabuliek.</p>
       </div>
-      <div class="feature-card reveal reveal-d1">
+      <div class="feature-card reveal">
         <div class="feature-icon">📩</div>
         <h3 data-i18n="f3_title">Faktúry rovno z e-mailu</h3>
         <p data-i18n="f3_text">Appka má vlastnú prijímaciu adresu — faktúry sa spracujú automaticky a suma sa skúsi vytiahnuť sama.</p>
       </div>
-      <div class="feature-card reveal reveal-d2">
+      <div class="feature-card reveal">
         <div class="feature-icon">📦</div>
         <h3 data-i18n="f4_title">Sklad tovaru</h3>
         <p data-i18n="f4_text">Spoločný sklad pre viacero predajných miest — nákupná/predajná cena a marža sa počítajú automaticky.</p>
       </div>
-      <div class="feature-card reveal reveal-d1">
+      <div class="feature-card reveal">
         <div class="feature-icon">🧾</div>
         <h3 data-i18n="f5_title">Mzdy brigádnikov</h3>
         <p data-i18n="f5_text">Hodinová sadzba a odpracované hodiny → automatický prepočet hrubej/čistej mzdy, odvodov a ceny práce.</p>
       </div>
-      <div class="feature-card reveal reveal-d2">
+      <div class="feature-card reveal">
         <div class="feature-icon">⚙️</div>
         <h3 data-i18n="f6_title">Vlastné kategórie a stánky</h3>
         <p data-i18n="f6_text">Nastavenia sa prispôsobia štruktúre vášho biznisu — nie vy appke, ale appka vám.</p>
@@ -746,10 +741,6 @@ function setLang(lang){
   });
 })();
 
-const obs = new IntersectionObserver(entries => entries.forEach(e => {
-  if (e.isIntersecting) e.target.classList.add('visible');
-}), {threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
 /* ─── MOCKUP CAROUSEL ─────────────────────────────── */
 (function () {

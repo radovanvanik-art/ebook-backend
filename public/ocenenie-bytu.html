@@ -1322,6 +1322,7 @@ function goToStep2() {
 
 function showResult(mid, low, high, pm2, locData, type, area) {
   document.getElementById("resultPrice").textContent = formatEur(mid);
+  if (window.moCount) moCount(document.getElementById("resultPrice"), 1600);
   document.getElementById("resultRange").textContent = `${t("range_prefix")} ${formatEur(low)} – ${formatEur(high)}`;
   document.getElementById("statPriceM2").textContent = `${pm2.toLocaleString("sk")}`;
   document.getElementById("statDays").textContent = locData.avgDays;

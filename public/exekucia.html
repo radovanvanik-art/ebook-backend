@@ -51,9 +51,6 @@ a{text-decoration:none;color:inherit}
 .float-wa{background:#25D366}.float-ph{background:var(--gold)}
 .float-tip{position:absolute;right:62px;background:var(--dark);color:rgba(255,255,255,0.82);font-size:0.73rem;font-weight:500;padding:0.28rem 0.65rem;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s;font-family:inherit}
 .float-btn:hover .float-tip{opacity:1}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
-.reveal.visible{opacity:1;transform:none}
-.reveal-d1{transition-delay:0.1s}.reveal-d2{transition-delay:0.2s}
 html, body { overscroll-behavior-x: none; }
 body { touch-action: pan-y pinch-zoom; }
 </style>
@@ -390,40 +387,40 @@ body { touch-action: pan-y pinch-zoom; }
         </div>
       </div>
 
-      <div class="for-who-box reveal reveal-d1">
+      <div class="for-who-box reveal">
         <p class="section-eyebrow" data-i18n="for_who_eyebrow">Pre koho je táto e-kniha</p>
         <p data-i18n="for_who_p">Pre každého, komu hrozí strata nehnuteľnosti a potrebuje konať rýchlo.</p>
       </div>
     </div>
 
     <!-- RIGHT: CHAPTERS -->
-    <div class="reveal reveal-d2">
+    <div class="reveal">
       <p class="section-eyebrow" data-i18n="chapters_eyebrow">Čo sa dozviete</p>
       <h2 class="section-h2" data-i18n="chapters_h2">Obsah e-knihy</h2>
       <p class="section-p" data-i18n="chapters_p">Konkrétne témy, žiadna zbytočná teória.</p>
       <div class="chapters-list">
         
-      <div class="chapter-item reveal" style="animation-delay:0.0s">
+      <div class="chapter-item reveal">
         <div class="chapter-num">01</div>
         <div class="chapter-text" data-i18n="ch1">Ako funguje exekúcia</div>
       </div>
-      <div class="chapter-item reveal" style="animation-delay:0.08s">
+      <div class="chapter-item reveal">
         <div class="chapter-num">02</div>
         <div class="chapter-text" data-i18n="ch2">Vaše práva voči exekútorovi</div>
       </div>
-      <div class="chapter-item reveal" style="animation-delay:0.16s">
+      <div class="chapter-item reveal">
         <div class="chapter-num">03</div>
         <div class="chapter-text" data-i18n="ch3">Komunikácia s veriteľmi</div>
       </div>
-      <div class="chapter-item reveal" style="animation-delay:0.24s">
+      <div class="chapter-item reveal">
         <div class="chapter-num">04</div>
         <div class="chapter-text" data-i18n="ch4">Splátkový kalendár</div>
       </div>
-      <div class="chapter-item reveal" style="animation-delay:0.32s">
+      <div class="chapter-item reveal">
         <div class="chapter-num">05</div>
         <div class="chapter-text" data-i18n="ch5">Dobrovoľný predaj pred dražbou</div>
       </div>
-      <div class="chapter-item reveal" style="animation-delay:0.4s">
+      <div class="chapter-item reveal">
         <div class="chapter-num">06</div>
         <div class="chapter-text" data-i18n="ch6">Čo robiť po predaji</div>
       </div>
@@ -439,7 +436,7 @@ body { touch-action: pan-y pinch-zoom; }
     <h2 class="section-h2" style="color:white" data-i18n="other_books_h2">Ďalšie situácie, ktoré riešim</h2>
     <div class="other-books-grid">
       
-      <a href="/prvy-byt" class="other-book">
+      <a href="/prvy-byt" class="other-book reveal">
         <span class="other-book-ico">✨</span>
         <div>
           <div class="other-book-tag" data-i18n="ob_prv_tag">Prvá kúpa · Nový začiatok</div>
@@ -448,7 +445,7 @@ body { touch-action: pan-y pinch-zoom; }
         </div>
         <svg class="other-book-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
-      <a href="/dedicstvo" class="other-book">
+      <a href="/dedicstvo" class="other-book reveal">
         <span class="other-book-ico">📜</span>
         <div>
           <div class="other-book-tag" data-i18n="ob_ded_tag">Dedičstvo · Zmätok, papierovačky</div>
@@ -457,7 +454,7 @@ body { touch-action: pan-y pinch-zoom; }
         </div>
         <svg class="other-book-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
-      <a href="/rozvod" class="other-book">
+      <a href="/rozvod" class="other-book reveal">
         <span class="other-book-ico">⚖️</span>
         <div>
           <div class="other-book-tag" data-i18n="ob_roz_tag">Rozvod · Bolesť, nový začiatok</div>
@@ -466,7 +463,7 @@ body { touch-action: pan-y pinch-zoom; }
         </div>
         <svg class="other-book-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
-      <a href="/retazovy-obchod" class="other-book">
+      <a href="/retazovy-obchod" class="other-book reveal">
         <span class="other-book-ico">🔗</span>
         <div>
           <div class="other-book-tag" data-i18n="ob_ret_tag">Predaj + kúpa · Koordinácia</div>
@@ -620,8 +617,6 @@ async function handleDownload() {
 document.getElementById('email-input').addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); handleDownload(); }
 });
-const obs = new IntersectionObserver(entries => entries.forEach(e => {if(e.isIntersecting) e.target.classList.add('visible')}), {threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 </script>
 </body>
 </html>

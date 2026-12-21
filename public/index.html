@@ -232,9 +232,6 @@
     .float-tip { position: absolute; right: 62px; padding: 0.35rem 0.7rem; border-radius: 6px; background: #0d0d0d; border: 1px solid rgba(200,133,31,0.4); font-size: 0.8rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .float-btn:hover .float-tip, .float-btn:focus-visible .float-tip { opacity: 1; }
 
-    /* ── Odkrývanie pri scrollovaní (trieda .hidden sa pridáva až v JS) ── */
-    .reveal { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.3,1); }
-    .reveal.hidden { opacity: 0; transform: translateY(24px); }
 
     @media (max-width: 1000px) {
       .hero-photo { height: min(70%, 34rem); right: -9rem; bottom: auto; top: 0; opacity: 0.55; }
@@ -303,13 +300,13 @@
     </div>
     <img class="hero-photo" src="/radovan-hero.webp" alt="Radovan Vaník" width="760" height="775" decoding="async" fetchpriority="high"/>
     <div class="paths">
-      <a href="#realitny-trh" id="path-reality" class="path path--reality">
+      <a href="#realitny-trh" id="path-reality" class="path reveal path--reality">
         <span class="path-ico"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg></span>
         <span class="path-title" data-i18n="path1_title">Realitný trh</span>
         <span class="path-hook" data-i18n="path1_hook">Kupujete prvý byt? Dedíte? Riešite exekúciu či rozvod? Pomôžem vám s 5 e-knihami zdarma, hypotekárnou kalkulačkou a bezplatným ocenením nehnuteľnosti — než urobíte krok, ktorý sa dá len ťažko vrátiť.</span>
         <span class="path-cta"><span data-i18n="path1_cta">Preskúmať realitný trh</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
-      <a href="/projekty" class="path path--tech">
+      <a href="/projekty" class="path reveal path--tech">
         <span class="path-ico"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></span>
         <span class="path-title" data-i18n="path2_title">IT projekty</span>
         <span class="path-hook" data-i18n="path2_hook">Popri realitách si programujem appky, dashboardy a weby — od festivalového jarmoku s horúcim vínom až po firmu na betónové ploty.</span>
@@ -702,15 +699,6 @@
   (function () {
     const saved = (location.pathname.match(/^\/(en|ua|de)(?:\/|$)/)||[])[1] || localStorage.getItem('lang') || 'sk';
     if (saved !== 'sk') setLang(saved);
-  })();
-
-  /* ─── ODKRÝVANIE PRI SCROLLOVANÍ ─── */
-  (function () {
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.remove('hidden'); io.unobserve(e.target); }
-    }), { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => { el.classList.add('hidden'); io.observe(el); });
   })();
 
   /* ─── „Realitný trh" odkryje obsah pod úvodom; odkazy ako /#books tiež ─── */
