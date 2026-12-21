@@ -12,6 +12,9 @@
   .floats { view-transition-name: site-floats; }
   .book-3d { view-transition-name: kniha; }
   ::view-transition-group(site-header), ::view-transition-group(site-floats) { z-index: 10; }
+  /* hlavička a tlačidlá stoja; bez prelínania, ktoré by ich na okamih zosvetlilo */
+  ::view-transition-old(site-header), ::view-transition-old(site-floats) { display: none; }
+  ::view-transition-new(site-header), ::view-transition-new(site-floats) { animation: none; }
   ::view-transition-group(kniha) { z-index: 5; animation-duration: .75s; animation-timing-function: cubic-bezier(.6, 0, .1, 1); }
   ::view-transition-old(kniha), ::view-transition-new(kniha) { height: 100%; width: 100%; }
   ::view-transition-old(root) { animation: mo-page-out .2s ease-in both; }
