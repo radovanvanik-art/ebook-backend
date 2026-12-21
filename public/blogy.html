@@ -24,21 +24,13 @@
   <meta property="og:locale" content="sk_SK" />
 
   <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4R17WCR42"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-X4R17WCR42');
+    gtag('config', 'G-X4R17WCR42');window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-X4R17WCR42';s.async=true;document.head.appendChild(s);});
   </script>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://flagcdn.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" /></noscript>
 
   <style>
     html, body { width: 100%; max-width: 100%; overflow-x: clip; }
@@ -755,25 +747,12 @@
       transition: left 0.7s ease;
     }
 
-    /* ── FEATURED CARD PULSE GLOW ── */
-    @keyframes featured-pulse {
-      0%, 100% {
-        box-shadow:
-          0 3px 6px  rgba(0,0,0,0.38),
-          0 18px 52px rgba(0,0,0,0.55),
-          inset 0 0 0 1px rgba(170,130,50,0.14),
-          0 0 0px rgba(200,133,31,0);
-      }
-      50% {
-        box-shadow:
-          0 3px 6px  rgba(0,0,0,0.38),
-          0 18px 52px rgba(0,0,0,0.55),
-          inset 0 0 0 1px rgba(200,133,31,0.38),
-          0 0 48px rgba(200,133,31,0.18);
-      }
-    }
-    .featured-card { animation: featured-pulse 4.5s ease-in-out infinite; }
-    .featured-card:hover { animation: none; }
+    /* ── FEATURED CARD PULSE GLOW ── hýbe sa len priehľadnosť, tieň sa neprekresľuje ── */
+    @keyframes featured-pulse { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+    .featured-wrap { position: relative; margin-bottom: 4rem; }
+    .featured-wrap .featured-card { margin-bottom: 0; }
+    .featured-wrap::before { content: ''; position: absolute; inset: 0; border-radius: 20px; pointer-events: none; box-shadow: 0 0 48px rgba(200,133,31,0.18); animation: featured-pulse 4.5s ease-in-out infinite; }
+    .featured-wrap[hidden] { display: none; }
 
     /* ── FLOAT BUTTONS ── */
     .floats { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 190; display: flex; flex-direction: column; gap: 0.65rem; align-items: flex-end; }
@@ -894,6 +873,7 @@
     <div class="blog-container">
 
       <!-- FEATURED -->
+      <div class="featured-wrap">
       <a href="/retazovy-obchod" class="featured-card reveal" data-category="predaj">
         <div class="featured-thumb">
           <div class="featured-thumb-placeholder tp-retazovy">
@@ -941,6 +921,7 @@
           <span class="featured-read-more" data-i18n="feat_cta">Stiahnuť celú e-knihu <span>→</span></span>
         </div>
       </a>
+      </div>
 
       <!-- BLOG GRID -->
       <div class="blog-grid" id="blogGrid">
@@ -1324,9 +1305,9 @@
     // Featured card
     const featured = document.querySelector('.featured-card');
     if (category === 'all' || featured.dataset.category === category) {
-      featured.style.display = '';
+      featured.parentNode.hidden = false;
     } else {
-      featured.style.display = 'none';
+      featured.parentNode.hidden = true;
     }
 
     // Grid cards
@@ -1407,7 +1388,6 @@
         isDust
           ? 'background:radial-gradient(circle,rgba(' + hue + ',0.92) 0%,transparent 100%)'
           : 'background:radial-gradient(circle,rgba(' + hue + ',1.0) 0%,rgba(200,90,10,0.55) 65%,transparent 100%)',
-        'filter:blur(' + (isDust ? (size>1.2?0.8:0.3) : (size>3?1.2:0.6)) + 'px)',
         'animation:' + (isDust?'dust-rise':'ember-rise') + ' ' + dur + 'ms ' + delay + 'ms ' + (isDust?'ease-in':'linear') + ' forwards',
       ].join(';');
 
@@ -1423,47 +1403,53 @@
       }, dur + delay + 200);
     }
 
-    // ── Myš / dotyk odpudzuje iskry aj prach (X + Y) ── pokrýva celú stránku ──
+    // ── Myš / dotyk odpudzuje iskry aj prach (najviac raz za snímku, najprv čítanie, potom zápis) ──
     const RADIUS = 150, FORCE = 85, FORCE_Y = 40;
-    function applyWind(mx, my) {
-      active.forEach(entry => {
-        const r  = entry.el.getBoundingClientRect();
-        const ex = r.left + r.width  * 0.5;
-        const ey = r.top  + r.height * 0.5;
-        const dx = ex - mx, dy = ey - my;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < RADIUS && dist > 0) {
-          const factor = (1 - dist / RADIUS);
-          const pushX  = (dx / dist) * factor * FORCE;
-          const pushY  = (dy / dist) * factor * FORCE_Y;
-          entry.el.style.transform = 'translate(' + (entry.baseX + pushX) + 'px,' + pushY + 'px)';
-        } else {
-          entry.el.style.transform = 'translateX(' + entry.baseX + 'px)';
-        }
+    let mx = 0, my = 0, queued = false;
+    function applyWind() {
+      queued = false;
+      const rects = active.map(entry => entry.el.firstChild.getBoundingClientRect());
+      active.forEach((entry, i) => {
+        const dx = rects[i].left - mx, dy = rects[i].top - my;
+        const dist = Math.hypot(dx, dy);
+        const near = dist < RADIUS && dist > 0;
+        if (!near && !entry.pushed) return;
+        entry.pushed = near;
+        const f = near ? 1 - dist / RADIUS : 0;
+        entry.el.style.transform = near
+          ? 'translate(' + (entry.baseX + dx / dist * f * FORCE) + 'px,' + (dy / dist * f * FORCE_Y) + 'px)'
+          : 'translateX(' + entry.baseX + 'px)';
       });
     }
-    window.addEventListener('mousemove', e => applyWind(e.clientX, e.clientY));
-    window.addEventListener('touchmove', e => {
-      if (e.touches.length > 0) applyWind(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
+    function wind(x, y) {
+      mx = x; my = y;
+      if (!queued && running) { queued = true; requestAnimationFrame(applyWind); }
+    }
+    window.addEventListener('pointermove', e => wind(e.clientX, e.clientY), { passive: true });
+    window.addEventListener('touchmove', e => { if (e.touches.length) wind(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
 
-    // Initial burst - znížené na mobile
-    const burstEmbers = isMobile ? 10 : 28;
-    const burstDust   = isMobile ? 16 : 45;
-    for (let i=0; i<burstEmbers; i++) setTimeout(() => makeParticle(false), i*(isMobile?200:120));
-    for (let i=0; i<burstDust;   i++) setTimeout(() => makeParticle(true),  i*(isMobile?140:80)+60);
-    // Steady stream - pomalší na mobile
-    let iv1 = setInterval(() => makeParticle(false), isMobile ? 600  : 220);
-    let iv2 = setInterval(() => makeParticle(true),  isMobile ? 380  : 130);
-    let iv3 = setInterval(() => makeParticle(false), isMobile ? 900  : 350);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { clearInterval(iv1); clearInterval(iv2); clearInterval(iv3); }
-      else {
-        iv1 = setInterval(() => makeParticle(false), 220);
-        iv2 = setInterval(() => makeParticle(true),  130);
-        iv3 = setInterval(() => makeParticle(false), 350);
+    // Častice vznikajú, len keď je ich časť stránky na obrazovke a karta prehliadača aktívna.
+    let running = false, onScreen = false, timers = [];
+    const rates = isMobile ? [[false, 900], [true, 700]] : [[false, 260], [true, 200]];
+    function update() {
+      const want = onScreen && !document.hidden;
+      if (want === running) return;
+      running = want;
+      timers.forEach(clearInterval);
+      timers = want ? rates.map(([dust, ms]) => setInterval(() => makeParticle(dust), ms)) : [];
+      canvas.style.visibility = want ? '' : 'hidden';
+    }
+    let first = true;
+    new IntersectionObserver(entries => {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      if (onScreen && first) {
+        first = false;
+        for (let i = 0; i < (isMobile ? 8 : 24); i++) setTimeout(() => makeParticle(false), i * 120);
+        for (let i = 0; i < (isMobile ? 10 : 36); i++) setTimeout(() => makeParticle(true), i * 100 + 60);
       }
-    });
+      update();
+    }).observe(emberSection);
+    document.addEventListener('visibilitychange', update);
   })();
 </script>
 

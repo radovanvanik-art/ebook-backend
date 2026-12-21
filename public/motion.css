@@ -35,6 +35,7 @@
 
   /* ── Nadpis stránky sa odkryje zľava doprava ── */
   h1 { -webkit-mask-clip: no-clip; mask-clip: no-clip; animation: mo-ink 1.3s .1s cubic-bezier(.3, .6, .2, 1) backwards; }
+  .mo .reveal h1 ~ p { animation: none; }
   @keyframes mo-ink {
     from { -webkit-mask: linear-gradient(100deg, #000 40%, transparent 60%) 100% 0 / 300% 100%; mask: linear-gradient(100deg, #000 40%, transparent 60%) 100% 0 / 300% 100%; }
     to { -webkit-mask: linear-gradient(100deg, #000 40%, transparent 60%) 0 0 / 300% 100%; mask: linear-gradient(100deg, #000 40%, transparent 60%) 0 0 / 300% 100%; }
@@ -44,7 +45,7 @@
   /* ── Odkrývanie pri scrollovaní; triedu .in pridáva motion.js ── */
   .mo .reveal:not(.in) { opacity: 0; }
   .mo .reveal.in { animation: mo-rise .9s calc(var(--i, 0) * 80ms) var(--mo-out) backwards; }
-  @keyframes mo-rise { from { opacity: 0; translate: 0 34px; } }
+  @keyframes mo-rise { from { opacity: 0; translate: 0 24px; } }
 
   /* Fotky sa odkryjú ako opona */
   .mo .about-photo.in, .mo .photo-frame { animation: mo-curtain 1.2s var(--mo-out) backwards; }
@@ -93,8 +94,9 @@
     @keyframes mo-photo { to { translate: 0 70px; scale: 1.05; } }
 
     @media (min-width: 761px) {
-      .about { animation: mo-land linear both; animation-timeline: view(); }
-      @keyframes mo-land { from { background-position: 58% 0%; } to { background-position: 58% 75%; } }
+      .about { isolation: isolate; overflow: clip; background-image: none; view-timeline: --about; }
+      .about::after { content: ''; position: absolute; z-index: -1; inset: -80px 0; background: url('/liptov.webp') 58% 30% / cover no-repeat; animation: mo-land linear both; animation-timeline: --about; }
+      @keyframes mo-land { from { translate: 0 -70px; } to { translate: 0 70px; } }
     }
 
     /* na mobile sa obálky pri ťahaní prstom natáčajú */

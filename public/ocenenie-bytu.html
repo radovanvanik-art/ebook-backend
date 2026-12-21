@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-<link rel="preconnect" href="https://flagcdn.com">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ocenenie nehnuteľnosti | Radovan Vaník</title>
@@ -21,9 +20,6 @@
 <meta name="twitter:title" content="Bezplatné ocenenie nehnuteľnosti | Radovan Vaník"/>
 <meta name="twitter:description" content="Zistite trhovú hodnotu vášho bytu, domu alebo pozemku v Ružomberku a okolí do 24 hodín."/>
 <meta name="twitter:image" content="https://www.radovanvanik.com/og-image.jpg"/>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/></noscript>
 <style>
   :root {
     --gold: #C9A84C;
@@ -644,11 +640,12 @@
   @media (max-width: 600px) {
     .hero { padding: calc(var(--sh-h, 60px) + 32px) 0 28px; }
     .card { padding: 20px 16px; }
-    .form-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: minmax(0, 1fr); }
     .form-group.span-2 { grid-column: span 1; }
     .type-grid { grid-template-columns: repeat(3, 1fr); }
     .condition-grid { grid-template-columns: repeat(2, 1fr); }
-    .rooms-grid { gap: 6px; }
+    .rooms-grid { gap: 6px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .room-btn { padding-inline: 2px; }
     .result-stats { grid-template-columns: 1fr 1fr; }
     .form-row { grid-template-columns: 1fr; }
     .step-line { width: 28px; }
@@ -657,6 +654,7 @@
     .card-title { font-size: 19px; }
     .hero h1 { font-size: clamp(28px, 8vw, 48px); }
   }
+  @media (max-width: 360px) { .rooms-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
   /* Location type toggle */
   .loc-toggle {

@@ -66,13 +66,7 @@
     });
   </script>
 
-  <!-- Fonts – non-blocking (fixes render-blocking warning) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://flagcdn.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IM+Fell+DW+Pica+SC&family=Cormorant+Upright:wght@300&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IM+Fell+DW+Pica+SC&family=Cormorant+Upright:wght@300&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" /></noscript>
+<link rel="preconnect" href="https://images.unsplash.com">
 
   <style>
     /* Hlavička, pätička a spoločné správanie sú v /site.css */
@@ -249,7 +243,7 @@
       .hero-photo { position: relative; top: auto; right: auto; align-self: center; height: auto; width: min(100%, 23rem); opacity: 1; margin: -1rem 0 -8.5rem; }
       .hero-in { gap: 1.5rem; justify-content: flex-start; }
       .paths { grid-template-columns: 1fr; gap: 0.8rem; }
-      .path { column-gap: 1rem; }
+      .path { column-gap: 1rem; background: rgba(10,10,10,0.93); -webkit-backdrop-filter: none; backdrop-filter: none; }
       .path-ico { width: 44px; height: 44px; grid-row: 1; }
       .path-title { align-self: center; }
       .path-hook, .path-cta { grid-column: 1 / -1; }
@@ -708,7 +702,14 @@
       wrap.classList.add('is-visible');
       target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
     }
-    document.getElementById('path-reality').addEventListener('click', e => {
+    // Fotky skrytej časti stiahneme, až keď na kartu ukáže myš alebo prst.
+    const card = document.getElementById('path-reality');
+    const warm = () => {
+      new Image().src = '/radovan.webp';
+      new Image().src = matchMedia('(max-width: 760px)').matches ? '/liptov-home-mobile.webp' : '/liptov.webp';
+    };
+    card.addEventListener('pointerenter', warm, { once: true });
+    card.addEventListener('click', e => {
       e.preventDefault();
       history.replaceState(null, '', '#realitny-trh');
       show(wrap, true);
