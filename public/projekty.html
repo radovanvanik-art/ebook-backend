@@ -51,11 +51,6 @@ a{text-decoration:none;color:inherit}
 .float-tip{position:absolute;right:62px;background:var(--dark);color:rgba(255,255,255,0.85);font-size:0.73rem;font-weight:500;padding:0.28rem 0.65rem;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s}
 .float-btn:hover .float-tip{opacity:1}
 
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
-.reveal.visible{opacity:1;transform:none}
-.reveal-d1{transition-delay:0.1s}.reveal-d2{transition-delay:0.2s}.reveal-d3{transition-delay:0.3s}
-@media (prefers-reduced-motion: reduce) { .reveal{transition:none;opacity:1;transform:none} }
 
 /* ── HERO ── */
 .hero-projects{
@@ -184,7 +179,7 @@ a{text-decoration:none;color:inherit}
 <section class="projects-section">
   <div class="projects-grid">
 
-    <div class="project-card project-card--wine reveal reveal-d1">
+    <div class="project-card project-card--wine reveal">
       <div class="project-card-top">
         <span class="project-card-icowrap">🍷</span>
         <span class="project-card-badge project-card-badge--live" data-i18n="badge_live">Naživo</span>
@@ -197,7 +192,7 @@ a{text-decoration:none;color:inherit}
       </a>
     </div>
 
-    <div class="project-card project-card--tech reveal reveal-d2">
+    <div class="project-card project-card--tech reveal">
       <div class="project-card-top">
         <span class="project-card-icowrap">📊</span>
         <span class="project-card-badge project-card-badge--preview" data-i18n="badge_preview">Ukážka appky</span>
@@ -210,7 +205,7 @@ a{text-decoration:none;color:inherit}
       </a>
     </div>
 
-    <div class="project-card project-card--brick reveal reveal-d1">
+    <div class="project-card project-card--brick reveal">
       <div class="project-card-top">
         <span class="project-card-icowrap">🧱</span>
         <span class="project-card-badge project-card-badge--live" data-i18n="badge_live">Naživo</span>
@@ -223,7 +218,7 @@ a{text-decoration:none;color:inherit}
       </a>
     </div>
 
-    <div class="project-card project-card--teal reveal reveal-d2">
+    <div class="project-card project-card--teal reveal">
       <div class="project-card-top">
         <span class="project-card-icowrap">🏔️</span>
         <span class="project-card-badge project-card-badge--live" data-i18n="badge_live">Naživo</span>
@@ -236,7 +231,7 @@ a{text-decoration:none;color:inherit}
       </a>
     </div>
 
-    <div class="project-card project-card--violet reveal reveal-d1">
+    <div class="project-card project-card--violet reveal">
       <div class="project-card-top">
         <span class="project-card-icowrap">🏠</span>
         <span class="project-card-badge project-card-badge--live" data-i18n="badge_live">Naživo</span>
@@ -393,10 +388,6 @@ function setLang(lang){
   });
 })();
 
-const obs = new IntersectionObserver(entries => entries.forEach(e => {
-  if (e.isIntersecting) e.target.classList.add('visible');
-}), {threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 </script>
 </body>
 </html>

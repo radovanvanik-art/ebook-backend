@@ -683,9 +683,6 @@
       .btn-gold { justify-content: center; width: 100%; }
     }
 
-    /* ── SCROLL REVEAL ── */
-    .reveal { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.hidden { opacity: 0; transform: translateY(28px); }
 
     /* ── HERO H1 SHIMMER ── */
     @keyframes h1-shimmer {
@@ -1310,6 +1307,16 @@
 
 // ── CATEGORY FILTER ──────────────────────────────────
   function filterPosts(category, btn) {
+    const still = !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Po prvom odkrytí už karty riadi iba tento prechod.
+    document.querySelectorAll('.featured-card, .blog-card').forEach(c => c.classList.remove('reveal', 'in'));
+    if (still) { applyFilter(category, btn); return; }
+    const root = document.documentElement;
+    root.classList.add('mo-filter');
+    document.startViewTransition(() => applyFilter(category, btn)).finished.finally(() => root.classList.remove('mo-filter'));
+  }
+
+  function applyFilter(category, btn) {
     // Update buttons
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -1361,15 +1368,6 @@
       errEl.style.display = 'block';
     }
   }
-
-  // ── SCROLL REVEAL ────────────────────────────────────
-  const reveals = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.remove('hidden'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => { el.classList.add('hidden'); io.observe(el); });
 
   // ── FLOATING EMBER PARTICLES ─────────────────────────
   (function spawnEmbers() {

@@ -1,0 +1,114 @@
+/* Animácie pre celý web. Pohyb je len v bloku "no-preference", takže kto má v zariadení
+   zapnuté obmedzenie pohybu, vidí stránku hneď a bez animácií.
+   Používame samostatné vlastnosti translate/rotate/scale, aby sa nebili s transform pri :hover. */
+.mo-glow { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --mo-out: cubic-bezier(.16, 1, .3, 1); }
+
+  /* ── Prechod medzi stránkami (Chrome, Edge, Safari 18.2+; inde bežné načítanie) ── */
+  @view-transition { navigation: auto; }
+  .sh { view-transition-name: site-header; }
+  .floats { view-transition-name: site-floats; }
+  .book-3d { view-transition-name: kniha; }
+  ::view-transition-group(site-header), ::view-transition-group(site-floats) { z-index: 10; }
+  ::view-transition-group(kniha) { z-index: 5; animation-duration: .75s; animation-timing-function: cubic-bezier(.6, 0, .1, 1); }
+  ::view-transition-old(kniha), ::view-transition-new(kniha) { height: 100%; width: 100%; }
+  ::view-transition-old(root) { animation: mo-page-out .2s ease-in both; }
+  ::view-transition-new(root) { animation: mo-page-in .5s var(--mo-out) both; }
+  @keyframes mo-page-out { to { opacity: 0; } }
+  @keyframes mo-page-in { from { opacity: 0; translate: 0 18px; } }
+
+  /* Filter na /blogy: karty sa presunú na nové miesto, zvyšok stránky stojí. */
+  .mo-filter::view-transition-old(root), .mo-filter::view-transition-new(root) { animation: none; }
+  .mo-filter::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--mo-out); }
+  .mo-filter .featured-card { view-transition-name: clanok-0; }
+  .mo-filter .blog-card:nth-child(1) { view-transition-name: clanok-1; }
+  .mo-filter .blog-card:nth-child(2) { view-transition-name: clanok-2; }
+  .mo-filter .blog-card:nth-child(3) { view-transition-name: clanok-3; }
+  .mo-filter .blog-card:nth-child(4) { view-transition-name: clanok-4; }
+  .mo-filter .blog-card:nth-child(5) { view-transition-name: clanok-5; }
+  .mo-filter .blog-card:nth-child(6) { view-transition-name: clanok-6; }
+
+  /* ── Nadpis stránky sa odkryje zľava doprava ── */
+  h1 { -webkit-mask-clip: no-clip; mask-clip: no-clip; animation: mo-ink 1.3s .1s cubic-bezier(.3, .6, .2, 1) backwards; }
+  @keyframes mo-ink {
+    from { -webkit-mask: linear-gradient(100deg, #000 40%, transparent 60%) 100% 0 / 300% 100%; mask: linear-gradient(100deg, #000 40%, transparent 60%) 100% 0 / 300% 100%; }
+    to { -webkit-mask: linear-gradient(100deg, #000 40%, transparent 60%) 0 0 / 300% 100%; mask: linear-gradient(100deg, #000 40%, transparent 60%) 0 0 / 300% 100%; }
+  }
+  .hero-who, h1 ~ p { animation: mo-rise .9s .25s var(--mo-out) backwards; }
+
+  /* ── Odkrývanie pri scrollovaní; triedu .in pridáva motion.js ── */
+  .mo .reveal:not(.in) { opacity: 0; }
+  .mo .reveal.in { animation: mo-rise .9s calc(var(--i, 0) * 80ms) var(--mo-out) backwards; }
+  @keyframes mo-rise { from { opacity: 0; translate: 0 34px; } }
+
+  /* Fotky sa odkryjú ako opona */
+  .mo .about-photo.in, .mo .photo-frame { animation: mo-curtain 1.2s var(--mo-out) backwards; }
+  .mo .about-photo.in img, .mo .photo-frame img { animation: mo-zoom 1.6s var(--mo-out) backwards; }
+  @keyframes mo-curtain { from { clip-path: inset(100% 0 0 0 round 16px); } to { clip-path: inset(0 0 0 0 round 16px); } }
+  @keyframes mo-zoom { from { scale: 1.25; } }
+
+  /* Knihy sa otočia chrbtom von a zaradia sa na policu */
+  .shelf li { perspective: 900px; }
+  .mo .shelf.in { animation: none; }
+  .mo .shelf.in .cover { animation: mo-book 1.1s calc(var(--n, 0) * 90ms) var(--mo-out) backwards; transform-origin: left center; }
+  .shelf li:nth-child(2) { --n: 1; } .shelf li:nth-child(3) { --n: 2; } .shelf li:nth-child(4) { --n: 3; } .shelf li:nth-child(5) { --n: 4; }
+  .bc-book-wrap { perspective: 900px; }
+  .mo .bc-card.in .bc-front { animation: mo-book 1.2s calc(var(--i, 0) * 80ms + .15s) var(--mo-out) backwards; transform-origin: left center; }
+  .mo:not(.mo-vt) .book-3d { animation: mo-book 1.2s .2s var(--mo-out) backwards; }
+  .book-visual { perspective: 900px; }
+  @keyframes mo-book { from { opacity: 0; rotate: y -80deg; } }
+
+  /* ── Mobilné menu ── */
+  .sh-menu:not([hidden]) { animation: mo-menu .45s var(--mo-out); }
+  .sh-menu:not([hidden]) > *, .sh-menu:not([hidden]) nav a { animation: mo-rise .55s calc(var(--n, 0) * 35ms + .05s) var(--mo-out) backwards; }
+  .sh-menu nav a:nth-child(2) { --n: 1; } .sh-menu nav a:nth-child(3) { --n: 2; } .sh-menu nav a:nth-child(4) { --n: 3; }
+  .sh-menu nav a:nth-child(5) { --n: 4; } .sh-menu nav a:nth-child(6) { --n: 5; } .sh-menu nav a:nth-child(7) { --n: 6; }
+  .sh-menu > .sh-cta { --n: 7; } .sh-menu > .sh-menu-foot { --n: 8; }
+  @keyframes mo-menu { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+  /* ── Stlačenie tlačidla ── */
+  :is(.btn, .sh-cta, .btn-primary, .btn-ghost, .btn-gold, .btn-outline, .bc-btn, .cta-btn, .map-cta, .form-submit, .back-cta-btn, .float-btn, .filter-btn, .mf-btn, .type-btn, .room-btn, .cond-btn, .loc-btn):active { scale: .96; }
+
+  /* ── Náklon a svetlo pod myšou (premenné nastavuje motion.js) ── */
+  @media (hover: hover) and (pointer: fine) {
+    .projects-grid, .paths { perspective: 1200px; }
+    .mo-tilt { rotate: var(--tx, 1) var(--ty, 0) 0 var(--ta, 0deg); transition-property: rotate, transform, box-shadow, border-color, background; transition-duration: .35s; transition-timing-function: ease-out; }
+    .mo-glow { display: block; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
+      background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent, #C8851F) 26%, transparent), transparent 70%); }
+    :hover > .mo-glow { opacity: 1; }
+  }
+
+  /* ── Pohyb naviazaný priamo na scroll (Chrome, Edge, Safari 26+) ── */
+  @supports (animation-timeline: scroll()) {
+    /* ukazovateľ prečítania v hlavičke */
+    .sh::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--sh-gold), var(--sh-gold-mid)); transform-origin: left; animation: mo-progress linear both; animation-timeline: scroll(root); }
+    @keyframes mo-progress { from { scale: 0 1; } to { scale: 1 1; } }
+
+    .hero-photo { animation: mo-photo linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    @keyframes mo-photo { to { translate: 0 70px; scale: 1.05; } }
+
+    @media (min-width: 761px) {
+      .about { animation: mo-land linear both; animation-timeline: view(); }
+      @keyframes mo-land { from { background-position: 58% 0%; } to { background-position: 58% 75%; } }
+    }
+
+    /* na mobile sa obálky pri ťahaní prstom natáčajú */
+    @media (max-width: 1000px) {
+      .shelf li { animation: mo-flow linear both; animation-timeline: view(inline); }
+      @keyframes mo-flow { 0% { scale: .86; opacity: .5; } 30%, 70% { scale: 1; opacity: 1; } 100% { scale: .86; opacity: .5; } }
+    }
+
+    /* časová os na /o-mne sa kreslí; clip namiesto hidden, aby sekcia nebola vlastný scroller */
+    .story-section, .mockup-section { overflow: clip; }
+    .timeline-item:not(:last-child)::before { content: ''; position: absolute; z-index: 1; left: 19px; top: 40px; width: 2px; height: calc(100% - 40px); background: #E8A83A; transform-origin: top; animation: mo-line linear both; animation-timeline: view(); animation-range: cover 25% cover 55%; }
+    @keyframes mo-line { from { scale: 1 0; } to { scale: 1 1; } }
+
+    /* ukážka appky sa pri príchode narovná */
+    .mockup-section { perspective: 1400px; }
+    .mockup-carousel { transform-origin: 50% 100%; animation: mo-flat linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .mo .mockup-carousel.reveal.in { animation: mo-flat linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes mo-flat { from { rotate: x 24deg; scale: .92; } to { rotate: x 0deg; scale: 1; } }
+  }
+}
