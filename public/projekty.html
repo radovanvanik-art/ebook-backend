@@ -137,6 +137,8 @@ footer a:hover{color:var(--gold)}
 .project-card--wine{--accent:#D9A441}
 .project-card--tech{--accent:#5B8CFF}
 .project-card--brick{--accent:#D97A5E}
+.project-card--teal{--accent:#3FC9B0}
+.project-card--violet{--accent:#9B87F5}
 .project-card-icowrap{
   position:relative;z-index:1;
   width:58px;height:58px;border-radius:16px;flex-shrink:0;
@@ -259,6 +261,32 @@ footer a:hover{color:var(--gold)}
       </a>
     </div>
 
+    <div class="project-card project-card--teal reveal reveal-d2">
+      <div class="project-card-top">
+        <span class="project-card-icowrap">🏔️</span>
+        <span class="project-card-badge project-card-badge--live" data-i18n="badge_live">Naživo</span>
+      </div>
+      <h2 class="project-card-title">Rozia</h2>
+      <p class="project-card-desc" data-i18n="card4_desc">Web realitnej kancelárie pre Liptov: zistite, koľko dnes stojí váš byt — rozsah ceny hneď, presné ocenenie od makléra z vašej lokality do 24 hodín.</p>
+      <a href="https://rozia.najbyvanie.sk" target="_blank" rel="noopener" class="project-card-cta">
+        <span data-i18n="card4_cta">Pozrieť rozia.najbyvanie.sk</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="project-card project-card--violet reveal reveal-d1">
+      <div class="project-card-top">
+        <span class="project-card-icowrap">🏠</span>
+        <span class="project-card-badge project-card-badge--live" data-i18n="badge_live">Naživo</span>
+      </div>
+      <h2 class="project-card-title">Nacenime.sk</h2>
+      <p class="project-card-desc" data-i18n="card5_desc">Online odhad ceny bytu alebo domu: päť otázok, bez registrácie a bez telefónu — orientačnú cenu uvidíte za pár sekúnd. Pre Liptov, Turiec a Oravu.</p>
+      <a href="https://nacenime.sk" target="_blank" rel="noopener" class="project-card-cta">
+        <span data-i18n="card5_cta">Pozrieť nacenime.sk</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
   </div>
 </section>
 
@@ -321,6 +349,10 @@ const TRANSLATIONS = {
     card2_cta: 'Pozrieť ukážku',
     card3_desc: 'Betónové a 3D ploty na kľúč — predaj, dovoz aj montáž v Ružomberku a okolí. Vlastný web na kľúč pre plotársku firmu, od dopytu až po cenovú ponuku do 24 hodín.',
     card3_cta: 'Pozrieť bpploty.sk',
+    card4_desc: 'Web realitnej kancelárie pre Liptov: zistite, koľko dnes stojí váš byt — rozsah ceny hneď, presné ocenenie od makléra z vašej lokality do 24 hodín.',
+    card4_cta: 'Pozrieť rozia.najbyvanie.sk',
+    card5_desc: 'Online odhad ceny bytu alebo domu: päť otázok, bez registrácie a bez telefónu — orientačnú cenu uvidíte za pár sekúnd. Pre Liptov, Turiec a Oravu.',
+    card5_cta: 'Pozrieť nacenime.sk',
     back_p: 'Hľadáte skôr pomoc s kúpou, predajom alebo ocenením nehnuteľnosti?',
     back_btn: '🏠 Späť na realitný trh →',
     float_wa: 'Napíšte na WhatsApp',
@@ -339,6 +371,10 @@ const TRANSLATIONS = {
     card2_cta: 'View the preview',
     card3_desc: 'Turnkey concrete and 3D fences — sales, delivery and installation in and around Ružomberok. A custom turnkey website for a fencing company, from inquiry to price quote within 24 hours.',
     card3_cta: 'View bpploty.sk',
+    card4_desc: 'Website of a real estate agency for Liptov: find out what your flat is worth today — a price range instantly, an exact valuation from an agent in your area within 24 hours.',
+    card4_cta: 'View rozia.najbyvanie.sk',
+    card5_desc: 'Online price estimate for a flat or house: five questions, no registration and no phone call — see an indicative price in seconds. For Liptov, Turiec and Orava.',
+    card5_cta: 'View nacenime.sk',
     back_p: 'Looking for help buying, selling or valuing a property instead?',
     back_btn: '🏠 Back to real estate →',
     float_wa: 'Message on WhatsApp',
@@ -357,6 +393,10 @@ const TRANSLATIONS = {
     card2_cta: 'Переглянути демо',
     card3_desc: 'Бетонні та 3D паркани під ключ — продаж, доставка та монтаж у Ружомберку й околицях. Власний сайт під ключ для парканної фірми, від запиту до цінової пропозиції протягом 24 годин.',
     card3_cta: 'Переглянути bpploty.sk',
+    card4_desc: 'Сайт агентства нерухомості для Ліптова: дізнайтеся, скільки сьогодні коштує ваша квартира — діапазон ціни одразу, точна оцінка від агента у вашій локації протягом 24 годин.',
+    card4_cta: 'Переглянути rozia.najbyvanie.sk',
+    card5_desc: 'Онлайн-оцінка ціни квартири чи будинку: п’ять запитань, без реєстрації та без дзвінка — орієнтовну ціну побачите за кілька секунд. Для Ліптова, Турця та Орави.',
+    card5_cta: 'Переглянути nacenime.sk',
     back_p: 'Шукаєте скоріше допомогу з купівлею, продажем чи оцінкою нерухомості?',
     back_btn: '🏠 Назад до нерухомості →',
     float_wa: 'Написати у WhatsApp',
@@ -375,6 +415,10 @@ const TRANSLATIONS = {
     card2_cta: 'Vorschau ansehen',
     card3_desc: 'Beton- und 3D-Zäune schlüsselfertig — Verkauf, Lieferung und Montage in und um Ružomberok. Eine individuelle, schlüsselfertige Website für eine Zaunfirma, von der Anfrage bis zum Preisangebot innerhalb von 24 Stunden.',
     card3_cta: 'bpploty.sk ansehen',
+    card4_desc: 'Website einer Immobilienagentur für den Liptau: Finden Sie heraus, was Ihre Wohnung heute wert ist — sofort eine Preisspanne, innerhalb von 24 Stunden eine genaue Bewertung von einem Makler aus Ihrer Region.',
+    card4_cta: 'rozia.najbyvanie.sk ansehen',
+    card5_desc: 'Online-Preisschätzung für Wohnung oder Haus: fünf Fragen, ohne Registrierung und ohne Anruf — einen Richtpreis sehen Sie in Sekunden. Für Liptau, Turz und Arwa.',
+    card5_cta: 'nacenime.sk ansehen',
     back_p: 'Suchen Sie eher Hilfe beim Kauf, Verkauf oder der Bewertung einer Immobilie?',
     back_btn: '🏠 Zurück zum Immobilienmarkt →',
     float_wa: 'Auf WhatsApp schreiben',
