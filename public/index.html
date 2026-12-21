@@ -75,1596 +75,347 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" /></noscript>
 
   <style>
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
-      overscroll-behavior-x: none;
-    }
-    body { touch-action: pan-y pinch-zoom; }
-    /* ── RESET & BASE ──────────────────────────────────────────── */
+    /* Hlavička, pätička a spoločné správanie sú v /site.css */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --dark:       #0a0a0a;
-      --dark2:      #141820;
-      --dark3:      #1D2130;
-      --cream:      #F7F4EE;
-      --white:      #FFFFFF;
-      --ink:        #0E1016;
-      --muted:      #5C6470;
-      --subtle:     #A8B0BF;
-      --border:     #E8E4DC;
-      --border-d:   rgba(255,255,255,0.07);
-      --gold:       #C8851F;
-      --gold-light: #FDF0D8;
-      --gold-mid:   #E8A83A;
-      --green:      #1E9E6A;
-      --green-bg:   #E8F7F1;
-      --red-bg:     #FDF0EF;
-      --red:        #D94F3B;
-      --r:          14px;
-      --r-sm:       8px;
-      --shadow:     0 4px 24px rgba(0,0,0,0.07);
-      --shadow-lg:  0 16px 48px rgba(0,0,0,0.14);
+      --dark: #0a0a0a;
+      --dark-hero: #0a0d14;
+      --white: #FFFFFF;
+      --gold: #C8851F;
+      --gold-mid: #E8A83A;
+      --green: #1E9E6A;
+      --line: rgba(255,255,255,0.1);
+      --text: rgba(255,255,255,0.74);
+      --serif: 'Cormorant Garamond', serif;
+      --pad: clamp(1.25rem, 5vw, 3rem);
+      --wrap: 1160px;
     }
-    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: var(--dark); }
-    ::-webkit-scrollbar-thumb { background: rgba(200,133,31,0.4); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(200,133,31,0.65); }
-    * { scrollbar-width: thin; scrollbar-color: rgba(200,133,31,0.4) var(--dark); }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: #0a0a0a;
-      color: #fff;
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    body > * { max-width: 100%; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; scrollbar-width: thin; scrollbar-color: rgba(200,133,31,0.4) var(--dark); }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--dark); color: #fff; line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; }
     img { max-width: 100%; display: block; }
     a { text-decoration: none; color: inherit; }
+    .ico { width: 1.5rem; height: 1.5rem; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* ── UTILITY ───────────────────────────────────────────────── */
-    .sr-only { position:absolute; width:1px; height:1px; clip:rect(0,0,0,0); overflow:hidden; }
-    .c-gold { color: var(--gold); }
+    .wrap { max-width: var(--wrap); margin: 0 auto; }
+    .band { padding: clamp(4.5rem, 9vw, 8rem) var(--pad); }
+    .title { font-family: var(--serif); font-size: clamp(2.3rem, 5vw, 3.9rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.015em; }
+    .lead { margin-top: 1.1rem; max-width: 34rem; font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.65; color: var(--text); }
+    .note { font-size: 0.85rem; color: rgba(255,255,255,0.58); }
 
-    /* ── NAV (single bar) ─────────────────────────────────────── */
-    .nav {
-      position: fixed; top: 0; inset-inline: 0; z-index: 200;
-      padding: 0 clamp(1rem, 4vw, 2.5rem);
-      height: 56px;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 0.75rem;
-      background: rgba(11,14,24,0.92);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border-bottom: 1px solid var(--border-d);
-      transition: background 0.3s;
-    }
-    .nav-phone {
-      display: flex; align-items: center; gap: 0.45rem;
-      color: rgba(255,255,255,0.8); font-size: 0.78rem; font-weight: 600;
-      text-decoration: none;
-      background: rgba(200,133,31,0.15);
-      border: 1px solid rgba(200,133,31,0.3);
-      padding: 0.28rem 0.8rem; border-radius: 100px;
-      transition: color 0.2s, background 0.2s;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-      .nav-phone-label { display: inline; }
-    .nav-phone:hover { color: var(--gold-mid); background: rgba(200,133,31,0.28); }
-    .nav-center { display: flex; align-items: center; gap: 0.75rem; flex: 1; justify-content: center; }
-    .nav-right { display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
-    .nav-social {
-      width: 30px; height: 30px; border-radius: 6px;
-      display: flex; align-items: center; justify-content: center;
-      color: rgba(255,255,255,0.45);
-      transition: color 0.2s, background 0.2s;
-      text-decoration: none;
-    }
-    .nav-social:hover { color: var(--white); background: rgba(255,255,255,0.09); }
-    .nav-social svg { pointer-events: none; }
-    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
-    .nav-cta {
-      background: var(--gold); color: var(--white);
-      padding: 0.5rem 1.15rem; border-radius: 6px;
-      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em;
-      transition: background 0.2s, transform 0.15s;
-      border: none; cursor: pointer; font-family: inherit;
-      white-space: nowrap;
-    }
-    .nav-cta:hover { background: var(--gold-mid); transform: translateY(-1px); }
-    /* ── LANGUAGE SWITCHER ────────────────────────────────────── */
-    .lang-switcher {
-      display: flex; align-items: center; gap: 2px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 999px;
-      padding: 3px;
-      margin: 0 0.1rem;
-      flex-shrink: 0;
-    }
-    .lang-btn {
-      background: transparent; border: none; cursor: pointer;
-      width: 28px; height: 24px;
-      display: flex; align-items: center; justify-content: center;
-      border-radius: 999px;
-      opacity: 0.5;
-      transition: opacity 0.18s, background 0.18s, transform 0.15s, box-shadow 0.18s;
-    }
-    .lang-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-    .lang-btn.active { background: var(--gold); opacity: 1; box-shadow: 0 2px 10px rgba(200,133,31,0.45); }
-    .lang-btn img { width: 20px; height: 14px; object-fit: cover; border-radius: 3px; display: block; pointer-events: none; }
-    .lang-switcher--mobile { justify-content: center; margin: 0 auto 0.6rem; padding: 5px; width: fit-content; }
-    .lang-switcher--mobile .lang-btn { width: 38px; height: 32px; }
-    .lang-switcher--mobile .lang-btn img { width: 24px; height: 17px; }
-    /* ── HAMBURGER BUTTON ────────────────────────────────────── */
-    .nav-hamburger {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      width: 34px; height: 34px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-      border-radius: 6px;
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem;
+      min-height: 52px; padding: 0.85rem 1.6rem; border-radius: 10px;
+      background: var(--gold); color: #0a0a0a; font-size: 1rem; font-weight: 600; line-height: 1.25;
       transition: background 0.2s;
-      flex-shrink: 0;
     }
-    .nav-hamburger:hover { background: rgba(255,255,255,0.08); }
-    .nav-hamburger span {
-      display: block;
-      width: 20px; height: 2px;
-      background: rgba(255,255,255,0.75);
-      border-radius: 2px;
-      transition: transform 0.25s, opacity 0.25s;
-    }
-    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .btn:hover { background: var(--gold-mid); }
+    .btn .ico { width: 1.15rem; height: 1.15rem; stroke-width: 2; transition: transform 0.25s ease; }
+    .btn:hover .ico-arrow { transform: translateX(4px); }
+    .btn--line { background: none; color: #fff; box-shadow: inset 0 0 0 1px rgba(200,133,31,0.55); }
+    .btn--line:hover { background: rgba(200,133,31,0.14); }
 
-    /* ── MOBILE MENU OVERLAY ────────────────────────────────────── */
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: 52px; left: 0; right: 0;
-      z-index: 199;
-      background: rgba(11,14,24,0.97);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      padding: 1.25rem 1.25rem 1.5rem;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a, .mobile-menu button.mob-cta {
-      display: block;
-      width: 100%;
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      color: rgba(255,255,255,0.75);
-      font-size: 0.95rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background 0.18s, color 0.18s;
-      text-align: left;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .mobile-menu a:hover, .mobile-menu button.mob-cta:hover {
-      background: rgba(255,255,255,0.06);
-      color: #fff;
-    }
-    .mobile-menu button.mob-cta {
-      margin-top: 0.5rem;
-      background: var(--gold);
-      color: #fff;
-      font-weight: 600;
-      text-align: center;
-    }
-    .mobile-menu button.mob-cta:hover { background: var(--gold-mid); }
-    .mobile-menu-sep {
-      height: 1px;
-      background: rgba(255,255,255,0.07);
-      margin: 0.5rem 0;
+    /* ── Úvod ── */
+    .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--dark-hero); padding: calc(60px + clamp(2.5rem, 9vh, 6.5rem)) var(--pad) clamp(2rem, 5vh, 3.5rem); min-height: 100svh; display: flex; }
+    .hero::before { content: ''; position: absolute; z-index: -2; right: -8%; bottom: -30%; width: min(72rem, 85vw); aspect-ratio: 1; background: radial-gradient(circle, rgba(200,133,31,0.26) 0%, rgba(200,133,31,0.09) 36%, transparent 66%); }
+    .hero-in { position: relative; width: 100%; max-width: var(--wrap); margin: 0 auto; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(2.5rem, 7vh, 5rem); }
+    .hero-copy { max-width: 43rem; }
+    .hero-who { font-size: 1.05rem; font-weight: 500; color: var(--gold-mid); margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2.7rem, 6.1vw, 5.3rem); line-height: 0.98; letter-spacing: -0.025em; padding-bottom: 0.08em; }
+    .hero h1 .hl { background: linear-gradient(135deg, #E8A83A 0%, #F5C842 50%, #C8851F 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { margin-top: 1.4rem; max-width: 40rem; text-wrap: balance; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; color: rgba(255,255,255,0.88); }
+    .hero-photo {
+      position: absolute; z-index: -1; right: clamp(-5rem, -3vw, 0rem); bottom: calc(clamp(2rem, 5vh, 3.5rem) * -1);
+      width: auto; height: min(94%, 47rem); max-width: none;
+      filter: url(#trim) grayscale(1) contrast(1.1) brightness(0.94);
+      -webkit-mask-image: linear-gradient(to top, transparent 18%, rgba(0,0,0,0.6) 34%, #000 50%); mask-image: linear-gradient(to top, transparent 18%, rgba(0,0,0,0.6) 34%, #000 50%);
     }
 
-    @media (max-width: 980px) {
-      .nav { height: 52px; padding: 0 0.75rem; gap: 0.5rem; }
-      .nav-cta { display: none; }
-      .nav-hamburger { display: flex; }
-      .nav-center {
-        gap: 0.4rem;
-        flex: 1;
-        min-width: 0;
-        overflow: hidden;
-      }
-      .nav-center > a { display: none; }
-      .nav-center > .lang-switcher { display: none; }
-      .nav-phone {
-        width: 34px; height: 34px;
-        padding: 0;
-        gap: 0;
-        justify-content: center;
-        border-radius: 999px;
-      }
-      .nav-phone svg { width: 15px; height: 15px; }
-      .nav-phone-label { display: none; }
-      .nav-social { width: 26px; height: 26px; }
-      .nav-social svg { width: 15px; height: 15px; }
+    .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .path {
+      --accent: var(--gold); --accent-text: var(--gold-mid); --accent-soft: rgba(200,133,31,0.16);
+      position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; align-content: start;
+      padding: clamp(1.4rem, 2.4vw, 2rem); border-radius: 14px;
+      background: rgba(10,10,10,0.88); box-shadow: inset 0 0 0 1px var(--line);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      transition: box-shadow 0.25s, background 0.25s;
     }
+    .path--tech { --accent: var(--green); --accent-text: #4CC695; --accent-soft: rgba(30,158,106,0.16); }
+    .path:hover { box-shadow: inset 0 0 0 1px var(--accent); background: rgba(10,10,10,0.96); }
+    .path-ico { grid-row: span 3; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); }
+    .path-title { font-family: var(--serif); font-size: clamp(1.7rem, 2.6vw, 2.15rem); font-weight: 700; line-height: 1.1; }
+    .path-hook { margin-top: 0.55rem; font-size: 0.94rem; line-height: 1.6; color: var(--text); }
+    .path-cta { margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; font-weight: 600; color: var(--accent-text); }
+    .path-cta .ico { width: 1.1rem; height: 1.1rem; stroke-width: 2; transition: transform 0.25s ease; }
+    .path:hover .path-cta .ico { transform: translateX(5px); }
+    #path-reality .path-cta .ico { transform: rotate(90deg); }
+    #path-reality:hover .path-cta .ico { transform: translateY(4px) rotate(90deg); }
 
-    /* ── HERO ───────────────────────────────────────────────────── */
-    .hero {
-      min-height: 100vh;
-      min-height: 100svh;
-      background: #0a0d14;
-      position: relative;
-      overflow: hidden;
-      padding: 92px clamp(1.1rem, 4vw, 2.75rem) 56px;
-    }
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background:
-        linear-gradient(126deg, rgba(22,26,38,0.62) 0%, rgba(13,17,27,0.18) 30%, rgba(11,15,23,0) 54%, rgba(15,18,26,0.08) 74%, rgba(12,16,24,0.18) 100%),
-        radial-gradient(circle at 48% 60%, rgba(200,133,31,0.14) 0%, rgba(200,133,31,0.075) 16%, rgba(200,133,31,0.032) 32%, rgba(200,133,31,0) 60%),
-        radial-gradient(ellipse 60% 76% at 10% 24%, rgba(255,255,255,0.024) 0%, rgba(255,255,255,0.008) 26%, rgba(255,255,255,0) 62%),
-        radial-gradient(ellipse 52% 76% at 90% 50%, rgba(6,9,16,0.18) 0%, rgba(6,9,16,0.09) 42%, rgba(6,9,16,0) 78%),
-        linear-gradient(90deg, rgba(9,12,20,0.99) 0%, rgba(9,12,20,0.975) 34%, rgba(9,12,20,0.965) 58%, rgba(9,12,20,0.985) 100%),
-        linear-gradient(180deg, rgba(9,12,20,0) 0%, rgba(9,12,20,0.02) 68%, rgba(9,12,20,0.18) 88%, rgba(9,12,20,0.34) 100%),
-        linear-gradient(90deg, rgba(9,12,20,0.02) 0%, rgba(9,12,20,0.02) 38%, rgba(9,12,20,0.1) 60%, rgba(9,12,20,0.18) 76%, rgba(9,12,20,0.28) 100%);
-      pointer-events: none;
-    }
-    .hero::after {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
-      opacity: 0.22;
-    }
-    .hero-inner {
-      position: relative; z-index: 1;
-      max-width: 1060px;
-      margin: 0 auto;
-      min-height: calc(100svh - 148px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hero-copy {
-      position: relative;
-      z-index: 3;
-      width: min(100%, 700px);
-      margin: 0 auto;
-      padding: 1rem 0 0.5rem;
-      text-align: center;
-    }
-    .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.4rem, 4.8vw, 4.1rem);
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.15rem;
-      text-align: center;
-      text-wrap: balance;
-      text-shadow: 0 2px 16px rgba(0,0,0,0.4);
-    }
-    .hero h1 .hl {
-      background: linear-gradient(135deg, #E8A83A 0%, #F5C842 50%, #C8851F 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-sub {
-      font-size: clamp(1rem, 1.55vw, 1.08rem);
-      color: rgba(255,255,255,0.78);
-      max-width: 600px;
-      margin: 0 auto 2.15rem;
-      font-weight: 400;
-      line-height: 1.7;
-      text-align: center;
-      text-shadow: 0 1px 12px rgba(0,0,0,0.34);
-    }
-    .path-cards {
-      display: flex;
-      gap: 1.25rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      max-width: 720px;
-      margin: 0.5rem auto 0;
-    }
-    .path-card {
-      flex: 1 1 280px;
-      max-width: 340px;
-      text-align: left;
-      text-decoration: none;
-      color: inherit;
-      background: rgba(10,8,6,0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: var(--r);
-      padding: 1.75rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-      box-shadow: var(--shadow-lg);
-    }
-    .path-card--reality { border: 1px solid rgba(200,133,31,0.45); }
-    .path-card--reality:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 20px 44px rgba(200,133,31,0.25); }
-    .path-card--tech { border: 1px solid rgba(30,158,106,0.45); }
-    .path-card--tech:hover { border-color: var(--green); transform: translateY(-4px); box-shadow: 0 20px 44px rgba(30,158,106,0.22); }
-    .path-card-ico { font-size: 2rem; line-height: 1; }
-    .path-card-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem; font-weight: 700; color: #fff;
-    }
-    .path-card-hook {
-      font-size: 0.85rem;
-      color: rgba(255,255,255,0.68);
-      line-height: 1.55;
-      flex: 1;
-    }
-    .path-card-cta { font-size: 0.8rem; font-weight: 700; margin-top: 0.4rem; }
-    .path-card--reality .path-card-cta { color: var(--gold); }
-    .path-card--tech .path-card-cta { color: var(--green); }
     .realitny-trh-content { display: none; }
     .realitny-trh-content.is-visible { display: block; }
-    .hero-visual {
-      position: absolute;
-      inset: 0 0 -56px 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .hero-visual::before {
-      content: none;
-    }
-    .hero-visual::after {
-      content: none;
-    }
-    .hero-portrait-shell {
-      position: relative;
-      width: min(62vw, 780px);
-      min-height: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      overflow: visible;
-      isolation: isolate;
-      margin-right: clamp(-3.1rem, -3.4vw, -0.75rem);
-    }
-    .hero-portrait-shell::before {
-      content: none;
-    }
-    .hero-portrait-shell::after {
-      content: none;
-    }
-    .hero-portrait {
-      position: relative;
-      width: min(100%, 720px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      /* 2. Čiernobiely toning + mriežka prechádza cez sako */
-      mix-blend-mode: screen;
-      filter: grayscale(100%) contrast(138%) brightness(0.82);
-      opacity: 0.80;
-      /* 3. Plynulé vliatie do pozadia - spodok + okraje */
-      -webkit-mask-image:
-        linear-gradient(to left, transparent 0%, rgba(0,0,0,0.18) 8%, rgba(0,0,0,0.52) 16%, rgba(0,0,0,0.84) 24%, #000 32%),
-        linear-gradient(to top, transparent 0%, rgba(0,0,0,0.22) 10%, rgba(0,0,0,0.6) 18%, rgba(0,0,0,0.88) 28%, #000 38%),
-        radial-gradient(ellipse 92% 98% at 62% 48%, #000 56%, rgba(0,0,0,0.96) 70%, rgba(0,0,0,0.78) 82%, rgba(0,0,0,0.28) 94%, transparent 100%);
-      mask-image:
-        linear-gradient(to left, transparent 0%, rgba(0,0,0,0.18) 8%, rgba(0,0,0,0.52) 16%, rgba(0,0,0,0.84) 24%, #000 32%),
-        linear-gradient(to top, transparent 0%, rgba(0,0,0,0.22) 10%, rgba(0,0,0,0.6) 18%, rgba(0,0,0,0.88) 28%, #000 38%),
-        radial-gradient(ellipse 92% 98% at 62% 48%, #000 56%, rgba(0,0,0,0.96) 70%, rgba(0,0,0,0.78) 82%, rgba(0,0,0,0.28) 94%, transparent 100%);
-      transform: translate(206px, 58px);
-    }
-    @media (max-width: 980px) {
-      .hero-inner {
-        min-height: auto;
-        display: block;
-      }
-      .hero-copy {
-        width: 100%;
-        max-width: 100%;
-        margin: 0 auto;
-        text-align: center;
-        padding-top: 1.4rem;
-      }
-      .hero h1,
-      .hero-sub { text-align: center; }
-      .hero-sub { max-width: 620px; margin-inline: auto; }
-      .hero-visual {
-        position: relative;
-        inset: auto;
-        min-height: 0;
-        justify-content: center;
-        margin-top: 1.5rem;
-      }
-      .hero-visual::before,
-      .hero-visual::after {
-        content: none;
-      }
-      .hero-portrait-shell {
-        width: min(100%, 430px);
-        min-height: 430px;
-        margin-right: 0;
-        overflow: hidden;
-      }
-      .hero-portrait {
-        width: 100%;
-        transform: none;
-      }
-      .hero-photo {
-        width: 100%;
-        height: auto;
-        max-height: 560px;
-        opacity: 0.9;
-        transform: none;
-      }
-    }
-    @media (max-width: 640px) {
-      .hero {
-        padding: 82px 1rem 36px;
-      }
-      .hero-visual {
-        display: none;
-      }
-      .hero-copy {
-        width: 100%;
-        max-width: 100%;
-        padding-inline: 0;
-      }
-      .hero h1 {
-        font-size: clamp(1.9rem, 8.5vw, 2.8rem);
-        max-width: 100%;
-        overflow-wrap: anywhere;
-      }
-      .hero-sub {
-        font-size: 0.96rem;
-        line-height: 1.6;
-      }
-      .path-card {
-        max-width: 100%;
-      }
-      .hero-portrait-shell {
-        width: min(100%, 340px);
-        min-height: 340px;
-      }
-      .hero-portrait {
-        width: 100%;
-      }
-      .hero-portrait-shell::before {
-        inset: 12% 8% 0;
-      }
-      .hero-photo {
-        display: none;
-      }
-      .floats {
-        right: 0.9rem;
-        bottom: 1rem;
-      }
-      .float-btn {
-        width: 48px;
-        height: 48px;
-      }
-      .float-tip {
-        display: none;
-      }
-    }
 
-    /* ── SCROLL REVEAL ─────────────────────────────────────────── */
-    .reveal { opacity: 1; transform: none; transition: opacity 0.65s ease, transform 0.65s ease; }
-    .reveal.hidden { opacity: 0; transform: translateY(32px); }
-    .reveal.hidden.visible { opacity: 1; transform: none; }
-    .reveal-d1 { transition-delay: 0.1s; }
-    .reveal-d2 { transition-delay: 0.2s; }
-    .reveal-d3 { transition-delay: 0.3s; }
-    /* bs-pinner - opacity riadená cez JS */
-    #bs-pi { opacity: 0; transform: translateY(10px); }
-    .reveal.visible { opacity: 1; transform: none; }
+    /* ── O mne ── */
+    .about { position: relative; display: flex; align-items: flex-end; min-height: min(46rem, 92svh); padding: clamp(5rem, 14vw, 13rem) var(--pad) clamp(2.5rem, 5vw, 4.5rem); background: url('/liptov.webp') 58% 30% / cover no-repeat; }
+    .about::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--dark) 0%, rgba(10,10,10,0.12) 22%, rgba(10,10,10,0.3) 48%, var(--dark) 100%); }
+    .about-in { position: relative; width: 100%; max-width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: 250px 1fr auto; align-items: end; gap: clamp(1.5rem, 4vw, 3.25rem); }
+    .about-photo { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 52% top; }
+    .about-role { font-size: 0.95rem; font-weight: 500; color: var(--gold-mid); margin-bottom: 0.5rem; }
+    .about .title { text-shadow: 0 2px 24px rgba(0,0,0,0.5); }
+    .about .lead { color: rgba(255,255,255,0.9); text-shadow: 0 1px 14px rgba(0,0,0,0.6); }
+    .sig { display: inline-block; margin-top: 1.2rem; font-family: 'IM Fell DW Pica SC', serif; font-size: 2.6rem; line-height: 1.1; background: linear-gradient(135deg, #FFE066 0%, #E8A83A 35%, #FFD700 65%, #C8851F 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .about-act { display: flex; flex-direction: column; gap: 0.75rem; min-width: 13.5rem; }
+    .about-act .btn--line { background: rgba(10,10,10,0.6); }
+    .about-act .btn--line:hover { background: rgba(200,133,31,0.25); }
 
-    /* ── SECTION BASE ──────────────────────────────────────────── */
-    .section { padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 3rem); }
-    .section-inner { max-width: 1120px; margin: 0 auto; }
-    .eyebrow {
-      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--gold);
-      margin-bottom: 0.75rem;
-    }
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      font-weight: 700; line-height: 1.15;
-      letter-spacing: -0.01em;
-      margin-bottom: 1rem;
-    }
-    .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.65; max-width: 500px; }
+    /* ── Čísla ── */
+    .stats { padding: 0 var(--pad) clamp(3rem, 6vw, 5rem); }
+    .stats-in { max-width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stat { padding: 1.6rem 1.25rem; border-left: 1px solid var(--line); }
+    .stat:first-child { border-left: 0; padding-left: 0; }
+    .stat-num { font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 700; line-height: 1; color: var(--gold-mid); font-variant-numeric: lining-nums; }
+    .stat-label { margin-top: 0.35rem; font-size: 0.92rem; color: var(--text); }
 
-    /* ── BOOKS SECTION ─────────────────────────────────────────── */
-    .books-section {
-      background:
-        linear-gradient(
-          to bottom,
-          rgba(8,6,4,0.80) 0%,
-          rgba(8,6,4,0.72) 40%,
-          rgba(8,6,4,0.78) 100%
-        ),
-        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&q=50&auto=format&fit=crop&fm=webp') center/cover no-repeat;
-      background-attachment: fixed;
-    }
-    @supports (-webkit-touch-callout: none) {
-      .books-section { background-attachment: scroll; }
-    }
-    @media (max-width: 768px) {
-      .books-section { background-attachment: scroll; }
-    }
-    .books-header .eyebrow { color: var(--gold); }
-    .books-header .section-title { color: #fff; font-size: clamp(2rem, 4vw, 3.2rem); text-shadow: 0 2px 12px rgba(0,0,0,1), 0 0 40px rgba(200,133,31,0.4); }
-    .books-header .section-sub { color: rgba(255,255,255,0.9); text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
-    .books-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 3rem; }
+    /* ── E-knihy ── */
+    .books { background: linear-gradient(to bottom, var(--dark) 0%, rgba(8,6,4,0.76) 24%, rgba(8,6,4,0.76) 72%, var(--dark) 100%), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&q=50&auto=format&fit=crop&fm=webp') center / cover no-repeat; }
+    .books-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .shelf { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(0.9rem, 2vw, 1.75rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+    .shelf a { display: block; height: 100%; border-radius: 6px; }
+    .cover { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; aspect-ratio: 130 / 178; padding: 14% 9% 9%; border-radius: 3px 8px 8px 3px; background: var(--c); overflow: hidden; box-shadow: inset 12px 0 18px rgba(0,0,0,0.45), inset -2px 0 4px rgba(255,255,255,0.06), 0 18px 34px rgba(0,0,0,0.55); transition: transform 0.35s cubic-bezier(.2,.8,.3,1), box-shadow 0.35s; }
+    .cover::before { content: ''; position: absolute; inset: 0; background: linear-gradient(165deg, rgba(255,255,255,0.14) 0%, transparent 42%, rgba(0,0,0,0.18) 100%); }
+    .shelf a:hover .cover { transform: translateY(-12px); box-shadow: inset 12px 0 18px rgba(0,0,0,0.45), inset -2px 0 4px rgba(255,255,255,0.06), 0 32px 44px rgba(0,0,0,0.65); }
+    .cover-ico { position: relative; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1; }
+    .cover-title { position: relative; font-family: var(--serif); font-size: clamp(1.1rem, 1.75vw, 1.5rem); font-weight: 700; line-height: 1.12; text-align: center; overflow-wrap: break-word; }
+    .cover-foot { position: relative; width: 100%; display: flex; justify-content: space-between; font-size: 0.75rem; color: rgba(255,255,255,0.75); }
+    .shelf-tag { margin-top: 1rem; font-size: 0.9rem; line-height: 1.45; color: var(--text); }
+    .shelf a:hover .shelf-tag { color: #fff; }
 
-    /* ── BOOK CARDS ─────────────────────────────────────────────── */
-    .bc-list { display: flex; flex-direction: column; gap: 1.25rem; max-width: 780px; margin: 0 auto; }
+    /* ── Kalkulačka ── */
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+    .calc-box { padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 14px; background: #0d0d0d; box-shadow: inset 0 0 0 1px rgba(200,133,31,0.4); }
+    .calc-out { padding-bottom: 1.4rem; margin-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+    .calc-out span { font-size: 0.95rem; color: var(--text); }
+    .calc-out output { display: block; font-size: clamp(2.6rem, 5vw, 3.7rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; color: var(--gold-mid); font-variant-numeric: tabular-nums; }
+    .calc-row + .calc-row { margin-top: 1.35rem; }
+    .calc-row label { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.95rem; color: var(--text); }
+    .calc-row strong { font-size: 1.1rem; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .calc-row input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 28px; background: none; cursor: pointer; }
+    .calc-row input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--gold) var(--p, 50%), rgba(255,255,255,0.14) var(--p, 50%)); }
+    .calc-row input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: var(--gold-mid); border: 4px solid #0d0d0d; box-shadow: 0 0 0 1px var(--gold); }
+    .calc-row input::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.14); }
+    .calc-row input::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--gold); }
+    .calc-row input::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--gold-mid); border: 4px solid #0d0d0d; box-shadow: 0 0 0 1px var(--gold); }
+    .calc-act { margin-top: 2rem; display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
 
-    .bc-card {
-      display: flex; align-items: center; gap: 1.5rem;
-      background: rgba(10,8,6,0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(200,133,31,0.30);
-      border-radius: 20px; padding: 1.5rem 1.75rem;
-      position: relative; overflow: hidden;
-      contain: paint;
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-    }
-    @media (max-width: 768px) {
-      .bc-card { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10,8,6,0.96); }
-    }
-    .bc-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(200,133,31,0.06) 0%,transparent 60%); pointer-events:none; }
-    .bc-card::after { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(200,133,31,0.4),transparent); }
-    .bc-card:hover { border-color: rgba(200,133,31,0.55); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,133,31,0.1); }
+    /* ── Výhody ── */
+    .why { border-top: 1px solid var(--line); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start; }
+    .why-head { position: sticky; top: 100px; }
+    .why-head .title { font-size: clamp(2.1rem, 3.8vw, 3.1rem); }
+    .why-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(1.5rem, 4vw, 3.5rem); }
+    .why-list li { padding: 1.7rem 0; border-top: 1px solid var(--line); }
+    .why-list li:nth-child(-n+2) { border-top: 0; padding-top: 0; }
+    .why-list .ico { color: var(--gold-mid); width: 1.7rem; height: 1.7rem; }
+    .why-list h3 { margin: 0.8rem 0 0.35rem; font-size: 1.08rem; font-weight: 600; }
+    .why-list p { font-size: 0.95rem; line-height: 1.6; color: var(--text); }
 
-    /* 3D Kniha */
-    .bc-book-wrap { flex-shrink: 0; padding: 0; }
-    .bc-book {
-      width: 130px; height: 178px;
-      position: relative; transform-style: flat;
-      transform: perspective(2400px) rotateY(-14deg) rotateX(2deg) translateZ(0);
-      transition: transform 0.4s ease;
-      will-change: transform;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-    .bc-card:hover .bc-book {
-      transform: perspective(2400px) rotateY(-8deg) rotateX(1deg) translateZ(0);
-    }
-    .bc-spine-face { display: none; }
-    .bc-side-face { display: none; }
-    .bc-face { position: absolute; }
-    .bc-front {
-      width: 130px; height: 178px;
-      background: var(--bc-front);
-      border-radius: 3px 6px 6px 3px;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      padding: 16px 10px 12px;
-      box-shadow: inset 10px 0 18px rgba(0,0,0,0.5), inset -2px 0 4px rgba(255,255,255,0.06), -6px 10px 28px rgba(0,0,0,0.7);
-      overflow: hidden; position: relative;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: geometricPrecision;
-    }
-    .bc-front::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(165deg, rgba(255,255,255,0.13) 0%, transparent 40%, rgba(0,0,0,0.15) 100%);
-      pointer-events: none;
-    }
-    .bc-front::after {
-      content: ''; position: absolute; top: 0; right: 0; width: 3px; height: 100%;
-      background: linear-gradient(to bottom, rgba(255,255,255,0.15), rgba(0,0,0,0.3));
-    }
+    /* ── Záver ── */
+    .end { text-align: center; background: radial-gradient(ellipse 60% 90% at 50% 100%, rgba(200,133,31,0.2) 0%, transparent 70%), var(--dark); }
+    .end .lead { margin-inline: auto; }
+    .end-act { margin: 2.2rem 0 1.4rem; display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
 
-    /* Obsah karty */
-    .bc-content { flex: 1; position: relative; z-index: 1; }
-    .bc-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
-    .bc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; line-height: 1.2; }
-    .bc-desc { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.65; margin-bottom: 0.9rem; }
-    .bc-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      min-height: 44px;
-      padding: 0.78rem 1rem;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-mid) 100%);
-      color: #fff; font-size: 0.76rem; font-weight: 800;
-      letter-spacing: 0.08em; text-decoration: none; text-transform: uppercase;
-      border-radius: 999px;
-      box-shadow: 0 10px 24px rgba(200,133,31,0.28);
-      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
-    }
-    .bc-btn::before {
-      content: '↓';
-      font-size: 0.9rem;
-      line-height: 1;
-    }
-    .bc-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(200,133,31,0.35);
-      filter: brightness(1.04);
-    }
-
-    .bc-face-ico { font-size: 2rem; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); position: relative; z-index: 1; }
-    .bc-face-line { width: 55px; height: 1px; background: rgba(255,255,255,0.25); position: relative; z-index: 1; }
-    .bc-face-title { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; font-weight: 700; color: #fff; text-align: center; padding: 0 6px; line-height: 1.3; letter-spacing: 0.01em; text-shadow: 0 1px 6px rgba(0,0,0,0.9); position: relative; z-index: 1; }
-    .bc-face-yr { font-size: 0.58rem; color: rgba(255,255,255,0.55); letter-spacing: 0.12em; position: relative; z-index: 1; }
-    .bc-face-badge { font-size: 0.48rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.6); padding: 2px 5px; border-radius: 3px; letter-spacing: 0.08em; position: relative; z-index: 1; }
-    .bc-face-bottom { display: flex; align-items: center; justify-content: space-between; width: 100%; position: relative; z-index: 1; }
-    @media (max-width: 600px) {
-      .bc-card { flex-direction: column; align-items: flex-start; padding: 1.25rem; gap: 1rem; }
-      .bc-card--alt { flex-direction: column; }
-      .bc-card--alt .bc-book-wrap { order: -1; }
-      .bc-book { width: 105px; height: 144px; }
-      .bc-front { width: 105px; height: 144px; }
-      .bc-spine-face { height: 144px; }
-      .bc-face-ico { font-size: 1.6rem; }
-      .bc-face-title { font-size: 0.72rem; }
-    }
-
-    .book-card {
-      background: var(--white);
-      border: 1.5px solid var(--border);
-      border-radius: var(--r);
-      padding: 1.75rem;
-      position: relative;
-      transition: transform 0.22s cubic-bezier(.25,.46,.45,.94),
-                  box-shadow 0.22s ease,
-                  border-color 0.22s ease;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .book-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-mid));
-      opacity: 0; transition: opacity 0.22s;
-    }
-    .book-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-lg);
-      border-color: rgba(200,133,31,0.3);
-    }
-    .book-card:hover::before { opacity: 1; }
-    .book-badge {
-      position: absolute; top: 1.25rem; right: 1.25rem;
-      background: var(--green-bg); color: var(--green);
-      font-size: 0.67rem; font-weight: 700; letter-spacing: 0.06em;
-      text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 100px;
-    }
-    .book-icon-wrap {
-      width: 52px; height: 52px; border-radius: 12px;
-      background: var(--gold-light);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.6rem; margin-bottom: 1.1rem;
-    }
-    .book-tag {
-      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem;
-    }
-    .book-card h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem; font-weight: 700;
-      line-height: 1.2; color: var(--ink); margin-bottom: 0.6rem;
-    }
-    .book-desc {
-      font-size: 0.87rem; color: var(--muted); line-height: 1.65;
-      display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-      margin-bottom: 1.2rem;
-    }
-    .book-meta {
-      display: flex; align-items: center; gap: 0.4rem;
-      font-size: 0.73rem; color: var(--gold); font-weight: 600;
-      margin-bottom: 1.1rem;
-    }
-    .fire-icon { font-size: 0.78rem; }
-    .book-btn {
-      width: 100%; padding: 0.72rem 1rem;
-      background: var(--gold); color: var(--white);
-      border: none; border-radius: var(--r-sm);
-      font-family: inherit; font-size: 0.88rem; font-weight: 600;
-      cursor: pointer; transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-      display: flex; align-items: center; justify-content: center; gap: 0.4rem;
-      box-shadow: 0 3px 14px rgba(200,133,31,0.35);
-    }
-    .book-btn:hover { background: var(--gold-mid); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,133,31,0.45); }
-    .book-btn svg { transition: transform 0.2s; }
-    .book-card:hover .book-btn svg { transform: translateX(3px); }
-
-    /* ── STATS STRIP ───────────────────────────────────────────── */
-    .stats-strip {
-      background: #000;
-      border-top: 1px solid rgba(200,133,31,0.2);
-      border-bottom: 1px solid rgba(200,133,31,0.2);
-      padding: 3rem clamp(1.25rem, 5vw, 3rem);
-    }
-    .stats-inner {
-      max-width: 1000px; margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-    }
-    @media(max-width:700px){ .stats-inner { grid-template-columns: repeat(2,1fr); } }
-    @media(max-width:400px){ .stats-inner { grid-template-columns: 1fr; } }
-    .stat {
-      text-align: center;
-      padding: 1.75rem 1rem;
-      background: rgba(200,133,31,0.05);
-      border: 1px solid rgba(200,133,31,0.3);
-      border-radius: 16px;
-      position: relative; overflow: hidden;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-    .stat::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(200,133,31,0.1) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .stat::after {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(200,133,31,0.6), transparent);
-    }
-    .stat:hover { transform: translateY(-4px); border-color: rgba(200,133,31,0.6); box-shadow: 0 16px 40px rgba(200,133,31,0.12); }
-    .stat-icon { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; position: relative; z-index: 1; }
-    .stat-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.8rem; font-weight: 700;
-      color: var(--gold);
-      line-height: 1; position: relative; z-index: 1;
-      text-shadow: 0 0 30px rgba(200,133,31,0.4);
-    }
-    .stat-label {
-      font-size: 0.65rem; color: rgba(200,133,31,0.6);
-      text-transform: uppercase; letter-spacing: 0.12em;
-      margin-top: 0.4rem; font-weight: 700;
-      position: relative; z-index: 1;
-    }
-    .stat-sep { display: none; }
-
-    /* ── BENEFITS SECTION ──────────────────────────────────────── */
-    .benefits-section { background: #0d0d0d; }
-    .benefits-layout {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 4rem; align-items: start;
-    }
-    @media (max-width: 860px) { .benefits-layout { grid-template-columns: 1fr; gap: 2.5rem; } }
-    .benefits-sticky { position: sticky; top: 90px; }
-    @media (max-width: 860px) { .benefits-sticky { position: static; } }
-    .benefits-sticky .eyebrow { color: var(--gold); }
-    .benefits-sticky .section-title { color: #fff; font-size: clamp(1.8rem, 3.5vw, 2.8rem); text-shadow: 0 0 40px rgba(200,133,31,0.3); }
-    .benefits-sticky .section-sub { color: rgba(255,255,255,0.4); }
-    .benefits-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-    @media (max-width: 540px) { .benefits-grid { grid-template-columns: 1fr; } }
-    .benefit-item {
-      padding: 1.5rem;
-      border: 1px solid rgba(200,133,31,0.35);
-      border-radius: var(--r);
-      background: rgba(200,133,31,0.04);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    }
-    .benefit-item::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(200,133,31,0.08) 0%, transparent 60%);
-      border-radius: var(--r);
-      pointer-events: none;
-    }
-    .benefit-item::after {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(200,133,31,0.5), transparent);
-    }
-    .benefit-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(200,133,31,0.12);
-      border-color: rgba(200,133,31,0.6);
-    }
-    .benefit-icon { font-size: 1.4rem; margin-bottom: 0.8rem; position: relative; z-index: 1; }
-    .benefit-item h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; color: #E8A83A; position: relative; z-index: 1; letter-spacing: 0.01em; }
-    .benefit-item p { font-size: 0.84rem; color: rgba(255,255,255,0.65); line-height: 1.65; position: relative; z-index: 1; }
-
-    /* ── ABOUT SECTION ─────────────────────────────────────────── */
-    .about-section {
-      position: relative;
-      background:
-        linear-gradient(to bottom, rgba(5,7,4,0.55) 0%, rgba(5,7,4,0.42) 40%, rgba(5,7,4,0.60) 100%),
-        url('/liptov-home.jpg') center 30%/cover no-repeat;
-    }
-    @media (max-width: 760px) {
-      .about-section {
-        background:
-          linear-gradient(to bottom, rgba(5,7,4,0.55) 0%, rgba(5,7,4,0.42) 40%, rgba(5,7,4,0.60) 100%),
-          url('/liptov-home-mobile.webp') center 30%/cover no-repeat;
-      }
-    }
-    .about-section::before {
-      content: '';
-      position: absolute; bottom: 0; right: 0;
-      width: 500px; height: 500px;
-      background: radial-gradient(ellipse, rgba(200,133,31,0.08) 0%, transparent 65%);
-      pointer-events: none;
-    }
-    .about-mini {
-      max-width: 860px; margin: 0 auto;
-      display: grid;
-      grid-template-columns: 220px 1fr auto;
-      gap: 0;
-      background: rgba(10,8,6,0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(200,133,31,0.40);
-      border-radius: 20px;
-      overflow: hidden;
-      transition: border-color 0.3s, box-shadow 0.3s;
-    }
-    .about-mini:hover { border-color: rgba(200,133,31,0.65); box-shadow: 0 24px 60px rgba(200,133,31,0.12); }
-    @media (max-width: 768px) {
-      .about-mini { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10,8,6,0.94); }
-    }
-    @media (max-width: 700px) {
-      .about-mini { grid-template-columns: 1fr; }
-    }
-    .about-mini-photo {
-      position: relative; overflow: hidden;
-    }
-    .about-mini-photo img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center top;
-      display: block; min-height: 260px;
-    }
-    .about-mini-photo::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(to right, transparent 60%, rgba(11,14,24,0.6) 100%);
-    }
-    @media (max-width: 700px) {
-      .about-mini-photo img { min-height: 220px; }
-      .about-mini-photo::after { background: linear-gradient(to bottom, transparent 60%, rgba(11,14,24,0.8) 100%); }
-    }
-    .about-mini-body {
-      padding: 2rem 2rem;
-      display: flex; flex-direction: column; justify-content: center;
-      background: rgba(255,255,255,0.02);
-    }
-    .about-mini-tag {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 0.6rem;
-    }
-    .about-mini-tag-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
-    .about-mini-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--white);
-      line-height: 1.05; margin-bottom: 0.75rem;
-    }
-    .about-mini-text {
-      font-size: 0.88rem; color: rgba(255,255,255,0.45);
-      line-height: 1.7;
-    }
-    .about-mini-text strong { color: rgba(255,255,255,0.7); font-weight: 600; }
-    .about-mini-cta {
-      padding: 2rem 2rem;
-      display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.75rem;
-      border-left: 1px solid rgba(200,133,31,0.25);
-      background: rgba(200,133,31,0.02);
-      min-width: 180px;
-    }
-    @media (max-width: 700px) {
-      .about-mini-cta { border-left: none; border-top: 1px solid rgba(200,133,31,0.2); flex-direction: row; align-items: center; padding: 1.25rem 1.5rem; }
-    }
-    .about-mini-btn {
-      background: var(--gold); color: var(--white);
-      padding: 0.75rem 1.4rem; border-radius: 8px;
-      font-size: 0.85rem; font-weight: 600;
-      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 4px 16px rgba(200,133,31,0.35);
-      white-space: nowrap; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 0.45rem;
-    }
-    .about-mini-btn:hover { background: var(--gold-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,133,31,0.45); }
-    .about-mini-phone { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
-    .about-mini-phone a { color: rgba(255,255,255,0.4); transition: color 0.2s; text-decoration: none; }
-    .about-mini-phone a:hover { color: var(--gold); }
-
-    /* ── PODPIS ── */
-    @keyframes sigInk { from { opacity:0; filter:blur(3px); transform:scaleX(0.94); } to { opacity:1; filter:blur(0); transform:none; } }
-    @keyframes sigLine { from { transform:scaleX(0); opacity:0; } to { transform:scaleX(1); opacity:0.45; } }
-    .sig-block { margin-top: 1.4rem; }
-    .sig-name {
-      font-family: 'IM Fell DW Pica SC', serif;
-      font-size: 2.8rem; line-height: 1;
-      background: linear-gradient(135deg, #FFE066 0%, #E8A83A 35%, #FFD700 65%, #C8851F 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      filter: drop-shadow(0 2px 12px rgba(200,133,31,0.6));
-      display: block;
-    }
-    .sig-sub {
-      font-family: 'Cormorant Upright', serif;
-      font-weight: 300; font-size: 0.72rem;
-      letter-spacing: 0.32em; text-transform: uppercase;
-      color: rgba(232,168,58,0.85);
-      display: block; margin-top: 0.15rem;
-    }
-    .sig-deco {
-      width: 160px; height: 1px;
-      background: linear-gradient(to right, transparent, #E8A83A 30%, #FFD700 50%, #E8A83A 70%, transparent);
-      margin-top: 0.4rem; opacity: 0.6;
-    }
-
-    /* ── BOTTOM CTA ────────────────────────────────────────────── */
-    .cta-section {
-      background: #0d0d0d;
-      border-top: 1px solid rgba(200,133,31,0.15);
-      border-bottom: 1px solid rgba(200,133,31,0.15);
-      padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 3rem);
-      text-align: center;
-    }
-    .cta-section .section-title { color: #fff; max-width: 540px; margin: 0.5rem auto 0.8rem; font-size: clamp(2rem, 4vw, 3.2rem); text-shadow: 0 0 40px rgba(200,133,31,0.3); }
-    .cta-section > .section-inner > p { color: rgba(200,133,31,0.6); font-size: 0.9rem; margin-bottom: 2.5rem; }
-    .cta-books-grid {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 0.9rem;
-      max-width: 820px; margin: 0 auto 2.5rem;
-    }
-    .cta-book-btn {
-      background: rgba(200,133,31,0.07);
-      border: 1px solid rgba(200,133,31,0.4);
-      color: #fff;
-      padding: 1rem 1.4rem;
-      border-radius: 14px; cursor: pointer;
-      font-family: inherit; font-size: 0.9rem; font-weight: 700;
-      transition: all 0.2s;
-      text-align: left; min-width: 170px;
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      position: relative; overflow: hidden;
-    }
-    .cta-book-btn::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(200,133,31,0.1) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .cta-book-btn::after {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(200,133,31,0.6), transparent);
-    }
-    .cta-book-btn span { display: block; font-size: 0.72rem; color: rgba(200,133,31,0.7); margin-top: 0.25rem; font-weight: 500; }
-    .cta-book-btn:hover { background: rgba(200,133,31,0.16); border-color: rgba(200,133,31,0.7); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(200,133,31,0.15); }
-    .cta-note { font-size: 0.73rem; color: rgba(200,133,31,0.4); }
-
-    /* ── FOOTER ────────────────────────────────────────────────── */
-    footer{background:#000;border-top:1px solid rgba(200,133,31,0.15);padding:2rem clamp(1.25rem,5vw,3rem);text-align:center}
-    footer p { font-size: 0.78rem; color: rgba(255,255,255,0.61); }
-    footer a { color: rgba(255,255,255,0.71); transition: color 0.2s; }
-    footer a:hover { color: var(--gold); }
-    .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 0.6rem; }
-    .footer-links a { display: inline-flex; align-items: center; gap: 0.45rem; }
-    .footer-links .ft-label { display: inline; }
-    @media (max-width: 580px) {
-      .footer-links { gap: 0.55rem; margin-top: 1rem; }
-      .footer-links a { width: 42px; height: 42px; border-radius: 50%; background: rgba(200,133,31,0.10); border: 1px solid rgba(200,133,31,0.22); justify-content: center; gap: 0; }
-      .footer-links a:hover { background: rgba(200,133,31,0.22); }
-      .footer-links .ft-label { display: none; }
-      footer p { font-size: 0.68rem; line-height: 1.55; padding: 0 0.5rem; }
-    }
-
-    /* ── MODAL ─────────────────────────────────────────────────── */
-    .modal-overlay {
-      position: fixed; inset: 0; z-index: 500;
-      background: rgba(8,10,18,0.72);
-      backdrop-filter: blur(6px);
-      display: flex; align-items: center; justify-content: center;
-      padding: 1rem;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .modal-overlay.open { opacity: 1; pointer-events: all; }
-    .modal {
-      background: #0d0d0d;
-      border: 1px solid rgba(200,133,31,0.35);
-      border-radius: 18px;
-      width: 100%; max-width: 480px;
-      padding: 2.5rem;
-      position: relative;
-      transform: scale(0.96) translateY(12px);
-      transition: transform 0.3s cubic-bezier(.25,.46,.45,.94);
-      box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 60px rgba(200,133,31,0.06);
-    }
-    .modal-overlay.open .modal { transform: scale(1) translateY(0); }
-    .modal-close {
-      position: absolute; top: 1.25rem; right: 1.25rem;
-      width: 32px; height: 32px; border-radius: 50%;
-      background: rgba(200,133,31,0.08);
-      border: 1px solid rgba(200,133,31,0.2);
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; color: rgba(200,133,31,0.6); transition: background 0.2s, color 0.2s;
-    }
-    .modal-close:hover { background: rgba(200,133,31,0.18); color: var(--gold); }
-    .modal-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
-    .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 1.2rem; padding-right: 2rem; color: #fff; }
-    .modal-hook {
-      font-size: 0.875rem; color: rgba(255,255,255,0.4); line-height: 1.7;
-      margin-bottom: 1.6rem;
-      padding: 0.9rem 1rem; background: rgba(200,133,31,0.05);
-      border-left: 3px solid rgba(200,133,31,0.5); border-radius: 0 6px 6px 0;
-      font-style: italic;
-    }
-    .modal-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(200,133,31,0.6); display: block; margin-bottom: 0.6rem; }
-    .modal-row { display: flex; gap: 0.55rem; }
-    @media (max-width: 440px) { .modal-row { flex-direction: column; } }
-    .modal-email {
-      flex: 1; padding: 0.75rem 1rem;
-      border: 1px solid rgba(200,133,31,0.25); border-radius: var(--r-sm);
-      font-family: inherit; font-size: 0.95rem;
-      background: rgba(200,133,31,0.05); color: #fff;
-      outline: none; transition: border-color 0.2s;
-    }
-    .modal-email:focus { border-color: var(--gold); }
-    .modal-email::placeholder { color: rgba(200,133,31,0.3); }
-    .modal-submit {
-      background: var(--gold); color: #000;
-      padding: 0.75rem 1.4rem; border: none; border-radius: var(--r-sm);
-      font-family: inherit; font-size: 0.9rem; font-weight: 700;
-      cursor: pointer; transition: background 0.2s, transform 0.15s; white-space: nowrap;
-      min-width: 120px;
-    }
-    .modal-submit:hover:not(:disabled) { background: var(--gold-mid); transform: translateY(-1px); }
-    .modal-submit:disabled { opacity: 0.55; cursor: not-allowed; }
-    .modal-err { font-size: 0.78rem; color: #ff6b6b; margin-top: 0.5rem; display: none; }
-    .modal-quote {
-      font-size: 0.82rem; color: rgba(255,255,255,0.4); line-height: 1.6;
-      padding: 0.75rem 1rem; background: rgba(200,133,31,0.05);
-      border-left: 3px solid rgba(200,133,31,0.4); border-radius: 0 6px 6px 0;
-      margin-bottom: 1.2rem; font-style: italic;
-    }
-    .modal-quote-author { font-size: 0.72rem; color: rgba(200,133,31,0.5); margin-top: 0.4rem; font-style: normal; font-weight: 600; }
-    .modal-lock-row { display: flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; color: rgba(200,133,31,0.5); margin-bottom: 0.9rem; }
-    .modal-success { display: none; text-align: center; padding: 0.5rem 0; }
-    .modal-success-icon { font-size: 2.8rem; margin-bottom: 0.75rem; }
-    .modal-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--gold); }
-    .modal-success p { font-size: 0.875rem; color: rgba(255,255,255,0.4); }
-
-
-    /* ── FLOATING BUTTONS ──────────────────────────────────────── */
-    .floats {
-      position: fixed; bottom: 1.75rem; right: 1.5rem;
-      display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem;
-      z-index: 300;
-    }
-    .float-btn {
-      width: 52px; height: 52px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      text-decoration: none; border: none; cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
-      position: relative;
-    }
-    .float-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    /* ── Plávajúce tlačidlá ── */
+    .floats { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 200; display: flex; flex-direction: column; gap: 0.7rem; }
+    .float-btn { position: relative; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.4); transition: transform 0.2s; }
+    .float-btn:hover { transform: translateY(-3px); }
     .float-wa { background: #25D366; }
     .float-ph { background: var(--gold); }
-    .float-tip {
-      position: absolute; right: 62px;
-      background: #0d0d0d;
-      border: 1px solid rgba(200,133,31,0.3);
-      color: rgba(200,133,31,0.9);
-      font-size: 0.73rem; font-weight: 500;
-      padding: 0.28rem 0.65rem; border-radius: 5px;
-      white-space: nowrap; opacity: 0; pointer-events: none;
-      transition: opacity 0.2s; font-family: inherit;
-    }
-    .float-btn:hover .float-tip { opacity: 1; }
-    /* ── BOOKSHELF ─────────────────────────────────────────────── */
-    .bookshelf-wrap { max-width: 700px; margin: 0 auto; }
-    .bs-shelf {
-      position: relative;
-      display: flex; align-items: flex-end; justify-content: center;
-      gap: 8px; padding: 0 2rem;
-      min-height: 240px;
-    }
-    .bs-board {
-      position: absolute; bottom: 0; left: -2rem; right: -2rem; height: 22px; z-index: 10;
-      background: linear-gradient(180deg,#9a6e3a 0%,#6a4420 40%,#3e2810 100%);
-      border-radius: 6px;
-      box-shadow: 0 10px 32px rgba(0,0,0,0.7), inset 0 2px 0 rgba(255,200,120,0.2), inset 0 -1px 0 rgba(0,0,0,0.3);
-    }
-    .bs-board::after {
-      content: ''; position: absolute; top: 2px; left: 2rem; right: 2rem; height: 1px;
-      background: linear-gradient(90deg,transparent,rgba(255,220,140,0.3) 30%,rgba(255,220,140,0.15) 70%,transparent);
-      border-radius: 2px;
-    }
-    .bs-book {
-      position: relative; width: 76px; margin-bottom: 22px; cursor: pointer;
-      transform-origin: bottom center;
-      transition: transform 0.4s cubic-bezier(.34,1.4,.64,1);
-      flex-shrink: 0;
-    }
-    .bs-book:hover, .bs-book.on { transform: translateY(-40px); }
-    .bs-spine {
-      width: 100%; height: 200px;
-      border-radius: 6px 14px 14px 6px;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: space-between;
-      padding: 14px 7px 12px;
-      position: relative; overflow: hidden;
-      box-shadow: inset -4px 0 10px rgba(0,0,0,0.3), inset 4px 0 6px rgba(255,255,255,0.07), 6px 10px 28px rgba(0,0,0,0.55);
-    }
-    .bs-spine::before {
-      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 12px;
-      background: rgba(0,0,0,0.25); border-radius: 6px 0 0 6px;
-    }
-    .bs-spine::after {
-      content: ''; position: absolute; left: 12px; top: 0; width: 2px; bottom: 0;
-      background: rgba(255,255,255,0.1);
-    }
-    .bs-shine {
-      position: absolute; top: 0; left: 12px; right: 0; bottom: 0;
-      background: linear-gradient(110deg,rgba(255,255,255,0.12) 0%,transparent 45%,rgba(0,0,0,0.08) 100%);
-      border-radius: 0 14px 14px 0;
-      pointer-events: none;
-    }
-    .bs-top {
-      position: absolute; top: -5px; left: 6px; right: 3px; height: 6px;
-      background: rgba(255,255,255,0.18); border-radius: 3px 8px 8px 3px;
-    }
-    .bs-ico { font-size: 22px; position: relative; z-index: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
-    .bs-ttl {
-      writing-mode: vertical-rl; transform: rotate(180deg);
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.05em;
-      color: #ffffff; position: relative; z-index: 1;
-      text-align: center; line-height: 1.25; max-height: 126px; overflow: hidden;
-      text-shadow: 0 0 8px rgba(0,0,0,1), 0 1px 3px rgba(0,0,0,1), 0 2px 6px rgba(0,0,0,0.9);
-    }
-    .bs-yr { font-size: 9px; color: rgba(255,255,255,0.5); position: relative; z-index: 1; font-weight: 600; letter-spacing: 0.06em; }
-    .bs-bshadow {
-      position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
-      width: 60px; height: 20px;
-      background: radial-gradient(ellipse,rgba(0,0,0,0.5) 0%,transparent 70%);
-    }
-    .bs-panel { margin-top: 1.75rem; min-height: 116px; }
-    .bs-pinner {
-      display: flex; gap: 1.2rem; align-items: flex-start;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(200,133,31,0.2);
-      border-radius: 20px; padding: 1.5rem 1.75rem;
-    }
-    .bs-pico { font-size: 32px; flex-shrink: 0; margin-top: 1px; line-height: 1; }
-    .bs-ptag { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
-    .bs-ptitle { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: 0.35rem; line-height: 1.2; }
-    .bs-pdesc { font-size: 0.83rem; color: rgba(255,255,255,0.55); line-height: 1.65; margin-bottom: 0.8rem; }
-    .bs-pbtn {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      background: var(--gold); color: var(--white);
-      padding: 0.55rem 1.1rem; border-radius: 7px;
-      font-size: 0.8rem; font-weight: 600; text-decoration: none;
-      box-shadow: 0 4px 14px rgba(200,133,31,0.4);
-      transition: background 0.2s, transform 0.15s;
-    }
-    .bs-pbtn:hover { background: var(--gold-mid); transform: translateY(-1px); }
-    .bs-hint { text-align: center; font-size: 11px; color: rgba(255,255,255,0.2); margin-top: 1.1rem; letter-spacing: 0.05em; }
+    .float-tip { position: absolute; right: 62px; padding: 0.35rem 0.7rem; border-radius: 6px; background: #0d0d0d; border: 1px solid rgba(200,133,31,0.4); font-size: 0.8rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .float-btn:hover .float-tip, .float-btn:focus-visible .float-tip { opacity: 1; }
 
-    /* ── KALKULAČKA ── */
-    .kalk-section {
-      position: relative;
-      background-color: #0a0a0a;
-      background-image:
-        linear-gradient(rgba(200,133,31,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(200,133,31,0.035) 1px, transparent 1px);
-      background-size: 48px 48px;
-    }
-    .kalk-section::before {
-      content: '';
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 70% 60% at 50% 50%, rgba(200,133,31,0.055) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 50% at 10% 100%, rgba(200,133,31,0.04) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 50% at 90% 0%, rgba(200,133,31,0.03) 0%, transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .kalk-section > * { position: relative; z-index: 1; }
-    .kalk-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
-    @media(max-width:700px){.kalk-grid{grid-template-columns:1fr;}}
-    .kalk-panel{padding:2rem;border-radius:16px;background:#0d0d0d;border:1px solid rgba(200,133,31,0.45);}
-    .kalk-panel-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(200,133,31,0.5);margin-bottom:1.5rem;}
-    .kalk-slider-group{margin-bottom:1.5rem;}
-    .kalk-slider-group:last-child{margin-bottom:0;}
-    .kalk-slider-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
-    .kalk-slider-label span{font-size:13px;font-weight:500;color:rgba(255,255,255,0.45);}
-    .kalk-slider-label strong{font-size:18px;font-weight:600;color:var(--gold);}
-    .kalk-range{-webkit-appearance:none;appearance:none;width:100%;height:3px;border-radius:2px;outline:none;cursor:pointer;background:linear-gradient(to right,var(--gold) 0%,var(--gold) var(--kpct,50%),rgba(255,255,255,0.08) var(--kpct,50%),rgba(255,255,255,0.08) 100%);transition:background .1s;}
-    .kalk-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid #0d0d0d;box-shadow:0 0 0 1px rgba(200,133,31,0.4),0 2px 8px rgba(0,0,0,0.6);cursor:grab;transition:box-shadow .2s;}
-    .kalk-range::-webkit-slider-thumb:hover{box-shadow:0 0 0 1px rgba(200,133,31,0.6),0 0 20px rgba(200,133,31,0.3),0 2px 8px rgba(0,0,0,0.6);}
-    .kalk-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:3px solid #0d0d0d;background:var(--gold);box-shadow:0 0 0 1px rgba(200,133,31,0.4);cursor:grab;}
-    .kalk-slider-range{display:flex;justify-content:space-between;margin-top:5px;font-size:10px;color:rgba(255,255,255,0.2);letter-spacing:.5px;}
-    .kalk-result-top{text-align:center;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(200,133,31,0.1);}
-    .kalk-result-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(200,133,31,0.5);margin-bottom:6px;}
-    .kalk-result-amount{font-size:3rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:3px;}
-    .kalk-result-per{font-size:12px;color:rgba(255,255,255,0.25);letter-spacing:.5px;}
-    .kalk-rows{display:flex;flex-direction:column;gap:0;}
-    .kalk-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(200,133,31,0.07);font-size:13px;}
-    .kalk-row:last-child{border-bottom:none;}
-    .kalk-row span:first-child{color:rgba(255,255,255,0.4);}
-    .kalk-row span:last-child{font-weight:600;font-size:15px;color:#fff;}
-    .kalk-progress{margin-top:1.25rem;}
-    .kalk-progress-labels{display:flex;justify-content:space-between;font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:6px;}
-    .kalk-progress-bar{height:6px;border-radius:3px;background:rgba(255,255,255,0.05);overflow:hidden;}
-    .kalk-progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold-mid));transition:width .4s cubic-bezier(.23,1,.32,1);}
-    .kalk-chart{grid-column:1/-1;background:#0d0d0d;border:1px solid rgba(200,133,31,0.45);}
-    @media(max-width:700px){.kalk-chart{grid-column:auto;}}
-    .kalk-chart-flex{display:flex;align-items:center;gap:3rem;justify-content:center;flex-wrap:wrap;}
-    .kalk-donut-wrap{position:relative;width:200px;height:200px;flex-shrink:0;}
-    .kalk-donut-wrap canvas{width:200px;height:200px;}
-    .kalk-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-    .kalk-donut-center strong{font-size:24px;font-weight:700;color:var(--gold);}
-    .kalk-donut-center span{font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:1px;text-transform:uppercase;}
-    .kalk-legend{display:flex;flex-direction:column;gap:1rem;}
-    .kalk-legend-item{display:flex;align-items:center;gap:10px;}
-    .kalk-legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
-    .kalk-legend-dot--p{background:var(--gold);}
-    .kalk-legend-dot--i{background:rgba(255,255,255,0.15);}
-    .kalk-legend-lbl{display:block;font-size:12px;color:rgba(255,255,255,0.4);}
-    .kalk-legend-val{display:block;font-size:17px;font-weight:600;color:#fff;}
-    .kalk-amort{grid-column:1/-1;background:#0d0d0d;border:1px solid rgba(200,133,31,0.45);}
-    @media(max-width:700px){.kalk-amort{grid-column:auto;}}
-    .kalk-amort-toggle{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.5px;color:rgba(255,255,255,0.4);padding:10px 18px;border-radius:10px;background:rgba(200,133,31,0.06);border:1px solid rgba(200,133,31,0.2);cursor:pointer;transition:all .3s;font-family:inherit;}
-    .kalk-amort-toggle:hover{border-color:rgba(200,133,31,0.4);color:var(--gold);}
-    .kalk-amort-toggle svg{transition:transform .3s;}
-    .kalk-amort-toggle.kalk-open svg{transform:rotate(180deg);}
-    .kalk-amort-table{margin-top:1.25rem;width:100%;border-collapse:collapse;display:none;}
-    .kalk-amort-table.kalk-show{display:table;}
-    .kalk-amort-table th{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(200,133,31,0.5);text-align:left;padding:10px 12px;border-bottom:1px solid rgba(200,133,31,0.1);}
-    .kalk-amort-table td{font-size:13px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.03);color:rgba(255,255,255,0.8);}
-    .kalk-amort-table tr:hover td{background:rgba(200,133,31,0.03);}
-    .kalk-amort-table td:first-child{color:rgba(200,133,31,0.6);font-weight:600;}
+    /* ── Odkrývanie pri scrollovaní (trieda .hidden sa pridáva až v JS) ── */
+    .reveal { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.3,1); }
+    .reveal.hidden { opacity: 0; transform: translateY(24px); }
 
+    @media (max-width: 1000px) {
+      .hero-photo { height: min(70%, 34rem); right: -9rem; bottom: auto; top: 0; opacity: 0.55; }
+      .about-in { grid-template-columns: 190px 1fr; }
+      .about-act { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+      .calc-grid, .why-grid { grid-template-columns: 1fr; }
+      .why-head { position: static; }
+      .shelf { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--pad) * -1); padding: 14px var(--pad) 1rem; scrollbar-width: none; }
+      .shelf::-webkit-scrollbar { display: none; }
+      .shelf li { flex: 0 0 min(44vw, 200px); scroll-snap-align: start; scroll-margin-left: var(--pad); }
+      .cover-title { font-size: 1.3rem; }
+    }
+    @media (max-width: 760px) {
+      .hero { min-height: 0; padding-top: calc(60px + 2.25rem); }
+      .hero-photo { position: relative; top: auto; right: auto; align-self: center; height: auto; width: min(100%, 23rem); opacity: 1; margin: -1rem 0 -8.5rem; }
+      .hero-in { gap: 1.5rem; justify-content: flex-start; }
+      .paths { grid-template-columns: 1fr; gap: 0.8rem; }
+      .path { column-gap: 1rem; }
+      .path-ico { width: 44px; height: 44px; grid-row: 1; }
+      .path-title { align-self: center; }
+      .path-hook, .path-cta { grid-column: 1 / -1; }
+      .path-hook { margin-top: 0.8rem; }
+      .about { min-height: 0; padding-top: 11rem; background-image: url('/liptov-home-mobile.webp'); background-size: auto 24rem; background-position: 60% 0; }
+      .about::before { background: linear-gradient(to bottom, var(--dark) 0, rgba(10,10,10,0.05) 5rem, rgba(10,10,10,0.2) 12rem, var(--dark) 24rem); }
+      .about-in { grid-template-columns: 1fr; }
+      .about-photo { width: 150px; }
+      .about-act { flex-direction: column; }
+      .stats-in { grid-template-columns: 1fr 1fr; }
+      .stat, .stat:first-child { padding: 1.2rem 1rem; }
+      .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .calc-act .btn, .end-act .btn, .books-head .btn { width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .why-list { grid-template-columns: 1fr; }
+      .why-list li:nth-child(2) { border-top: 1px solid var(--line); padding-top: 1.7rem; }
+    }
   </style>
+  <noscript><style>.realitny-trh-content{display:block}</style></noscript>
 </head>
 <body>
 
-<!-- NAV -->
-<header class="nav" role="banner">
-  <a href="tel:+421948310950" class="nav-phone" aria-label="Zavolať Radovanovi">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-    <span class="nav-phone-label">+421 948 310 950</span>
-  </a>
-  <div class="nav-center">
-    <a href="/projekty" data-i18n="nav_projekty" style="color:rgba(255,255,255,0.55);font-size:0.82rem;font-weight:500;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Iné projekty</a>
-    <a href="/o-mne" data-i18n="nav_omne" style="color:rgba(255,255,255,0.55);font-size:0.82rem;font-weight:500;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">O mne</a>
-    <a href="/mapa" data-i18n="nav_mapa" style="color:rgba(255,255,255,0.55);font-size:0.82rem;font-weight:500;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Mapa ponúk</a>
-    <a href="/faq" data-i18n="nav_faq" style="color:rgba(255,255,255,0.55);font-size:0.82rem;font-weight:500;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">FAQ</a>
-    <a href="/blogy" data-i18n="nav_blog" style="color:rgba(255,255,255,0.55);font-size:0.82rem;font-weight:500;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Blog</a>
-    <a href="/ocenenie-bytu" data-i18n="nav_ocenenie" style="color:rgba(200,133,31,0.9);font-size:0.82rem;font-weight:600;text-decoration:none;transition:color 0.2s;border:1px solid rgba(200,133,31,0.5);padding:4px 10px;border-radius:6px;" onmouseover="this.style.color='#c8851f';this.style.borderColor='#c8851f'" onmouseout="this.style.color='rgba(200,133,31,0.9)';this.style.borderColor='rgba(200,133,31,0.5)'">Oceniť nehnuteľnosť →</a>
-    <div class="lang-switcher" role="group" aria-label="Jazyk / Language">
-      <button class="lang-btn active" id="lang-sk" onclick="setLang('sk')" title="Slovenčina"><img src="https://flagcdn.com/w40/sk.png" alt="SK" width="20" height="14"></button>
-      <button class="lang-btn" id="lang-en" onclick="setLang('en')" title="English"><img src="https://flagcdn.com/w40/gb.png" alt="EN" width="20" height="14"></button>
-      <button class="lang-btn" id="lang-ua" onclick="setLang('ua')" title="Українська"><img src="https://flagcdn.com/w40/ua.png" alt="UA" width="20" height="14"></button>
-      <button class="lang-btn" id="lang-de" onclick="setLang('de')" title="Deutsch"><img src="https://flagcdn.com/w40/de.png" alt="DE" width="20" height="14"></button>
-    </div>
-    <a href="/eknihy" class="nav-cta" data-i18n="nav_cta">Vybrať e-knihu →</a>
-  </div>
-  <button class="nav-hamburger" id="navHamburger" aria-label="Otvoriť menu" onclick="toggleMobileMenu()">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="nav-right">
-    <a href="https://www.facebook.com/radovan.vanik" target="_blank" rel="noopener" class="nav-social" aria-label="Facebook">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-    </a>
-    <a href="https://www.instagram.com/radovanvanik" target="_blank" rel="noopener" class="nav-social" aria-label="Instagram">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-    </a>
-  </div>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- odreže svetlý lem po výreze fotky -->
+  <filter id="trim" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="1.6"/><feGaussianBlur stdDeviation="0.7" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18M10 12l-2 2 2 2M14 12l2 2-2 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4.5 20h15"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6zM9 12l2.2 2.2L15.3 10"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5A7 7 0 1 0 17.5 17.5M4 10.5h9M4 13.5h8"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.5 5.5 8 8 5M4 12.5 5.5 14 8 11M4 18.5 5.5 20 8 17M11.5 7H20M11.5 13H20M11.5 19H20"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4.5 4v-4H4zM8 9h8M8 12h5"/></symbol>
+</svg>
 
-<!-- MOBILE MENU -->
-<nav class="mobile-menu" id="mobileMenu" aria-label="Mobilná navigácia">
-  <div class="lang-switcher lang-switcher--mobile" role="group" aria-label="Jazyk / Language">
-    <button class="lang-btn active" id="lang-sk-m" onclick="setLang('sk')" title="Slovenčina"><img src="https://flagcdn.com/w40/sk.png" alt="SK" width="24" height="17"></button>
-    <button class="lang-btn" id="lang-en-m" onclick="setLang('en')" title="English"><img src="https://flagcdn.com/w40/gb.png" alt="EN" width="24" height="17"></button>
-    <button class="lang-btn" id="lang-ua-m" onclick="setLang('ua')" title="Українська"><img src="https://flagcdn.com/w40/ua.png" alt="UA" width="24" height="17"></button>
-    <button class="lang-btn" id="lang-de-m" onclick="setLang('de')" title="Deutsch"><img src="https://flagcdn.com/w40/de.png" alt="DE" width="24" height="17"></button>
-  </div>
-  <a href="/projekty" data-i18n="nav_projekty" onclick="closeMobileMenu()">💻 Iné projekty</a>
-  <a href="/o-mne" data-i18n="nav_omne" onclick="closeMobileMenu()">O mne</a>
-  <a href="/mapa" data-i18n="nav_mapa" onclick="closeMobileMenu()">Mapa ponúk</a>
-  <a href="/faq" data-i18n="nav_faq" onclick="closeMobileMenu()">FAQ</a>
-  <a href="/blogy" data-i18n="nav_blog" onclick="closeMobileMenu()">Blog</a>
-  <a href="/ocenenie-bytu" data-i18n="nav_ocenenie_mobile" onclick="closeMobileMenu()" style="color:rgba(200,133,31,0.9);font-weight:600;">🏠 Oceniť nehnuteľnosť zadarmo</a>
-  <div class="mobile-menu-sep"></div>
-  <a href="/eknihy" class="mob-cta" data-i18n="mob_cta" onclick="closeMobileMenu()">Stiahnuť e-knihu zadarmo →</a>
-</nav>
-
-<!-- HLAVNÝ OBSAH -->
 <main id="main-content">
 
-<!-- HERO -->
-<section class="hero" aria-label="Hlavná sekcia">
-  <div class="hero-inner">
-    <div class="hero-copy reveal">
-      <p class="eyebrow" style="text-align:center" data-i18n="hero_eyebrow">Som Radovan Vaník</p>
-      <h1>
-        <span class="hl" data-i18n="hero_h1_hl">Realitný maklér a tvorca digitálnych nástrojov.</span>
-      </h1>
-      <p class="hero-sub" data-i18n="hero_sub">
-        Jeden cieľ – predať vašu nehnuteľnosť za maximum.
-      </p>
-      <div class="path-cards">
-        <a href="#realitny-trh" id="path-reality" class="path-card path-card--reality">
-          <span class="path-card-ico">🏠</span>
-          <span class="path-card-title" data-i18n="path1_title">Realitný trh</span>
-          <span class="path-card-hook" data-i18n="path1_hook">Kupujete prvý byt? Dedíte? Riešite exekúciu či rozvod? Pomôžem vám s 5 e-knihami zdarma, hypotekárnou kalkulačkou a bezplatným ocenením nehnuteľnosti — než urobíte krok, ktorý sa dá len ťažko vrátiť.</span>
-          <span class="path-card-cta" data-i18n="path1_cta">Preskúmať realitný trh →</span>
-        </a>
-        <a href="/projekty" class="path-card path-card--tech">
-          <span class="path-card-ico">💻</span>
-          <span class="path-card-title" data-i18n="path2_title">IT projekty</span>
-          <span class="path-card-hook" data-i18n="path2_hook">Popri realitách si programujem appky, dashboardy a weby — od festivalového jarmoku s horúcim vínom až po firmu na betónové ploty.</span>
-          <span class="path-card-cta" data-i18n="path2_cta">Pozrieť IT projekty →</span>
-        </a>
-      </div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="hero-who" data-i18n="hero_eyebrow">Som Radovan Vaník</p>
+      <h1 id="hero-title"><span class="hl" data-i18n="hero_h1_hl">Realitný maklér a tvorca digitálnych nástrojov.</span></h1>
+      <p class="hero-sub" data-i18n="hero_sub">Jeden cieľ – predať vašu nehnuteľnosť za maximum.</p>
     </div>
-    <div class="hero-visual reveal reveal-d2">
-      <div class="hero-portrait-shell">
-        <div class="hero-portrait">
-          <img class="hero-photo" src="/radovan-hero.webp" alt="Radovan Vaník" width="760" height="775" loading="eager" decoding="async" fetchpriority="high"/>
-        </div>
-      </div>
+    <img class="hero-photo" src="/radovan-hero.webp" alt="Radovan Vaník" width="760" height="775" decoding="async" fetchpriority="high"/>
+    <div class="paths">
+      <a href="#realitny-trh" id="path-reality" class="path path--reality">
+        <span class="path-ico"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg></span>
+        <span class="path-title" data-i18n="path1_title">Realitný trh</span>
+        <span class="path-hook" data-i18n="path1_hook">Kupujete prvý byt? Dedíte? Riešite exekúciu či rozvod? Pomôžem vám s 5 e-knihami zdarma, hypotekárnou kalkulačkou a bezplatným ocenením nehnuteľnosti — než urobíte krok, ktorý sa dá len ťažko vrátiť.</span>
+        <span class="path-cta"><span data-i18n="path1_cta">Preskúmať realitný trh</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="/projekty" class="path path--tech">
+        <span class="path-ico"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></span>
+        <span class="path-title" data-i18n="path2_title">IT projekty</span>
+        <span class="path-hook" data-i18n="path2_hook">Popri realitách si programujem appky, dashboardy a weby — od festivalového jarmoku s horúcim vínom až po firmu na betónové ploty.</span>
+        <span class="path-cta"><span data-i18n="path2_cta">Pozrieť IT projekty</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- REALITNÝ TRH (skryté, kým niekto neklikne na kartu v hero sekcii) -->
+<!-- REALITNÝ TRH (skryté, kým niekto neklikne na kartu v úvode) -->
 <div id="realitny-trh" class="realitny-trh-content">
 
-<!-- ABOUT SECTION -->
-<section class="section about-section" aria-label="O mne">
-  <div class="section-inner">
-    <div class="about-mini reveal">
-      <div class="about-mini-photo">
-        <img src="/radovan-thumb.jpg" alt="Radovan Vaník – realitný maklér Ružomberok" width="220" height="280" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;min-height:260px;"/>
-      </div>
-      <div class="about-mini-body">
-        <div class="about-mini-tag">
-          <span class="about-mini-tag-dot"></span>
-          <span data-i18n="about_verify">Certifikovaný maklér · Reality Najbývanie</span>
-        </div>
-        <div class="about-mini-name" data-i18n="about_name">Radovan Vaník</div>
-        <p class="about-mini-text" data-i18n="about_mini_text">Pomáham ľuďom v regiónoch <strong style="color:rgba(255,255,255,0.75)">Ružomberok, Liptovský Mikuláš a Dolný Kubín</strong> prejsť realitnými zmenami bez stresu a finančných strát.</p>
-        <div class="sig-block">
-          <span class="sig-name">Vaník</span>
-          <span class="sig-sub">Radovan</span>
-          <div class="sig-deco"></div>
-        </div>
-      </div>
-      <div class="about-mini-cta">
-        <a href="/o-mne" class="about-mini-btn">
-          <span data-i18n="about_btn">Viac o mne</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <div class="about-mini-phone"><a href="tel:+421948310950">+421 948 310 950</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BOOKS CTA -->
-<section class="section books-section" id="books" aria-label="E-knihy">
-  <div class="section-inner" style="text-align:center;max-width:640px;margin:0 auto">
-    <div class="books-header reveal">
-      <p class="eyebrow" data-i18n="books_eyebrow">Bezplatné príručky</p>
-      <h2 class="section-title" data-i18n="books_title">5 e-kníh o nehnuteľnostiach</h2>
-      <p class="section-sub" style="margin-bottom:2.5rem" data-i18n="books_sub">Každá je zadarmo. Prvý byt, dedičstvo, exekúcia, rozvod, reťazový obchod.</p>
-    </div>
-    <div class="reveal reveal-d1" style="display:flex;flex-direction:column;align-items:center;gap:1rem">
-      <a href="/eknihy" style="display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#fff;font-size:1rem;font-weight:700;padding:1.1rem 2.2rem;border-radius:12px;text-decoration:none;box-shadow:0 12px 28px rgba(200,133,31,0.35);transition:background 0.2s,transform 0.15s;" onmouseover="this.style.background='#E8A83A';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#C8851F';this.style.transform='translateY(0)'">
-        <span data-i18n="books_cta_btn">📚 Otvoriť knižnicu e-kníh zadarmo →</span>
-      </a>
-      <p style="font-size:0.78rem;color:rgba(255,255,255,0.45)" data-i18n="modal_privacy">🔒 Žiadny spam. Odhlásenie kedykoľvek.</p>
-    </div>
-  </div>
-</section>
-
-<!-- KALKULAČKA CTA -->
-<section class="section kalk-section" id="hypoteka-kalkulacka" aria-label="Hypotekárna kalkulačka">
-  <div class="section-inner" style="text-align:center;max-width:640px;margin:0 auto;">
-
+<section class="about" aria-labelledby="about-title">
+  <div class="about-in">
+    <div class="about-photo reveal"><img src="/radovan.webp" alt="Radovan Vaník – realitný maklér Ružomberok" width="700" height="700" loading="lazy" decoding="async"/></div>
     <div class="reveal">
-      <p class="eyebrow" style="color:var(--gold);" data-i18n="kalkcta_eyebrow">Bezplatný nástroj</p>
-      <h2 class="section-title" style="color:#fff;" data-i18n="kalkcta_title">Hypotekárna kalkulačka</h2>
-      <p class="section-sub" style="margin-bottom:2.5rem" data-i18n="kalkcta_sub">Vypočítajte si mesačnú splátku, celkovú sumu a pomer istiny a úrokov — okamžite a zadarmo.</p>
+      <p class="about-role" data-i18n="about_verify">Certifikovaný maklér · Reality Najbývanie</p>
+      <h2 class="title" id="about-title" data-i18n="about_name">Radovan Vaník</h2>
+      <p class="lead" data-i18n="about_mini_text">Pomáham ľuďom v regiónoch <strong>Ružomberok, Liptovský Mikuláš a Dolný Kubín</strong> prejsť realitnými zmenami bez stresu a finančných strát.</p>
+      <span class="sig" aria-hidden="true">Vaník</span>
     </div>
-    <div class="reveal reveal-d1" style="display:flex;flex-direction:column;align-items:center;gap:1rem">
-      <a href="/kalkulacka" style="display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#fff;font-size:1rem;font-weight:700;padding:1.1rem 2.2rem;border-radius:12px;text-decoration:none;box-shadow:0 12px 28px rgba(200,133,31,0.35);transition:background 0.2s,transform 0.15s;" onmouseover="this.style.background='#E8A83A';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#C8851F';this.style.transform='translateY(0)'">
-        <span data-i18n="kalkcta_btn">🧮 Otvoriť kalkulačku →</span>
-      </a>
-      <p style="font-size:0.78rem;color:rgba(255,255,255,0.35)" data-i18n="kalkcta_note">Žiadna registrácia. Výsledok okamžite.</p>
+    <div class="about-act reveal">
+      <a href="/o-mne" class="btn"><span data-i18n="about_btn">Viac o mne</span><svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="tel:+421948310950" class="btn btn--line"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>+421 948 310 950</a>
     </div>
-    <div style="height:0;"></div>
   </div>
 </section>
-<div class="stats-strip" aria-hidden="true">
-  <div class="stats-inner">
-    <div class="stat reveal">
-      <span class="stat-icon">📥</span>
-      <div class="stat-num">260+</div>
-      <div class="stat-label" data-i18n="stat1">Stiahnutých e-kníh</div>
-    </div>
-    <div class="stat reveal reveal-d1">
-      <span class="stat-icon">📚</span>
-      <div class="stat-num">5</div>
-      <div class="stat-label" data-i18n="stat2">Príručky zadarmo</div>
-    </div>
-    <div class="stat reveal reveal-d2">
-      <span class="stat-icon">🎁</span>
-      <div class="stat-num">0€</div>
-      <div class="stat-label" data-i18n="stat3">Cena stiahnutia</div>
-    </div>
-    <div class="stat reveal reveal-d3">
-      <span class="stat-icon">⚡</span>
-      <div class="stat-num">PDF</div>
-      <div class="stat-label" data-i18n="stat4">Okamžitý download</div>
-    </div>
+
+<div class="stats">
+  <div class="stats-in reveal">
+    <div class="stat"><div class="stat-num">260+</div><div class="stat-label" data-i18n="stat1">Stiahnutých e-kníh</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label" data-i18n="stat2">Príručky zadarmo</div></div>
+    <div class="stat"><div class="stat-num">0 €</div><div class="stat-label" data-i18n="stat3">Cena stiahnutia</div></div>
+    <div class="stat"><div class="stat-num">PDF</div><div class="stat-label" data-i18n="stat4">Okamžitý download</div></div>
   </div>
 </div>
 
-<!-- BENEFITS SECTION -->
-<section class="section benefits-section" aria-label="Výhody">
-  <div class="section-inner">
-    <div class="benefits-layout">
-      <div class="benefits-sticky reveal">
-        <p class="eyebrow" data-i18n="ben_eyebrow">Prečo tieto príručky</p>
-        <h2 class="section-title" data-i18n="ben_title">Každá situácia si zaslúži konkrétny návod</h2>
-        <p class="section-sub" style="margin-top:0.5rem;color:var(--gold);" data-i18n="ben_sub">Žiadna teória. Každá príručka vychádza z reálnych prípadov a dáva vám konkrétne kroky.</p>
+<section class="band books" id="books" aria-labelledby="books-title">
+  <div class="wrap">
+    <div class="books-head reveal">
+      <div>
+        <h2 class="title" id="books-title" data-i18n="books_title">5 e-kníh o nehnuteľnostiach</h2>
+        <p class="lead" data-i18n="books_sub">Každá je zadarmo. Prvý byt, dedičstvo, exekúcia, rozvod, reťazový obchod.</p>
       </div>
-      <div class="benefits-grid">
-        <div class="benefit-item reveal reveal-d1">
-          <div class="benefit-icon">🎯</div>
-          <h3 data-i18n="ben1_h">Priamo k veci</h3>
-          <p data-i18n="ben1_p">Žiadna teória navyše. Každá e-kniha je zameraná presne na vašu situáciu a dáva konkrétne kroky.</p>
-        </div>
-        <div class="benefit-item reveal reveal-d2">
-          <div class="benefit-icon">⚡</div>
-          <h3 data-i18n="ben2_h">Okamžité stiahnutie</h3>
-          <p data-i18n="ben2_p">Zadáte email, stiahne sa PDF. Žiadne čakanie, žiadne registrácie, žiadny spam.</p>
-        </div>
-        <div class="benefit-item reveal reveal-d1">
-          <div class="benefit-icon">🛡️</div>
-          <h3 data-i18n="ben3_h">Z praxe makléra</h3>
-          <p data-i18n="ben3_p">Obsah vychádza z reálnych prípadov - nie z učebníc. Chyby, ktoré tu popisujem, som videl na vlastné oči.</p>
-        </div>
-        <div class="benefit-item reveal reveal-d2">
-          <div class="benefit-icon">💰</div>
-          <h3 data-i18n="ben4_h">Ušetrite tisíce eur</h3>
-          <p data-i18n="ben4_p">Jedna prehliadnutá chyba pri predaji môže stáť tisíce eur. Tieto príručky sú investícia s okamžitou návratnosťou.</p>
-        </div>
-        <div class="benefit-item reveal reveal-d1">
-          <div class="benefit-icon">📋</div>
-          <h3 data-i18n="ben5_h">Checklisty a vzory</h3>
-          <p data-i18n="ben5_p">Každá kniha obsahuje praktické checklisty a vzory dokumentov, ktoré môžete použiť hneď.</p>
-        </div>
-        <div class="benefit-item reveal reveal-d2">
-          <div class="benefit-icon">🤝</div>
-          <h3 data-i18n="ben6_h">Osobná konzultácia</h3>
-          <p data-i18n="ben6_p">Ak budete potrebovať pomoc, som tu. Kontaktujte ma priamo - bez záväzkov.</p>
-        </div>
+      <a href="/eknihy" class="btn"><span data-i18n="books_cta_btn">Otvoriť knižnicu e-kníh zadarmo</span><svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="shelf reveal">
+      <li><a href="/prvy-byt"><span class="cover" style="--c:#2a5fa0"><span class="cover-ico" aria-hidden="true">✨</span><span class="cover-title" data-i18n="book1_title">Váš prvý byt</span><span class="cover-foot" aria-hidden="true"><span>2025</span><span>PDF</span></span></span><span class="shelf-tag" style="display:block" data-i18n="book1_tag">Prvá kúpa · Nový začiatok</span></a></li>
+      <li><a href="/dedicstvo"><span class="cover" style="--c:#3a7028"><span class="cover-ico" aria-hidden="true">📜</span><span class="cover-title" data-i18n="book2_title">Zdedený byt</span><span class="cover-foot" aria-hidden="true"><span>2025</span><span>PDF</span></span></span><span class="shelf-tag" style="display:block" data-i18n="book2_tag">Dedičstvo · Papierovačky</span></a></li>
+      <li><a href="/exekucia"><span class="cover" style="--c:#8a2a2a"><span class="cover-ico" aria-hidden="true">⚠️</span><span class="cover-title" data-i18n="book3_title">Exekúcia na dverách</span><span class="cover-foot" aria-hidden="true"><span>2025</span><span>PDF</span></span></span><span class="shelf-tag" style="display:block" data-i18n="book3_tag">Dlhová kríza · Naliehavosť</span></a></li>
+      <li><a href="/rozvod"><span class="cover" style="--c:#7a5018"><span class="cover-ico" aria-hidden="true">⚖️</span><span class="cover-title" data-i18n="book4_face_title">Rozvod a majetok</span><span class="cover-foot" aria-hidden="true"><span>2025</span><span>PDF</span></span></span><span class="shelf-tag" style="display:block" data-i18n="book4_tag">Rozvod · Nový začiatok</span></a></li>
+      <li><a href="/retazovy-obchod"><span class="cover" style="--c:#4e2a80"><span class="cover-ico" aria-hidden="true">🔗</span><span class="cover-title" data-i18n="book5_title">Reťazový obchod</span><span class="cover-foot" aria-hidden="true"><span>2025</span><span>PDF</span></span></span><span class="shelf-tag" style="display:block" data-i18n="book5_tag">Predaj + kúpa · Koordinácia</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="hypoteka-kalkulacka" aria-labelledby="calc-title">
+  <div class="wrap calc-grid">
+    <div class="reveal">
+      <h2 class="title" id="calc-title" data-i18n="kalkcta_title">Hypotekárna kalkulačka</h2>
+      <p class="lead" data-i18n="kalkcta_sub">Vypočítajte si mesačnú splátku, celkovú sumu a pomer istiny a úrokov — okamžite a zadarmo.</p>
+      <div class="calc-act">
+        <a href="/kalkulacka" id="calcLink" class="btn"><span data-i18n="kalkcta_btn">Otvoriť kalkulačku</span><svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="note" data-i18n="kalkcta_note">Žiadna registrácia. Výsledok okamžite.</p>
       </div>
+    </div>
+    <div class="calc-box reveal">
+      <div class="calc-out"><span data-i18n="result_label">Mesačná splátka</span><output id="cOut" for="cLoan cRate cYears">501 €</output></div>
+      <div class="calc-row"><label for="cLoan"><span data-i18n="lbl_loan">Výška úveru</span><strong id="cLoanV">100 000 €</strong></label><input type="range" id="cLoan" min="10000" max="500000" step="5000" value="100000"></div>
+      <div class="calc-row"><label for="cRate"><span data-i18n="lbl_rate">Úroková sadzba</span><strong id="cRateV">3.5 %</strong></label><input type="range" id="cRate" min="0.5" max="10" step="0.1" value="3.5"></div>
+      <div class="calc-row"><label for="cYears"><span data-i18n="lbl_years">Doba splácania</span><strong><span id="cYearsV">25</span> <span data-i18n="years_suffix">rokov</span></strong></label><input type="range" id="cYears" min="5" max="30" step="1" value="25"></div>
     </div>
   </div>
 </section>
 
-<!-- BOTTOM CTA -->
-<section class="cta-section" aria-label="Vybrať e-knihu">
-  <div class="section-inner" style="text-align:center">
-    <p class="eyebrow" style="color:var(--gold);" data-i18n="cta_eyebrow">Začni hneď</p>
-    <h2 class="section-title" data-i18n="cta_title">Ktorá situácia sa vás týka?</h2>
-    <p data-i18n="cta_sub" style="margin-bottom:2rem">Vyberte e-knihu a stiahnite ju zadarmo.</p>
-    <a href="/eknihy" style="display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#fff;font-size:1rem;font-weight:700;padding:1.1rem 2.2rem;border-radius:12px;text-decoration:none;box-shadow:0 12px 28px rgba(200,133,31,0.35);transition:background 0.2s,transform 0.15s;" onmouseover="this.style.background='#E8A83A';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#C8851F';this.style.transform='translateY(0)'">
-      <span data-i18n="cta_btn">📚 Otvoriť knižnicu e-kníh →</span>
-    </a>
-    <p class="cta-note" data-i18n="cta_note" style="margin-top:1.5rem">🔒 Tvoje dáta sú v bezpečí. Žiadny spam. Odhlásenie kedykoľvek.</p>
+<section class="band why" aria-labelledby="why-title">
+  <div class="wrap why-grid">
+    <div class="why-head reveal">
+      <h2 class="title" id="why-title" data-i18n="ben_title">Každá situácia si zaslúži konkrétny návod</h2>
+      <p class="lead" data-i18n="ben_sub">Žiadna teória. Každá príručka vychádza z reálnych prípadov a dáva vám konkrétne kroky.</p>
+    </div>
+    <ul class="why-list">
+      <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><h3 data-i18n="ben1_h">Priamo k veci</h3><p data-i18n="ben1_p">Žiadna teória navyše. Každá e-kniha je zameraná presne na vašu situáciu a dáva konkrétne kroky.</p></li>
+      <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg><h3 data-i18n="ben2_h">Okamžité stiahnutie</h3><p data-i18n="ben2_p">Zadáte email, stiahne sa PDF. Žiadne čakanie, žiadne registrácie, žiadny spam.</p></li>
+      <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><h3 data-i18n="ben3_h">Z praxe makléra</h3><p data-i18n="ben3_p">Obsah vychádza z reálnych prípadov - nie z učebníc. Chyby, ktoré tu popisujem, som videl na vlastné oči.</p></li>
+      <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-euro"/></svg><h3 data-i18n="ben4_h">Ušetrite tisíce eur</h3><p data-i18n="ben4_p">Jedna prehliadnutá chyba pri predaji môže stáť tisíce eur. Tieto príručky sú investícia s okamžitou návratnosťou.</p></li>
+      <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><h3 data-i18n="ben5_h">Checklisty a vzory</h3><p data-i18n="ben5_p">Každá kniha obsahuje praktické checklisty a vzory dokumentov, ktoré môžete použiť hneď.</p></li>
+      <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg><h3 data-i18n="ben6_h">Osobná konzultácia</h3><p data-i18n="ben6_p">Ak budete potrebovať pomoc, som tu. Kontaktujte ma priamo - bez záväzkov.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band end" aria-labelledby="end-title">
+  <div class="wrap reveal">
+    <h2 class="title" id="end-title" data-i18n="cta_title">Ktorá situácia sa vás týka?</h2>
+    <p class="lead" data-i18n="cta_sub">Vyberte e-knihu a stiahnite ju zadarmo.</p>
+    <div class="end-act">
+      <a href="/eknihy" class="btn"><span data-i18n="cta_btn">Otvoriť knižnicu e-kníh</span><svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="tel:+421948310950" class="btn btn--line"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="float_ph">Zavolať Radovanovi</span></a>
+    </div>
+    <p class="note" data-i18n="cta_note">Tvoje dáta sú v bezpečí. Žiadny spam. Odhlásenie kedykoľvek.</p>
   </div>
 </section>
 
 </div><!-- /#realitny-trh -->
-
-<!-- FOOTER -->
-<footer>
-    <p>© 2025 Radovan Vaník · Reality Najbývanie · Realitný maklér <a href="https://www.realitynb.sk" target="_blank" rel="noopener" style="color:#fff;font-weight:600;">Ružomberok</a> · Liptovský Mikuláš · Dolný Kubín</p>
-    <div class="footer-links">
-      <a href="tel:+421948310950" aria-label="Zavolat +421 948 310 950">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-        <span class="ft-label">+421 948 310 950</span>
-      </a>
-      <a href="https://www.najbyvanie.sk" target="_blank" rel="noopener" aria-label="najbyvanie.sk">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-        <span class="ft-label">najbyvanie.sk</span>
-      </a>
-      <a href="https://www.facebook.com/radovan.vanik" target="_blank" rel="noopener" aria-label="Facebook">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        <span class="ft-label">Facebook</span>
-      </a>
-      <a href="https://www.instagram.com/radovanvanik" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-        <span class="ft-label">Instagram</span>
-      </a>
-      <a href="https://eur-lex.europa.eu/legal-content/SK/TXT/PDF/?uri=CELEX:32016R0679&from=SK" target="_blank" rel="noopener" aria-label="Ochrana súkromia">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12V11c0 4.52-3.08 8.76-7 9.93-3.92-1.17-7-5.41-7-9.93V6.3l7-3.12zM11 7v6h2V7h-2zm0 8v2h2v-2h-2z"/></svg>
-        <span class="ft-label">Ochrana súkromia</span>
-      </a>
-    </div>
-  </footer>
-
-</main><!-- /#main-content -->
-
-<!-- MODAL -->
-<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title-el">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()" aria-label="Zatvoriť">✕</button>
-    <div id="modal-form-wrap">
-      <div class="modal-tag" id="modal-tag-el"></div>
-      <h2 class="modal-title" id="modal-title-el" data-i18n="modal_title">Stiahnite si e-knihu zadarmo</h2>
-      <div class="modal-hook" id="modal-hook-el"></div>
-      <label class="modal-label" for="modal-email-input" data-i18n="modal_label">Zadaj email a stiahni zadarmo</label>
-      <div class="modal-lock-row">
-        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="5" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 5V3.5a2 2 0 0 1 4 0V5" stroke="currentColor" stroke-width="1.2"/></svg>
-        <span data-i18n="modal_lock">Vaše informácie sú v bezpečí. Diskrétnosť je prioritou.</span>
-      </div>
-      <div class="modal-row">
-        <input type="email" id="modal-email-input" class="modal-email" placeholder="tvoj@email.sk" autocomplete="email" />
-        <button class="modal-submit" id="modal-submit-btn" onclick="handleDownload()" data-i18n="modal_submit">Stiahnuť →</button>
-      </div>
-      <p class="modal-err" id="modal-err-el"></p>
-      <p class="modal-privacy" data-i18n="modal_privacy">🔒 Žiadny spam. Odhlásenie kedykoľvek.</p>
-    </div>
-    <div class="modal-success" id="modal-success-wrap">
-      <div class="modal-success-icon">✅</div>
-      <h3 data-i18n="success_h3">Výborne! Sťahovanie začína.</h3>
-      <p data-i18n="success_p">Skontroluj svoju emailovú schránku - pošleme ti aj potvrdenie.</p>
-      <div style="margin-top:1.5rem; padding:1rem; background:rgba(200,133,31,0.06); border-radius:10px; text-align:left;">
-        <p data-i18n="success_call_text" style="font-size:0.82rem; color:var(--muted); margin-bottom:0.75rem;">Chceš sa poradiť osobne? Zavolaj mi - bezplatne a bez záväzkov.</p>
-        <a href="tel:+421948310950" style="display:flex; align-items:center; justify-content:center; gap:0.5rem; background:var(--gold); color:var(--white); padding:0.75rem 1.25rem; border-radius:8px; font-weight:700; font-size:0.9rem; text-decoration:none; box-shadow:0 4px 16px rgba(200,133,31,0.35);">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-          <span data-i18n="success_call_btn">Zavolajte mi: +421 948 310 950</span>
-        </a>
-        <p data-i18n="success_call_note" style="font-size:0.7rem; color:var(--muted); text-align:center; margin-top:0.5rem;">Konzultácia zadarmo · Online aj osobne · RK, LM, DK</p>
-      </div>
-    </div>
-  </div>
-</div>
+</main>
 
 <!-- FLOATING CONTACT BUTTONS -->
 <div class="floats" aria-label="Kontakt">
@@ -1684,590 +435,323 @@
 </div>
 
 <script>
-  /* ─── GLOBAL VARS ───────────────────────────────────── */
-  var bsCur = -1;
-
-  /* ─── BOOK DATA ─────────────────────────────────────── */
-  const BOOKS = {
-    'prvy-byt': {
-      tag: 'Prvá kúpa · Nový začiatok',
-      title: 'Váš prvý byt',
-      hook: 'Pamätám si ten pocit – chcete vlastné bývanie, ale neviete, kde začať. Hypotéka, právnik, kataster, skryté vady... Každý vám radí niečo iné a vy sa bojíte urobiť chybu za desaťtisíce eur. Tento e-book je váš kompas.',
-      quote: '„Konečne som rozumel, čo podpisujem. Táto príručka mi ušetrila veľa stresu." - Klient, január 2025',
-      file: 'ebook-prvy-byt'
-    },
-    dedicstvo: {
-      tag: 'Dedičstvo · Zmätok, papierovačky',
-      title: 'Zdedený byt',
-      hook: 'Dedičstvo by malo byť darom, nie bremenom. Často však prichádza spolu s právnymi záludnosťami, dlhmi alebo nezhodami v rodine. Táto príručka vás prevedie procesom od kontroly listu vlastníctva až po úspešný predaj.',
-      quote: '„Vedel nám poradiť aj v situáciách, keď si notár nebol istý. Odporúčam." - Klientka, marec 2025',
-      file: 'ebook-dedicstvo'
-    },
-    exekucia: {
-      tag: 'Dlhová kríza · Strach, naliehavosť',
-      title: 'Exekúcia na dverách',
-      hook: 'Pocit, že vám pod nohami horí pôda, poznám. V tejto situácii nie je priestor na chyby ani na vyčkávanie. Táto e-kniha je váš akčný plán, ako predísť dražbe a predať nehnuteľnosť za podmienok, ktoré vám dovolia začať znova s čistým štítom.',
-      quote: '„Pomohol mi vyriešiť situáciu, o ktorej som sa bál hovoriť. Profesionálne a diskrétne." - Klient, február 2025',
-      file: 'ebook-exekucia'
-    },
-    rozvod: {
-      tag: 'Rozvod · Bolesť, nový začiatok',
-      title: 'Rozvod a predaj majetku',
-      hook: 'Rozchod je sám o sebe dosť ťažký. Pomôžem vám premeniť spoločnú nehnuteľnosť na kapitál, ktorý vám obom umožní ísť vlastnou cestou – rýchlo, férovo a s chladnou hlavou.',
-      quote: '„Neveria mi, čo všetko mi poradil ešte pred podpisom zmluvy. Ušetrila som tisíce." - Klientka, máj 2025',
-      file: 'ebook-rozvod'
-    },
-    'retazovy-obchod': {
-      tag: 'Predaj + kúpa · Koordinácia',
-      title: 'Reťazový obchod',
-      hook: 'Predávate byt s hypotékou a zároveň kupujete nový? Musíte zladiť dve banky, dva katastre a dva predaje - a ešte sa medzitým niekde vysťahovať. Táto príručka vás prevedie celým procesom krok za krokom.',
-      quote: '„Bez tejto príručky by sme to nezvládli. Všetko bolo zrazu jasné." - Klient, jún 2025',
-      file: 'ebook-retazovy-obchod'
-    }
-  };
-
-  let currentBook = null;
-
-  /* ─── MODAL ─────────────────────────────────────────── */
-  function openModal(bookId) {
-    if (!BOOKS[bookId]) return;
-    currentBook = bookId;
-    const b = BOOKS[bookId];
-    document.getElementById('modal-tag-el').textContent   = b.tag;
-    document.getElementById('modal-title-el').textContent = b.title;
-    document.getElementById('modal-hook-el').textContent  = b.hook;
-    // Quote
-    let quoteEl = document.getElementById('modal-quote-el');
-    if (!quoteEl) {
-      quoteEl = document.createElement('div');
-      quoteEl.id = 'modal-quote-el';
-      quoteEl.className = 'modal-quote';
-      document.getElementById('modal-hook-el').after(quoteEl);
-    }
-    quoteEl.textContent = b.quote || '';
-    document.getElementById('modal-form-wrap').style.display    = 'block';
-    document.getElementById('modal-success-wrap').style.display = 'none';
-    document.getElementById('modal-email-input').value = '';
-    document.getElementById('modal-err-el').style.display = 'none';
-    const btn = document.getElementById('modal-submit-btn');
-    btn.textContent = t('modal_submit'); btn.disabled = false;
-    document.getElementById('modal-overlay').classList.add('open');
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => document.getElementById('modal-email-input').focus(), 300);
-    if (typeof gtag !== 'undefined') gtag('event', 'ebook_modal_open', { ebook: bookId });
-  }
-
-  function closeModal() {
-    document.getElementById('modal-overlay').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  document.getElementById('modal-overlay').addEventListener('click', e => {
-    if (e.target === e.currentTarget) closeModal();
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-  /* ─── DOWNLOAD HANDLER ──────────────────────────────── */
-  async function handleDownload() {
-    const emailEl = document.getElementById('modal-email-input');
-    const btnEl   = document.getElementById('modal-submit-btn');
-    const errEl   = document.getElementById('modal-err-el');
-    const email   = emailEl.value.trim();
-
-    errEl.style.display = 'none';
-    emailEl.style.borderColor = '';
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      emailEl.style.borderColor = '#D94F3B';
-      errEl.textContent = t('modal_email_err');
-      errEl.style.display = 'block';
-      emailEl.focus();
-      return;
-    }
-
-    btnEl.textContent = t('modal_sending'); btnEl.disabled = true;
-
-    try {
-      const res  = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, bookType: BOOKS[currentBook].file })
-      });
-      const data = await res.json();
-
-      if (res.ok && data.success) {
-        document.getElementById('modal-form-wrap').style.display    = 'none';
-        document.getElementById('modal-success-wrap').style.display = '';
-        if (typeof gtag !== 'undefined') gtag('event', 'ebook_download', { ebook: currentBook });
-        return;
-      }
-      throw new Error(data.error || 'Chyba servera');
-    } catch (err) {
-      btnEl.textContent = t('modal_submit'); btnEl.disabled = false;
-      emailEl.style.borderColor = '#D94F3B';
-      errEl.textContent = t('modal_server_err');
-      errEl.style.display = 'block';
-      console.error(err);
-    }
-  }
-
-  document.getElementById('modal-email-input').addEventListener('keydown', e => {
-    if (e.key === 'Enter') { e.preventDefault(); handleDownload(); }
-  });
-
-  /* Keyboard access for book cards */
-  document.querySelectorAll('.book-card').forEach(card => {
-    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } });
-  });
-
-  /* ─── LANGUAGE SWITCHER ─────────────────────────────── */
   const TRANSLATIONS = {
-    sk: {
-      nav_cta: 'Vybrať e-knihu →',
-      nav_projekty: 'Iné projekty',
-      nav_omne: 'O mne',
-      nav_mapa: 'Mapa ponúk',
-      nav_faq: 'FAQ',
-      nav_blog: 'Blog',
-      nav_ocenenie: 'Oceniť nehnuteľnosť →',
-      nav_ocenenie_mobile: '🏠 Oceniť nehnuteľnosť zadarmo',
-      mob_cta: 'Stiahnuť e-knihu zadarmo →',
-      hero_eyebrow: 'Som Radovan Vaník',
-      hero_h1: 'Mám dve tváre:',
-      hero_h1_hl: 'Realitný maklér a tvorca digitálnych nástrojov.',
-      hero_sub: 'Jeden cieľ – predať vašu nehnuteľnosť za maximum.',
-      path1_title: 'Realitný trh',
-      path1_hook: 'Kupujete prvý byt? Dedíte? Riešite exekúciu či rozvod? Pomôžem vám s 5 e-knihami zdarma, hypotekárnou kalkulačkou a bezplatným ocenením nehnuteľnosti — než urobíte krok, ktorý sa dá len ťažko vrátiť.',
-      path1_cta: 'Preskúmať realitný trh →',
-      path2_title: 'IT projekty',
-      path2_hook: 'Popri realitách si programujem appky, dashboardy a weby — od festivalového jarmoku s horúcim vínom až po firmu na betónové ploty.',
-      path2_cta: 'Pozrieť IT projekty →',
-      about_verify: 'Certifikovaný maklér · Reality Najbývanie',
-      about_name: 'Radovan Vaník',
-      about_mini_text: 'Pomáham ľuďom v regiónoch <strong style="color:rgba(255,255,255,0.75)">Ružomberok, Liptovský Mikuláš a Dolný Kubín</strong> prejsť realitnými zmenami bez stresu a finančných strát.',
-      about_btn: 'Viac o mne',
-      books_eyebrow: 'Bezplatné príručky',
-      books_title: '5 e-kníh o nehnuteľnostiach',
-      books_sub: 'Každá je zadarmo. Prvý byt, dedičstvo, exekúcia, rozvod, reťazový obchod.',
-      books_cta_btn: '📚 Otvoriť knižnicu e-kníh zadarmo →',
-      kalkcta_eyebrow: 'Bezplatný nástroj',
-      kalkcta_title: 'Hypotekárna kalkulačka',
-      kalkcta_sub: 'Vypočítajte si mesačnú splátku, celkovú sumu a pomer istiny a úrokov — okamžite a zadarmo.',
-      kalkcta_btn: '🧮 Otvoriť kalkulačku →',
-      kalkcta_note: 'Žiadna registrácia. Výsledok okamžite.',
-      stat1: 'Stiahnutých e-kníh',
-      stat2: 'Príručky zadarmo',
-      stat3: 'Cena stiahnutia',
-      stat4: 'Okamžitý download',
-      ben_eyebrow: 'Prečo tieto príručky',
-      ben_title: 'Každá situácia si zaslúži konkrétny návod',
-      ben_sub: 'Žiadna teória. Každá príručka vychádza z reálnych prípadov a dáva vám konkrétne kroky.',
-      ben1_h: 'Priamo k veci',
-      ben1_p: 'Žiadna teória navyše. Každá e-kniha je zameraná presne na vašu situáciu a dáva konkrétne kroky.',
-      ben2_h: 'Okamžité stiahnutie',
-      ben2_p: 'Zadáte email, stiahne sa PDF. Žiadne čakanie, žiadne registrácie, žiadny spam.',
-      ben3_h: 'Z praxe makléra',
-      ben3_p: 'Obsah vychádza z reálnych prípadov - nie z učebníc. Chyby, ktoré tu popisujem, som videl na vlastné oči.',
-      ben4_h: 'Ušetrite tisíce eur',
-      ben4_p: 'Jedna prehliadnutá chyba pri predaji môže stáť tisíce eur. Tieto príručky sú investícia s okamžitou návratnosťou.',
-      ben5_h: 'Checklisty a vzory',
-      ben5_p: 'Každá kniha obsahuje praktické checklisty a vzory dokumentov, ktoré môžete použiť hneď.',
-      ben6_h: 'Osobná konzultácia',
-      ben6_p: 'Ak budete potrebovať pomoc, som tu. Kontaktujte ma priamo - bez záväzkov.',
-      cta_eyebrow: 'Začni hneď',
-      cta_title: 'Ktorá situácia sa vás týka?',
-      cta_sub: 'Vyberte e-knihu a stiahnite ju zadarmo.',
-      cta_note: '🔒 Tvoje dáta sú v bezpečí. Žiadny spam. Odhlásenie kedykoľvek.',
-      cta_btn: '📚 Otvoriť knižnicu e-kníh →',
-      modal_title: 'Stiahnite si e-knihu zadarmo',
-      modal_label: 'Zadaj email a stiahni zadarmo',
-      modal_privacy: '🔒 Žiadny spam. Odhlásenie kedykoľvek.',
-      modal_lock: 'Vaše informácie sú v bezpečí. Diskrétnosť je prioritou.',
-      modal_submit: 'Stiahnuť →',
-      modal_sending: 'Posielam…',
-      modal_email_err: 'Zadaj platný email.',
-      modal_server_err: 'Nastala chyba. Skús to znova.',
-      success_h3: 'Výborne! Sťahovanie začína.',
-      success_p: 'Skontroluj svoju emailovú schránku - pošleme ti aj potvrdenie.',
-      success_call_text: 'Chceš sa poradiť osobne? Zavolaj mi - bezplatne a bez záväzkov.',
-      success_call_btn: 'Zavolajte mi: +421 948 310 950',
-      success_call_note: 'Konzultácia zadarmo · Online aj osobne · RK, LM, DK',
-      float_wa: 'Napíšte na WhatsApp',
-      float_ph: 'Zavolať Radovanovi',
+    "sk": {
+      "hero_eyebrow": "Som Radovan Vaník",
+      "hero_h1_hl": "Realitný maklér a tvorca digitálnych nástrojov.",
+      "hero_sub": "Jeden cieľ – predať vašu nehnuteľnosť za maximum.",
+      "path1_title": "Realitný trh",
+      "path1_hook": "Kupujete prvý byt? Dedíte? Riešite exekúciu či rozvod? Pomôžem vám s 5 e-knihami zdarma, hypotekárnou kalkulačkou a bezplatným ocenením nehnuteľnosti — než urobíte krok, ktorý sa dá len ťažko vrátiť.",
+      "path1_cta": "Preskúmať realitný trh",
+      "path2_title": "IT projekty",
+      "path2_hook": "Popri realitách si programujem appky, dashboardy a weby — od festivalového jarmoku s horúcim vínom až po firmu na betónové ploty.",
+      "path2_cta": "Pozrieť IT projekty",
+      "about_verify": "Certifikovaný maklér · Reality Najbývanie",
+      "about_name": "Radovan Vaník",
+      "about_mini_text": "Pomáham ľuďom v regiónoch <strong>Ružomberok, Liptovský Mikuláš a Dolný Kubín</strong> prejsť realitnými zmenami bez stresu a finančných strát.",
+      "about_btn": "Viac o mne",
+      "stat1": "Stiahnutých e-kníh",
+      "stat2": "Príručky zadarmo",
+      "stat3": "Cena stiahnutia",
+      "stat4": "Okamžitý download",
+      "books_title": "5 e-kníh o nehnuteľnostiach",
+      "books_sub": "Každá je zadarmo. Prvý byt, dedičstvo, exekúcia, rozvod, reťazový obchod.",
+      "books_cta_btn": "Otvoriť knižnicu e-kníh zadarmo",
+      "book1_title": "Váš prvý byt",
+      "book1_tag": "Prvá kúpa · Nový začiatok",
+      "book2_title": "Zdedený byt",
+      "book2_tag": "Dedičstvo · Papierovačky",
+      "book3_title": "Exekúcia na dverách",
+      "book3_tag": "Dlhová kríza · Naliehavosť",
+      "book4_face_title": "Rozvod a majetok",
+      "book4_tag": "Rozvod · Nový začiatok",
+      "book5_title": "Reťazový obchod",
+      "book5_tag": "Predaj + kúpa · Koordinácia",
+      "kalkcta_title": "Hypotekárna kalkulačka",
+      "kalkcta_sub": "Vypočítajte si mesačnú splátku, celkovú sumu a pomer istiny a úrokov — okamžite a zadarmo.",
+      "kalkcta_btn": "Otvoriť kalkulačku",
+      "kalkcta_note": "Žiadna registrácia. Výsledok okamžite.",
+      "result_label": "Mesačná splátka",
+      "lbl_loan": "Výška úveru",
+      "lbl_rate": "Úroková sadzba",
+      "lbl_years": "Doba splácania",
+      "years_suffix": "rokov",
+      "ben_title": "Každá situácia si zaslúži konkrétny návod",
+      "ben_sub": "Žiadna teória. Každá príručka vychádza z reálnych prípadov a dáva vám konkrétne kroky.",
+      "ben1_h": "Priamo k veci",
+      "ben1_p": "Žiadna teória navyše. Každá e-kniha je zameraná presne na vašu situáciu a dáva konkrétne kroky.",
+      "ben2_h": "Okamžité stiahnutie",
+      "ben2_p": "Zadáte email, stiahne sa PDF. Žiadne čakanie, žiadne registrácie, žiadny spam.",
+      "ben3_h": "Z praxe makléra",
+      "ben3_p": "Obsah vychádza z reálnych prípadov - nie z učebníc. Chyby, ktoré tu popisujem, som videl na vlastné oči.",
+      "ben4_h": "Ušetrite tisíce eur",
+      "ben4_p": "Jedna prehliadnutá chyba pri predaji môže stáť tisíce eur. Tieto príručky sú investícia s okamžitou návratnosťou.",
+      "ben5_h": "Checklisty a vzory",
+      "ben5_p": "Každá kniha obsahuje praktické checklisty a vzory dokumentov, ktoré môžete použiť hneď.",
+      "ben6_h": "Osobná konzultácia",
+      "ben6_p": "Ak budete potrebovať pomoc, som tu. Kontaktujte ma priamo - bez záväzkov.",
+      "cta_title": "Ktorá situácia sa vás týka?",
+      "cta_sub": "Vyberte e-knihu a stiahnite ju zadarmo.",
+      "cta_btn": "Otvoriť knižnicu e-kníh",
+      "float_ph": "Zavolať Radovanovi",
+      "cta_note": "Tvoje dáta sú v bezpečí. Žiadny spam. Odhlásenie kedykoľvek.",
+      "float_wa": "Napíšte na WhatsApp"
     },
-    en: {
-      nav_cta: 'Choose an e-book →',
-      nav_projekty: 'Other projects',
-      nav_omne: 'About me',
-      nav_mapa: 'Listings map',
-      nav_faq: 'FAQ',
-      nav_blog: 'Blog',
-      nav_ocenenie: 'Value your property →',
-      nav_ocenenie_mobile: '🏠 Free property valuation',
-      mob_cta: 'Download a free e-book →',
-      hero_eyebrow: "I'm Radovan Vaník",
-      hero_h1: 'I have two sides:',
-      hero_h1_hl: 'Real estate agent and creator of digital tools.',
-      hero_sub: 'One goal – to sell your property for the maximum.',
-      path1_title: 'Real estate',
-      path1_hook: "Buying your first home? Inheriting a property? Dealing with foreclosure or divorce? I'll help with 5 free e-books, a mortgage calculator and a free property valuation — before you take a step that's hard to undo.",
-      path1_cta: 'Explore real estate →',
-      path2_title: 'IT projects',
-      path2_hook: 'Alongside real estate, I build apps, dashboards and websites — from a festival mulled-wine stand to a concrete-fence company.',
-      path2_cta: 'View IT projects →',
-      about_verify: 'Certified agent · Reality Najbývanie',
-      about_name: 'Radovan Vaník',
-      about_mini_text: 'I help people in <strong style="color:rgba(255,255,255,0.75)">Ružomberok, Liptovský Mikuláš and Dolný Kubín</strong> get through real-estate changes without stress or financial loss.',
-      about_btn: 'More about me',
-      books_eyebrow: 'Free guides',
-      books_title: '5 e-books on real estate',
-      books_sub: 'Every one is free. First home, inheritance, foreclosure, divorce, chain transaction.',
-      books_cta_btn: '📚 Open the free e-book library →',
-      kalkcta_eyebrow: 'Free tool',
-      kalkcta_title: 'Mortgage calculator',
-      kalkcta_sub: 'Work out your monthly payment, total cost and principal-to-interest ratio — instantly and for free.',
-      kalkcta_btn: '🧮 Open the calculator →',
-      kalkcta_note: 'No registration. Instant result.',
-      stat1: 'E-books downloaded',
-      stat2: 'Free guides',
-      stat3: 'Download price',
-      stat4: 'Instant download',
-      ben_eyebrow: 'Why these guides',
-      ben_title: 'Every situation deserves a concrete plan',
-      ben_sub: 'No theory. Every guide is based on real cases and gives you concrete steps.',
-      ben1_h: 'Straight to the point',
-      ben1_p: 'No extra theory. Each e-book is focused exactly on your situation and gives concrete steps.',
-      ben2_h: 'Instant download',
-      ben2_p: 'Enter your email, the PDF downloads. No waiting, no registration, no spam.',
-      ben3_h: "From an agent's practice",
-      ben3_p: "The content comes from real cases, not textbooks. I've seen with my own eyes the mistakes described here.",
-      ben4_h: 'Save thousands of euros',
-      ben4_p: 'One overlooked mistake in a sale can cost thousands of euros. These guides pay for themselves instantly.',
-      ben5_h: 'Checklists and templates',
-      ben5_p: 'Each book includes practical checklists and document templates you can use right away.',
-      ben6_h: 'Personal consultation',
-      ben6_p: "If you need help, I'm here. Contact me directly - no obligation.",
-      cta_eyebrow: 'Start now',
-      cta_title: 'Which situation applies to you?',
-      cta_sub: 'Choose an e-book and download it for free.',
-      cta_note: '🔒 Your data is safe. No spam. Unsubscribe anytime.',
-      cta_btn: '📚 Open the e-book library →',
-      modal_title: 'Download the e-book for free',
-      modal_label: 'Enter your email to download for free',
-      modal_privacy: '🔒 No spam. Unsubscribe anytime.',
-      modal_lock: 'Your information is safe. Discretion is a priority.',
-      modal_submit: 'Download →',
-      modal_sending: 'Sending…',
-      modal_email_err: 'Enter a valid email.',
-      modal_server_err: 'Something went wrong. Please try again.',
-      success_h3: 'Great! Your download is starting.',
-      success_p: "Check your inbox - we'll send you a confirmation too.",
-      success_call_text: 'Want to talk it through in person? Call me - free and no obligation.',
-      success_call_btn: 'Call me: +421 948 310 950',
-      success_call_note: 'Free consultation · Online or in person · RK, LM, DK',
-      float_wa: 'Message on WhatsApp',
-      float_ph: 'Call Radovan',
+    "en": {
+      "hero_eyebrow": "I'm Radovan Vaník",
+      "hero_h1_hl": "Real estate agent and creator of digital tools.",
+      "hero_sub": "One goal – to sell your property for the maximum.",
+      "path1_title": "Real estate",
+      "path1_hook": "Buying your first home? Inheriting a property? Dealing with foreclosure or divorce? I'll help with 5 free e-books, a mortgage calculator and a free property valuation — before you take a step that's hard to undo.",
+      "path1_cta": "Explore real estate",
+      "path2_title": "IT projects",
+      "path2_hook": "Alongside real estate, I build apps, dashboards and websites — from a festival mulled-wine stand to a concrete-fence company.",
+      "path2_cta": "View IT projects",
+      "about_verify": "Certified agent · Reality Najbývanie",
+      "about_name": "Radovan Vaník",
+      "about_mini_text": "I help people in <strong>Ružomberok, Liptovský Mikuláš and Dolný Kubín</strong> get through real-estate changes without stress or financial loss.",
+      "about_btn": "More about me",
+      "stat1": "E-books downloaded",
+      "stat2": "Free guides",
+      "stat3": "Download price",
+      "stat4": "Instant download",
+      "books_title": "5 e-books on real estate",
+      "books_sub": "Every one is free. First home, inheritance, foreclosure, divorce, chain transaction.",
+      "books_cta_btn": "Open the free e-book library",
+      "book1_title": "Your first home",
+      "book1_tag": "First purchase · A fresh start",
+      "book2_title": "An inherited property",
+      "book2_tag": "Inheritance · Paperwork",
+      "book3_title": "Foreclosure at the door",
+      "book3_tag": "Debt crisis · Urgency",
+      "book4_face_title": "Divorce & assets",
+      "book4_tag": "Divorce · A fresh start",
+      "book5_title": "Chain transaction",
+      "book5_tag": "Sell + buy · Coordination",
+      "kalkcta_title": "Mortgage calculator",
+      "kalkcta_sub": "Work out your monthly payment, total cost and principal-to-interest ratio — instantly and for free.",
+      "kalkcta_btn": "Open the calculator",
+      "kalkcta_note": "No registration. Instant result.",
+      "result_label": "Monthly payment",
+      "lbl_loan": "Loan amount",
+      "lbl_rate": "Interest rate",
+      "lbl_years": "Repayment period",
+      "years_suffix": "years",
+      "ben_title": "Every situation deserves a concrete plan",
+      "ben_sub": "No theory. Every guide is based on real cases and gives you concrete steps.",
+      "ben1_h": "Straight to the point",
+      "ben1_p": "No extra theory. Each e-book is focused exactly on your situation and gives concrete steps.",
+      "ben2_h": "Instant download",
+      "ben2_p": "Enter your email, the PDF downloads. No waiting, no registration, no spam.",
+      "ben3_h": "From an agent's practice",
+      "ben3_p": "The content comes from real cases, not textbooks. I've seen with my own eyes the mistakes described here.",
+      "ben4_h": "Save thousands of euros",
+      "ben4_p": "One overlooked mistake in a sale can cost thousands of euros. These guides pay for themselves instantly.",
+      "ben5_h": "Checklists and templates",
+      "ben5_p": "Each book includes practical checklists and document templates you can use right away.",
+      "ben6_h": "Personal consultation",
+      "ben6_p": "If you need help, I'm here. Contact me directly - no obligation.",
+      "cta_title": "Which situation applies to you?",
+      "cta_sub": "Choose an e-book and download it for free.",
+      "cta_btn": "Open the e-book library",
+      "float_ph": "Call Radovan",
+      "cta_note": "Your data is safe. No spam. Unsubscribe anytime.",
+      "float_wa": "Message on WhatsApp"
     },
-    ua: {
-      nav_cta: 'Обрати електронну книгу →',
-      nav_projekty: 'Інші проєкти',
-      nav_omne: 'Про мене',
-      nav_mapa: 'Карта пропозицій',
-      nav_faq: 'Питання',
-      nav_blog: 'Блог',
-      nav_ocenenie: 'Оцінити нерухомість →',
-      nav_ocenenie_mobile: '🏠 Безкоштовна оцінка нерухомості',
-      mob_cta: 'Завантажити е-книгу безкоштовно →',
-      hero_eyebrow: 'Я Радован Ваник',
-      hero_h1: 'У мене два обличчя:',
-      hero_h1_hl: 'Агент з нерухомості та творець цифрових інструментів.',
-      hero_sub: 'Одна мета – продати вашу нерухомість за максимальну ціну.',
-      path1_title: 'Ринок нерухомості',
-      path1_hook: 'Купуєте першу квартиру? Отримуєте спадщину? Маєте справу з виконавчим провадженням чи розлученням? Допоможу 5 безкоштовними е-книгами, іпотечним калькулятором та безкоштовною оцінкою нерухомості — перш ніж ви зробите крок, який важко скасувати.',
-      path1_cta: 'Переглянути ринок нерухомості →',
-      path2_title: 'IT-проєкти',
-      path2_hook: 'Окрім нерухомості, я розробляю застосунки, дашборди та вебсайти — від ятки з гарячим вином на фестивалі до компанії з виробництва бетонних заборів.',
-      path2_cta: 'Переглянути IT-проєкти →',
-      about_verify: 'Сертифікований агент · Reality Najbývanie',
-      about_name: 'Радован Ваник',
-      about_mini_text: 'Допомагаю людям у регіонах <strong style="color:rgba(255,255,255,0.75)">Ружомберок, Липтовскі Мікулаш та Долний Кубін</strong> пройти через зміни у нерухомості без стресу та фінансових втрат.',
-      about_btn: 'Більше про мене',
-      books_eyebrow: 'Безкоштовні посібники',
-      books_title: '5 е-книг про нерухомість',
-      books_sub: 'Кожна безкоштовна. Перше житло, спадщина, виконавче провадження, розлучення, ланцюгова угода.',
-      books_cta_btn: '📚 Відкрити безкоштовну бібліотеку е-книг →',
-      kalkcta_eyebrow: 'Безкоштовний інструмент',
-      kalkcta_title: 'Іпотечний калькулятор',
-      kalkcta_sub: 'Розрахуйте щомісячний платіж, загальну суму та співвідношення основної суми і відсотків — миттєво і безкоштовно.',
-      kalkcta_btn: '🧮 Відкрити калькулятор →',
-      kalkcta_note: 'Без реєстрації. Миттєвий результат.',
-      stat1: 'Завантажень е-книг',
-      stat2: 'Безкоштовних посібників',
-      stat3: 'Ціна завантаження',
-      stat4: 'Миттєве завантаження',
-      ben_eyebrow: 'Чому саме ці посібники',
-      ben_title: 'Кожна ситуація заслуговує на конкретний план дій',
-      ben_sub: 'Без теорії. Кожен посібник базується на реальних випадках і дає конкретні кроки.',
-      ben1_h: 'Прямо до суті',
-      ben1_p: 'Без зайвої теорії. Кожна е-книга стосується саме вашої ситуації і дає конкретні кроки.',
-      ben2_h: 'Миттєве завантаження',
-      ben2_p: 'Введіть email — PDF завантажиться. Без очікування, без реєстрації, без спаму.',
-      ben3_h: 'З практики агента',
-      ben3_p: 'Зміст базується на реальних випадках, а не на підручниках. Помилки, які я описую, я бачив на власні очі.',
-      ben4_h: 'Заощадьте тисячі євро',
-      ben4_p: 'Одна непомічена помилка під час продажу може коштувати тисячі євро. Ці посібники окупаються миттєво.',
-      ben5_h: 'Чеклисти та шаблони',
-      ben5_p: 'Кожна книга містить практичні чеклисти та шаблони документів, які можна використати одразу.',
-      ben6_h: 'Особиста консультація',
-      ben6_p: 'Якщо потрібна допомога, я тут. Зв’яжіться зі мною напряму - без жодних зобов’язань.',
-      cta_eyebrow: 'Почніть зараз',
-      cta_title: 'Яка ситуація стосується вас?',
-      cta_sub: 'Оберіть е-книгу і завантажте її безкоштовно.',
-      cta_note: '🔒 Ваші дані в безпеці. Без спаму. Відписка у будь-який час.',
-      cta_btn: '📚 Відкрити бібліотеку е-книг →',
-      modal_title: 'Завантажте е-книгу безкоштовно',
-      modal_label: 'Введіть email, щоб завантажити безкоштовно',
-      modal_privacy: '🔒 Без спаму. Відписка у будь-який час.',
-      modal_lock: 'Ваша інформація в безпеці. Конфіденційність — пріоритет.',
-      modal_submit: 'Завантажити →',
-      modal_sending: 'Надсилаю…',
-      modal_email_err: 'Введіть дійсний email.',
-      modal_server_err: 'Сталася помилка. Спробуйте ще раз.',
-      success_h3: 'Чудово! Завантаження починається.',
-      success_p: 'Перевірте свою поштову скриньку - надішлемо вам і підтвердження.',
-      success_call_text: 'Хочете порадитися особисто? Зателефонуйте мені - безкоштовно і без зобов’язань.',
-      success_call_btn: 'Зателефонуйте мені: +421 948 310 950',
-      success_call_note: 'Безкоштовна консультація · Онлайн або особисто · RK, LM, DK',
-      float_wa: 'Написати у WhatsApp',
-      float_ph: 'Зателефонувати Радовану',
+    "ua": {
+      "hero_eyebrow": "Я Радован Ваник",
+      "hero_h1_hl": "Агент з нерухомості та творець цифрових інструментів.",
+      "hero_sub": "Одна мета – продати вашу нерухомість за максимальну ціну.",
+      "path1_title": "Ринок нерухомості",
+      "path1_hook": "Купуєте першу квартиру? Отримуєте спадщину? Маєте справу з виконавчим провадженням чи розлученням? Допоможу 5 безкоштовними е-книгами, іпотечним калькулятором та безкоштовною оцінкою нерухомості — перш ніж ви зробите крок, який важко скасувати.",
+      "path1_cta": "Переглянути ринок нерухомості",
+      "path2_title": "IT-проєкти",
+      "path2_hook": "Окрім нерухомості, я розробляю застосунки, дашборди та вебсайти — від ятки з гарячим вином на фестивалі до компанії з виробництва бетонних заборів.",
+      "path2_cta": "Переглянути IT-проєкти",
+      "about_verify": "Сертифікований агент · Reality Najbývanie",
+      "about_name": "Радован Ваник",
+      "about_mini_text": "Допомагаю людям у регіонах <strong>Ружомберок, Липтовскі Мікулаш та Долний Кубін</strong> пройти через зміни у нерухомості без стресу та фінансових втрат.",
+      "about_btn": "Більше про мене",
+      "stat1": "Завантажень е-книг",
+      "stat2": "Безкоштовних посібників",
+      "stat3": "Ціна завантаження",
+      "stat4": "Миттєве завантаження",
+      "books_title": "5 е-книг про нерухомість",
+      "books_sub": "Кожна безкоштовна. Перше житло, спадщина, виконавче провадження, розлучення, ланцюгова угода.",
+      "books_cta_btn": "Відкрити безкоштовну бібліотеку е-книг",
+      "book1_title": "Ваше перше житло",
+      "book1_tag": "Перша купівля · Новий початок",
+      "book2_title": "Успадкована квартира",
+      "book2_tag": "Спадщина · Папери",
+      "book3_title": "Виконавче провадження на порозі",
+      "book3_tag": "Боргова криза · Терміновість",
+      "book4_face_title": "Розлучення й майно",
+      "book4_tag": "Розлучення · Новий початок",
+      "book5_title": "Ланцюгова угода",
+      "book5_tag": "Продаж + купівля · Координація",
+      "kalkcta_title": "Іпотечний калькулятор",
+      "kalkcta_sub": "Розрахуйте щомісячний платіж, загальну суму та співвідношення основної суми і відсотків — миттєво і безкоштовно.",
+      "kalkcta_btn": "Відкрити калькулятор",
+      "kalkcta_note": "Без реєстрації. Миттєвий результат.",
+      "result_label": "Щомісячний платіж",
+      "lbl_loan": "Сума кредиту",
+      "lbl_rate": "Відсоткова ставка",
+      "lbl_years": "Термін погашення",
+      "years_suffix": "років",
+      "ben_title": "Кожна ситуація заслуговує на конкретний план дій",
+      "ben_sub": "Без теорії. Кожен посібник базується на реальних випадках і дає конкретні кроки.",
+      "ben1_h": "Прямо до суті",
+      "ben1_p": "Без зайвої теорії. Кожна е-книга стосується саме вашої ситуації і дає конкретні кроки.",
+      "ben2_h": "Миттєве завантаження",
+      "ben2_p": "Введіть email — PDF завантажиться. Без очікування, без реєстрації, без спаму.",
+      "ben3_h": "З практики агента",
+      "ben3_p": "Зміст базується на реальних випадках, а не на підручниках. Помилки, які я описую, я бачив на власні очі.",
+      "ben4_h": "Заощадьте тисячі євро",
+      "ben4_p": "Одна непомічена помилка під час продажу може коштувати тисячі євро. Ці посібники окупаються миттєво.",
+      "ben5_h": "Чеклисти та шаблони",
+      "ben5_p": "Кожна книга містить практичні чеклисти та шаблони документів, які можна використати одразу.",
+      "ben6_h": "Особиста консультація",
+      "ben6_p": "Якщо потрібна допомога, я тут. Зв’яжіться зі мною напряму - без жодних зобов’язань.",
+      "cta_title": "Яка ситуація стосується вас?",
+      "cta_sub": "Оберіть е-книгу і завантажте її безкоштовно.",
+      "cta_btn": "Відкрити бібліотеку е-книг",
+      "float_ph": "Зателефонувати Радовану",
+      "cta_note": "Ваші дані в безпеці. Без спаму. Відписка у будь-який час.",
+      "float_wa": "Написати у WhatsApp"
     },
-    de: {
-      nav_cta: 'E-Book wählen →',
-      nav_projekty: 'Andere Projekte',
-      nav_omne: 'Über mich',
-      nav_mapa: 'Angebotskarte',
-      nav_faq: 'FAQ',
-      nav_blog: 'Blog',
-      nav_ocenenie: 'Immobilie bewerten →',
-      nav_ocenenie_mobile: '🏠 Kostenlose Immobilienbewertung',
-      mob_cta: 'E-Book kostenlos herunterladen →',
-      hero_eyebrow: 'Ich bin Radovan Vaník',
-      hero_h1: 'Ich habe zwei Seiten:',
-      hero_h1_hl: 'Immobilienmakler und Entwickler digitaler Werkzeuge.',
-      hero_sub: 'Ein Ziel – Ihre Immobilie zum Höchstpreis zu verkaufen.',
-      path1_title: 'Immobilienmarkt',
-      path1_hook: 'Kaufen Sie Ihre erste Wohnung? Erben Sie eine Immobilie? Geht es um Zwangsvollstreckung oder Scheidung? Ich helfe mit 5 kostenlosen E-Books, einem Hypothekenrechner und einer kostenlosen Immobilienbewertung — bevor Sie einen Schritt tun, der sich kaum zurücknehmen lässt.',
-      path1_cta: 'Immobilienmarkt entdecken →',
-      path2_title: 'IT-Projekte',
-      path2_hook: 'Neben Immobilien entwickle ich Apps, Dashboards und Websites — vom Glühweinstand auf dem Festival bis zur Firma für Betonzäune.',
-      path2_cta: 'IT-Projekte ansehen →',
-      about_verify: 'Zertifizierter Makler · Reality Najbývanie',
-      about_name: 'Radovan Vaník',
-      about_mini_text: 'Ich helfe Menschen in den Regionen <strong style="color:rgba(255,255,255,0.75)">Ružomberok, Liptovský Mikuláš und Dolný Kubín</strong>, Immobilienveränderungen ohne Stress und finanzielle Verluste zu bewältigen.',
-      about_btn: 'Mehr über mich',
-      books_eyebrow: 'Kostenlose Ratgeber',
-      books_title: '5 E-Books über Immobilien',
-      books_sub: 'Jeder ist kostenlos. Erste Wohnung, Erbschaft, Zwangsvollstreckung, Scheidung, Kettengeschäft.',
-      books_cta_btn: '📚 Kostenlose E-Book-Bibliothek öffnen →',
-      kalkcta_eyebrow: 'Kostenloses Tool',
-      kalkcta_title: 'Hypothekenrechner',
-      kalkcta_sub: 'Berechnen Sie Ihre monatliche Rate, die Gesamtsumme und das Verhältnis von Tilgung zu Zinsen — sofort und kostenlos.',
-      kalkcta_btn: '🧮 Rechner öffnen →',
-      kalkcta_note: 'Keine Registrierung. Sofortiges Ergebnis.',
-      stat1: 'Heruntergeladene E-Books',
-      stat2: 'Kostenlose Ratgeber',
-      stat3: 'Preis des Downloads',
-      stat4: 'Sofortiger Download',
-      ben_eyebrow: 'Warum diese Ratgeber',
-      ben_title: 'Jede Situation verdient eine konkrete Anleitung',
-      ben_sub: 'Keine Theorie. Jeder Ratgeber basiert auf echten Fällen und gibt Ihnen konkrete Schritte.',
-      ben1_h: 'Direkt auf den Punkt',
-      ben1_p: 'Keine zusätzliche Theorie. Jedes E-Book ist genau auf Ihre Situation ausgerichtet und gibt konkrete Schritte vor.',
-      ben2_h: 'Sofortiger Download',
-      ben2_p: 'E-Mail eingeben, PDF wird heruntergeladen. Kein Warten, keine Registrierung, kein Spam.',
-      ben3_h: 'Aus der Praxis des Maklers',
-      ben3_p: 'Der Inhalt basiert auf echten Fällen - nicht auf Lehrbüchern. Die hier beschriebenen Fehler habe ich mit eigenen Augen gesehen.',
-      ben4_h: 'Sparen Sie tausende Euro',
-      ben4_p: 'Ein übersehener Fehler beim Verkauf kann tausende Euro kosten. Diese Ratgeber zahlen sich sofort aus.',
-      ben5_h: 'Checklisten und Vorlagen',
-      ben5_p: 'Jedes Buch enthält praktische Checklisten und Dokumentvorlagen, die Sie sofort nutzen können.',
-      ben6_h: 'Persönliche Beratung',
-      ben6_p: 'Falls Sie Hilfe brauchen, bin ich da. Kontaktieren Sie mich direkt - unverbindlich.',
-      cta_eyebrow: 'Jetzt starten',
-      cta_title: 'Welche Situation betrifft Sie?',
-      cta_sub: 'Wählen Sie ein E-Book und laden Sie es kostenlos herunter.',
-      cta_note: '🔒 Ihre Daten sind sicher. Kein Spam. Jederzeit abmeldbar.',
-      cta_btn: '📚 E-Book-Bibliothek öffnen →',
-      modal_title: 'Laden Sie das E-Book kostenlos herunter',
-      modal_label: 'E-Mail eingeben und kostenlos herunterladen',
-      modal_privacy: '🔒 Kein Spam. Jederzeit abmeldbar.',
-      modal_lock: 'Ihre Angaben sind sicher. Diskretion hat Priorität.',
-      modal_submit: 'Herunterladen →',
-      modal_sending: 'Wird gesendet…',
-      modal_email_err: 'Geben Sie eine gültige E-Mail-Adresse ein.',
-      modal_server_err: 'Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.',
-      success_h3: 'Ausgezeichnet! Der Download startet.',
-      success_p: 'Prüfen Sie Ihr E-Mail-Postfach - wir senden Ihnen auch eine Bestätigung.',
-      success_call_text: 'Möchten Sie sich persönlich beraten lassen? Rufen Sie mich an - kostenlos und unverbindlich.',
-      success_call_btn: 'Rufen Sie mich an: +421 948 310 950',
-      success_call_note: 'Kostenlose Beratung · Online oder persönlich · RK, LM, DK',
-      float_wa: 'Auf WhatsApp schreiben',
-      float_ph: 'Radovan anrufen',
-    },
+    "de": {
+      "hero_eyebrow": "Ich bin Radovan Vaník",
+      "hero_h1_hl": "Immobilienmakler und Entwickler digitaler Werkzeuge.",
+      "hero_sub": "Ein Ziel – Ihre Immobilie zum Höchstpreis zu verkaufen.",
+      "path1_title": "Immobilienmarkt",
+      "path1_hook": "Kaufen Sie Ihre erste Wohnung? Erben Sie eine Immobilie? Geht es um Zwangsvollstreckung oder Scheidung? Ich helfe mit 5 kostenlosen E-Books, einem Hypothekenrechner und einer kostenlosen Immobilienbewertung — bevor Sie einen Schritt tun, der sich kaum zurücknehmen lässt.",
+      "path1_cta": "Immobilienmarkt entdecken",
+      "path2_title": "IT-Projekte",
+      "path2_hook": "Neben Immobilien entwickle ich Apps, Dashboards und Websites — vom Glühweinstand auf dem Festival bis zur Firma für Betonzäune.",
+      "path2_cta": "IT-Projekte ansehen",
+      "about_verify": "Zertifizierter Makler · Reality Najbývanie",
+      "about_name": "Radovan Vaník",
+      "about_mini_text": "Ich helfe Menschen in den Regionen <strong>Ružomberok, Liptovský Mikuláš und Dolný Kubín</strong>, Immobilienveränderungen ohne Stress und finanzielle Verluste zu bewältigen.",
+      "about_btn": "Mehr über mich",
+      "stat1": "Heruntergeladene E-Books",
+      "stat2": "Kostenlose Ratgeber",
+      "stat3": "Preis des Downloads",
+      "stat4": "Sofortiger Download",
+      "books_title": "5 E-Books über Immobilien",
+      "books_sub": "Jeder ist kostenlos. Erste Wohnung, Erbschaft, Zwangsvollstreckung, Scheidung, Kettengeschäft.",
+      "books_cta_btn": "Kostenlose E-Book-Bibliothek öffnen",
+      "book1_title": "Ihre erste Wohnung",
+      "book1_tag": "Erstkauf · Neuanfang",
+      "book2_title": "Eine geerbte Immobilie",
+      "book2_tag": "Erbschaft · Papierkram",
+      "book3_title": "Zwangsvollstreckung vor der Tür",
+      "book3_tag": "Schuldenkrise · Dringlichkeit",
+      "book4_face_title": "Scheidung & Vermögen",
+      "book4_tag": "Scheidung · Neuanfang",
+      "book5_title": "Kettengeschäft",
+      "book5_tag": "Verkauf + Kauf · Koordination",
+      "kalkcta_title": "Hypothekenrechner",
+      "kalkcta_sub": "Berechnen Sie Ihre monatliche Rate, die Gesamtsumme und das Verhältnis von Tilgung zu Zinsen — sofort und kostenlos.",
+      "kalkcta_btn": "Rechner öffnen",
+      "kalkcta_note": "Keine Registrierung. Sofortiges Ergebnis.",
+      "result_label": "Monatliche Rate",
+      "lbl_loan": "Kreditbetrag",
+      "lbl_rate": "Zinssatz",
+      "lbl_years": "Tilgungsdauer",
+      "years_suffix": "Jahre",
+      "ben_title": "Jede Situation verdient eine konkrete Anleitung",
+      "ben_sub": "Keine Theorie. Jeder Ratgeber basiert auf echten Fällen und gibt Ihnen konkrete Schritte.",
+      "ben1_h": "Direkt auf den Punkt",
+      "ben1_p": "Keine zusätzliche Theorie. Jedes E-Book ist genau auf Ihre Situation ausgerichtet und gibt konkrete Schritte vor.",
+      "ben2_h": "Sofortiger Download",
+      "ben2_p": "E-Mail eingeben, PDF wird heruntergeladen. Kein Warten, keine Registrierung, kein Spam.",
+      "ben3_h": "Aus der Praxis des Maklers",
+      "ben3_p": "Der Inhalt basiert auf echten Fällen - nicht auf Lehrbüchern. Die hier beschriebenen Fehler habe ich mit eigenen Augen gesehen.",
+      "ben4_h": "Sparen Sie tausende Euro",
+      "ben4_p": "Ein übersehener Fehler beim Verkauf kann tausende Euro kosten. Diese Ratgeber zahlen sich sofort aus.",
+      "ben5_h": "Checklisten und Vorlagen",
+      "ben5_p": "Jedes Buch enthält praktische Checklisten und Dokumentvorlagen, die Sie sofort nutzen können.",
+      "ben6_h": "Persönliche Beratung",
+      "ben6_p": "Falls Sie Hilfe brauchen, bin ich da. Kontaktieren Sie mich direkt - unverbindlich.",
+      "cta_title": "Welche Situation betrifft Sie?",
+      "cta_sub": "Wählen Sie ein E-Book und laden Sie es kostenlos herunter.",
+      "cta_btn": "E-Book-Bibliothek öffnen",
+      "float_ph": "Radovan anrufen",
+      "cta_note": "Ihre Daten sind sicher. Kein Spam. Jederzeit abmeldbar.",
+      "float_wa": "Auf WhatsApp schreiben"
+    }
   };
 
   function t(key) {
     const lang = (location.pathname.match(/^\/(en|ua|de)(?:\/|$)/)||[])[1] || localStorage.getItem('lang') || 'sk';
-    return (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) || (TRANSLATIONS.sk && TRANSLATIONS.sk[key]) || key;
+    return (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) || TRANSLATIONS.sk[key] || key;
   }
 
-  /* ─── LANGUAGE SWITCHER: APPLY + SET ────────────────── */
-  function setLang(lang){
-  var _lp = location.pathname.replace(/^\/(en|ua|de)(?=\/|$)/, '');
-  var _lt = (lang === 'sk' ? '' : '/' + lang) + (_lp === '' ? '/' : _lp);
-  if (_lt !== location.pathname) { localStorage.setItem('lang', lang); location.href = _lt; return; }
-
+  /* Jazyk je v adrese (/en, /ua, /de) a preklad vkladá server. Ak si návštevník
+     jazyk zvolil skôr a otvorí slovenskú adresu, presmerujeme ho. */
+  function setLang(lang) {
+    const base = location.pathname.replace(/^\/(en|ua|de)(?=\/|$)/, '') || '/';
+    const target = (lang === 'sk' ? '' : '/' + lang) + base;
     localStorage.setItem('lang', lang);
+    if (target !== location.pathname) { location.replace(target + location.hash); return; }
     document.querySelectorAll('[data-i18n]').forEach(el => {
-      const k = el.getAttribute('data-i18n');
-      if (TRANSLATIONS[lang] && TRANSLATIONS[lang][k]) el.innerHTML = TRANSLATIONS[lang][k];
-    });
-    ['sk', 'en', 'ua', 'de'].forEach(l => {
-      const b = document.getElementById('lang-' + l);
-      if (b) b.classList.toggle('active', l === lang);
-      const bm = document.getElementById('lang-' + l + '-m');
-      if (bm) bm.classList.toggle('active', l === lang);
+      const v = TRANSLATIONS[lang] && TRANSLATIONS[lang][el.getAttribute('data-i18n')];
+      if (v) el.innerHTML = v;
     });
   }
   (function () {
     const saved = (location.pathname.match(/^\/(en|ua|de)(?:\/|$)/)||[])[1] || localStorage.getItem('lang') || 'sk';
     if (saved !== 'sk') setLang(saved);
-    else ['sk', 'en', 'ua', 'de'].forEach(l => {
-      const b = document.getElementById('lang-' + l);
-      if (b) b.classList.toggle('active', l === 'sk');
-      const bm = document.getElementById('lang-' + l + '-m');
-      if (bm) bm.classList.toggle('active', l === 'sk');
-    });
   })();
 
-  /* ─── SCROLL TO BOOKS ────────────────────────────────── */
-  function scrollToBooks() {
-    document.getElementById('books').scrollIntoView({ behavior: 'smooth' });
-  }
+  /* ─── ODKRÝVANIE PRI SCROLLOVANÍ ─── */
+  (function () {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.remove('hidden'); io.unobserve(e.target); }
+    }), { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => { el.classList.add('hidden'); io.observe(el); });
+  })();
 
-  /* ─── MOBILE HAMBURGER MENU ──────────────────────────── */
-  function toggleMobileMenu() {
-    const menu = document.getElementById('mobileMenu');
-    const btn  = document.getElementById('navHamburger');
-    const open = menu.classList.toggle('open');
-    btn.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', open);
-  }
-  function closeMobileMenu() {
-    document.getElementById('mobileMenu').classList.remove('open');
-    document.getElementById('navHamburger').classList.remove('open');
-  }
-  // Zatvor menu pri kliknutí mimo
-  document.addEventListener('click', function(e) {
-    const menu = document.getElementById('mobileMenu');
-    const btn  = document.getElementById('navHamburger');
-    if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
-      closeMobileMenu();
-    }
-  });
-
-  /* ─── SCROLL REVEAL ──────────────────────────────────── */
-  window.addEventListener('DOMContentLoaded', () => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.remove('hidden');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => {
-      el.classList.add('hidden');
-      observer.observe(el);
-    });
-  });
-
-  /* ─── "Realitný trh" karta odkryje obsah pod hero sekciou ─── */
-  document.getElementById('path-reality').addEventListener('click', (e) => {
-    e.preventDefault();
-    const target = document.getElementById('realitny-trh');
-    target.classList.add('is-visible');
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
-  /* Odkazy z iných stránok (napr. /#books, /#hypoteka-kalkulacka) musia
-     obsah tiež odkryť, inak by mierili na skrytý element. */
-  window.addEventListener('DOMContentLoaded', () => {
-    if (!location.hash) return;
-    const hashTarget = document.querySelector(location.hash);
+  /* ─── „Realitný trh" odkryje obsah pod úvodom; odkazy ako /#books tiež ─── */
+  (function () {
     const wrap = document.getElementById('realitny-trh');
-    if (hashTarget && wrap && wrap.contains(hashTarget)) {
+    function show(target, smooth) {
       wrap.classList.add('is-visible');
-      setTimeout(() => hashTarget.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
     }
-  });
-
-
-
-  /* ─── BOOKSHELF ─────────────────────────────────────── */
-  const BS_BASE = [
-    {ico:'✨', url:'/prvy-byt',       sk_tag:'Prvá kúpa · Nový začiatok',       sk_title:'Váš prvý byt',            sk_desc:'Kompas pre každého, kto kupuje prvú nehnuteľnosť. Hypotéka, obhliadky, zmluvy, skryté vady - krok za krokom bez zbytočného stresu.'},
-    {ico:'📜', url:'/dedicstvo',      sk_tag:'Dedičstvo · Papierovačky',        sk_title:'Zdedený byt',             sk_desc:'Od kontroly listu vlastníctva až po úspešný predaj. Právne záludnosti, dlhy, nezrovnalosti v rodine - všetko v jednej príručke.'},
-    {ico:'⚠️', url:'/exekucia',       sk_tag:'Dlhová kríza · Naliehavosť',      sk_title:'Exekúcia na dverách',     sk_desc:'Akčný plán ako predísť dražbe a predať za podmienok, ktoré vám dovolia začať znova s čistým štítom.'},
-    {ico:'⚖️', url:'/rozvod',         sk_tag:'Rozvod · Nový začiatok',          sk_title:'Rozvod a predaj majetku', sk_desc:'Premeniť spoločný byt na kapitál pre nový začiatok - rýchlo, férovo a s chladnou hlavou. Bez zbytočných hádok.'},
-    {ico:'🔗', url:'/retazovy-obchod',sk_tag:'Predaj + kúpa · Koordinácia',    sk_title:'Reťazový obchod',         sk_desc:'Predávate s hypotékou a kupujete nový byt naraz? 8 krokov, časová os, checklisty. Koordinácia dvoch bánk.'},
-  ];
-
-  const BS_TRANS = {
-    sk: [
-      {tag:'Prvá kúpa · Nový začiatok',title:'Váš prvý byt',desc:'Kompas pre každého, kto kupuje prvú nehnuteľnosť. Hypotéka, obhliadky, zmluvy, skryté vady - krok za krokom bez zbytočného stresu.'},
-      {tag:'Dedičstvo · Papierovačky',title:'Zdedený byt',desc:'Od kontroly listu vlastníctva až po úspešný predaj. Právne záludnosti, dlhy, nezrovnalosti v rodine - všetko v jednej príručke.'},
-      {tag:'Dlhová kríza · Naliehavosť',title:'Exekúcia na dverách',desc:'Akčný plán ako predísť dražbe a predať za podmienok, ktoré vám dovolia začať znova s čistým štítom.'},
-      {tag:'Rozvod · Nový začiatok',title:'Rozvod a predaj majetku',desc:'Premeniť spoločný byt na kapitál pre nový začiatok - rýchlo, férovo a s chladnou hlavou. Bez zbytočných hádok.'},
-      {tag:'Predaj + kúpa · Koordinácia',title:'Reťazový obchod',desc:'Predávate s hypotékou a kupujete nový byt naraz? 8 krokov, časová os, checklisty. Koordinácia dvoch bánk.'},
-    ],
-  };
-
-  function getBSData() {
-    const lang = (location.pathname.match(/^\/(en|ua|de)(?:\/|$)/)||[])[1] || localStorage.getItem('lang') || 'sk';
-    const trans = BS_TRANS[lang] || BS_TRANS.sk;
-    return BS_BASE.map((b,i) => ({...b, tag: trans[i].tag, title: trans[i].title, desc: trans[i].desc}));
-  }
-  function bsPick(i) {
-    const books = document.querySelectorAll('.bs-book');
-    const panel = document.getElementById('bs-pi');
-    if (!panel) return;
-    if (bsCur === i) {
-      books[i].classList.remove('on');
-      panel.style.opacity = '0';
-      panel.style.transform = 'translateY(10px)';
-      bsCur = -1; return;
+    document.getElementById('path-reality').addEventListener('click', e => {
+      e.preventDefault();
+      history.replaceState(null, '', '#realitny-trh');
+      show(wrap, true);
+    });
+    function fromHash() {
+      const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (target && wrap.contains(target)) show(target, false);
     }
-    books.forEach((b,j) => b.classList.toggle('on', j === i));
-    bsCur = i;
-    const d = getBSData()[i];
-    document.getElementById('bs-ico').textContent = d.ico;
-    document.getElementById('bs-tag').textContent = d.tag;
-    document.getElementById('bs-title').textContent = d.title;
-    document.getElementById('bs-desc').textContent = d.desc;
-    document.getElementById('bs-btn').href = d.url;
-    panel.style.transition = 'none';
-    panel.style.opacity = '0';
-    panel.style.transform = 'translateY(10px)';
-    setTimeout(() => {
-      panel.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
-      panel.style.opacity = '1';
-      panel.style.transform = 'none';
-    }, 30);
-  }
-  window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => bsPick(0), 600);
-  });
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  })();
+
+  /* ─── KALKULAČKA (rovnaký vzorec ako na /kalkulacka) ─── */
+  (function () {
+    const $ = id => document.getElementById(id);
+    const loan = $('cLoan'), rate = $('cRate'), years = $('cYears'), link = $('calcLink');
+    const base = link.getAttribute('href');
+    const eur = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0€';
+    function calc() {
+      const L = +loan.value, r = +rate.value / 1200, n = years.value * 12;
+      const M = L * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      $('cOut').textContent = eur(M);
+      $('cLoanV').textContent = eur(L);
+      $('cRateV').textContent = (+rate.value).toFixed(1) + '\u00a0%';
+      $('cYearsV').textContent = years.value;
+      [loan, rate, years].forEach(el => el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%'));
+    }
+    function carry() { link.href = base + '?uver=' + loan.value + '&urok=' + rate.value + '&roky=' + years.value; }
+    [loan, rate, years].forEach(el => el.addEventListener('input', () => { calc(); carry(); }));
+    calc();
+  })();
 </script>
 
 </body>

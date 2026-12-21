@@ -24,13 +24,6 @@ const BOOK_TITLES = {
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-function sendHtmlNoCache(res, filePath) {
-    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-    res.setHeader('Pragma', 'no-cache');
-    res.setHeader('Expires', '0');
-    res.sendFile(filePath);
-}
-
 // Prečíta stránku, doplní hreflang/canonical (a prípadne preloží obsah pre en/ua/de)
 // a pošle výsledné HTML. urlLangSegment = null pre sk, inak 'en' | 'ua' | 'de'.
 function sendLocalizedHtml(res, filePath, canonicalPath, urlLangSegment) {
@@ -70,9 +63,19 @@ app.use(compression());
 app.use(cors());
 app.use(express.json());
 
+const subpages = ['prvy-byt', 'dedicstvo', 'exekucia', 'rozvod', 'retazovy-obchod', 'o-mne', 'mapa', 'faq', 'blogy', 'ocenenie-bytu', 'eknihy', 'kalkulacka', 'projekty', 'naklady-dashboard'];
+
 // ─── Homepage (sk, default) — pred static middleware, aby sme mohli doplniť hreflang ──
 app.get('/', (req, res) => {
     sendLocalizedHtml(res, path.join(__dirname, 'public', 'index.html'), '/', null);
+});
+
+// ─── /stránka.html → /stránka (musí byť pred static, inak by sa poslal surový súbor bez menu) ──
+app.get(/^\/([a-z0-9-]+)\.html$/, (req, res, next) => {
+    const page = req.params[0];
+    if (page === 'index') return res.redirect(301, '/');
+    if (subpages.includes(page)) return res.redirect(301, `/${page}`);
+    next();
 });
 
 app.use(express.static(path.join(__dirname, 'public'), {
@@ -150,20 +153,10 @@ app.get('/api/maps-key', (req, res) => {
     res.json({ key: process.env.GOOGLE_MAPS_API_KEY });
 });
 
-// ─── PRESMEROVANIE /index.html → / (SEO: zamedzí duplikátu) ──────────────
-app.get('/index.html', (req, res) => {
-    res.redirect(301, '/');
-});
-
-// ─── PODSTRÁNKY E-KNÍH ────────────────────────────────────────────────────
-const subpages = ['prvy-byt', 'dedicstvo', 'exekucia', 'rozvod', 'retazovy-obchod', 'o-mne', 'mapa', 'faq', 'blogy', 'ocenenie-bytu', 'eknihy', 'kalkulacka', 'projekty', 'naklady-dashboard'];
+// ─── PODSTRÁNKY ───────────────────────────────────────────────────────────
 subpages.forEach(page => {
     app.get(`/${page}`, (req, res) => {
         sendLocalizedHtml(res, path.join(__dirname, 'public', `${page}.html`), `/${page}`, null);
-    });
-    // Presmerovanie /stránka.html → /stránka
-    app.get(`/${page}.html`, (req, res) => {
-        res.redirect(301, `/${page}`);
     });
 });
 
@@ -293,7 +286,7 @@ app.get('/robots.txt', (req, res) => {
 });
 
 app.get('*', (req, res) => {
-    sendHtmlNoCache(res, path.join(__dirname, 'public', 'index.html'));
+    sendLocalizedHtml(res, path.join(__dirname, 'public', 'index.html'), '/', null);
 });
 
 app.listen(PORT, () => {

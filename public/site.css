@@ -1,0 +1,104 @@
+/* Spoločný vzhľad pre všetky stránky: hlavička, pätička a základné správanie.
+   Farby a fonty sú pôvodné farby a fonty webu. */
+:root {
+  --sh-h: 60px;
+  --sh-gold: #C8851F;
+  --sh-gold-mid: #E8A83A;
+  --sh-line: rgba(255, 255, 255, 0.09);
+}
+html { scroll-padding-top: var(--sh-h); }
+h1, h2, h3 { text-wrap: balance; }
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--sh-gold-mid); outline-offset: 3px; }
+
+/* ── Hlavička ── */
+.sh-skip { position: fixed; top: -60px; left: 12px; z-index: 400; padding: 10px 16px; border-radius: 8px; background: var(--sh-gold); color: #000; font-weight: 600; font-size: 0.85rem; }
+.sh-skip:focus { top: 10px; }
+.sh {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 210; height: var(--sh-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+  padding: 0 clamp(1.1rem, 3vw, 2.5rem);
+  background: rgba(10, 10, 10, 0.9);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--sh-line);
+  font-family: 'Inter', 'DM Sans', system-ui, sans-serif;
+}
+.sh a, .sh-menu a { text-decoration: none; }
+.sh-brand { font-family: 'Cormorant Garamond', 'Playfair Display', serif; font-size: 1.45rem; font-weight: 700; color: #fff; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
+.sh-nav { display: flex; gap: clamp(0.9rem, 1.5vw, 1.5rem); margin: 0 auto; }
+.sh-nav a { position: relative; padding: 0.5rem 0; font-size: 0.85rem; font-weight: 500; color: rgba(255, 255, 255, 0.72); white-space: nowrap; transition: color 0.2s; }
+.sh-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.2rem; height: 1px; background: var(--sh-gold); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+.sh-nav a:hover, .sh-nav a.is-active { color: #fff; }
+.sh-nav a:hover::after, .sh-nav a.is-active::after { transform: scaleX(1); }
+.sh-end { display: flex; align-items: center; gap: 0.7rem; }
+.sh-lang { display: flex; align-items: center; gap: 2px; }
+.sh-lang .lang-btn { display: flex; align-items: center; justify-content: center; width: 30px; height: 28px; padding: 0; border-radius: 6px; background: none; box-shadow: none; opacity: 0.5; transform: none; transition: opacity 0.2s; }
+.sh-lang .lang-btn:hover { opacity: 1; transform: none; }
+.sh-lang .lang-btn.active { opacity: 1; background: none; box-shadow: inset 0 0 0 1px var(--sh-gold); }
+.sh-lang .lang-btn img { width: 20px; height: 14px; object-fit: cover; border-radius: 2px; display: block; }
+.sh-phone { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; color: var(--sh-gold-mid); border: 1px solid rgba(200, 133, 31, 0.4); transition: background 0.2s; }
+.sh-phone:hover { background: rgba(200, 133, 31, 0.16); }
+.sh-cta { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 1rem; border-radius: 8px; background: var(--sh-gold); color: #0a0a0a; font-size: 0.85rem; font-weight: 600; white-space: nowrap; transition: background 0.2s; }
+.sh-cta:hover { background: var(--sh-gold-mid); }
+.sh-burger { display: none; position: relative; width: 40px; height: 40px; margin-right: -8px; background: none; border: 0; cursor: pointer; }
+.sh-burger span { position: absolute; left: 9px; right: 9px; height: 2px; border-radius: 2px; background: #fff; transition: transform 0.25s, top 0.25s; }
+.sh-burger span:nth-child(1) { top: 15px; }
+.sh-burger span:nth-child(2) { top: 23px; }
+.sh-burger[aria-expanded="true"] span { top: 19px; }
+.sh-burger[aria-expanded="true"] span:nth-child(1) { transform: rotate(45deg); }
+.sh-burger[aria-expanded="true"] span:nth-child(2) { transform: rotate(-45deg); }
+
+.sh-menu { position: fixed; inset: var(--sh-h) 0 0; z-index: 205; overflow-y: auto; display: flex; flex-direction: column; gap: 1.25rem; padding: 1rem 1.25rem 2rem; background: #0a0a0a; font-family: 'Inter', 'DM Sans', system-ui, sans-serif; }
+.sh-menu[hidden] { display: none; }
+.sh-menu nav { display: flex; flex-direction: column; }
+.sh-menu nav a { padding: 0.8rem 0; border-bottom: 1px solid var(--sh-line); font-family: 'Cormorant Garamond', 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; line-height: 1.2; color: #fff; }
+.sh-menu nav a.is-active { color: var(--sh-gold-mid); }
+.sh-menu .sh-cta { height: 50px; font-size: 1rem; }
+.sh-menu-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.sh-menu-tel { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; color: var(--sh-gold-mid); font-weight: 600; }
+.sh-menu .lang-btn { width: 42px; height: 40px; }
+.sh-menu .lang-btn img { width: 24px; height: 17px; }
+.sh-open, .sh-open body { overflow: hidden; }
+.sh-open .floats { visibility: hidden; }
+
+/* Dlhšie preklady (ukrajinčina) by sa tesne nad mobilným menu nezmestili. */
+@media (min-width: 1121px) and (max-width: 1200px) {
+  .sh-nav { gap: 0.8rem; }
+  .sh-nav a { font-size: 0.82rem; }
+  .sh-end { gap: 0.5rem; }
+  .sh-end > .sh-phone { display: none; }
+}
+@media (max-width: 1120px) {
+  .sh-nav, .sh-end > .sh-lang { display: none; }
+  .sh-burger { display: block; }
+}
+@media (max-width: 480px) {
+  .sh { gap: 0.75rem; }
+  .sh-brand { font-size: 1.3rem; }
+  .sh-end { gap: 0.5rem; }
+  .sh-end > .sh-cta { display: none; }
+}
+
+/* ── Pätička ── */
+footer.sf { background: #000; border-top: 1px solid rgba(200, 133, 31, 0.2); padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 3rem) 1.5rem; text-align: left; font-family: 'Inter', 'DM Sans', system-ui, sans-serif; }
+.sf-in { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1.7fr 1fr 1.3fr 1fr; gap: 2.5rem 2rem; }
+footer.sf a { color: rgba(255, 255, 255, 0.72); text-decoration: none; transition: color 0.2s; }
+footer.sf a:hover { color: var(--sh-gold-mid); }
+footer.sf .sf-name { display: inline-block; margin-bottom: 0.6rem; font-family: 'Cormorant Garamond', 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; line-height: 1; color: #fff; }
+footer.sf p { margin: 0; padding: 0; font-size: 0.85rem; line-height: 1.8; color: rgba(255, 255, 255, 0.6); }
+.sf-col { display: flex; flex-direction: column; align-items: flex-start; }
+.sf-col h2 { margin: 0 0 0.6rem; font-family: inherit; font-size: 0.85rem; font-weight: 600; letter-spacing: 0; color: var(--sh-gold-mid); }
+.sf-col a { padding: 0.28rem 0; font-size: 0.87rem; line-height: 1.45; }
+.sf-end { max-width: 1160px; margin: 2.5rem auto 0; padding-top: 1.25rem; border-top: 1px solid var(--sh-line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.8rem; color: rgba(255, 255, 255, 0.55); }
+@media (max-width: 860px) {
+  .sf-in { grid-template-columns: 1fr 1fr; }
+  .sf-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) { .sf-end { padding-right: 4.5rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Na mobile je telefón stále v hlavičke; druhý by iba prekrýval text. */
+@media (max-width: 760px) { .floats .float-ph { display: none; } }
