@@ -24,13 +24,13 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--gold:#C8851F;--gold-mid:#E8A83A}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;background:#0a0a0a;color:#fff;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter', 'Inter nahrada',system-ui,sans-serif;background:#0a0a0a;color:#fff;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#0a0a0a}::-webkit-scrollbar-thumb{background:rgba(200,133,31,0.4);border-radius:4px}
 .hero{padding:90px clamp(1.25rem,5vw,3rem) 2rem;max-width:900px;margin:0 auto;text-align:center}
 .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-mid);display:inline-flex;align-items:center;gap:8px;margin-bottom:0.8rem}
 .eyebrow::before,.eyebrow::after{content:'';width:16px;height:1px;background:#C8851F}
-.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:0.6rem}
+.hero h1{font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:0.6rem}
 .hero h1 em{font-style:italic;background:linear-gradient(135deg,#FFE066,#C8851F);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .hero-sub{font-size:1rem;color:rgba(255,255,255,0.8)}
 .map-section{padding:2rem clamp(1.25rem,5vw,3rem);max-width:1100px;margin:0 auto}
@@ -54,7 +54,7 @@ a{text-decoration:none;color:inherit}
 .map-corner.bl{bottom:12px;left:12px;border-bottom:2px solid rgba(200,133,31,0.5);border-left:2px solid rgba(200,133,31,0.5)}
 .map-corner.br{bottom:12px;right:12px;border-bottom:2px solid rgba(200,133,31,0.5);border-right:2px solid rgba(200,133,31,0.5)}
 .map-badge{position:absolute;top:1rem;right:1rem;z-index:20;background:rgba(10,10,10,0.92);border:1px solid rgba(200,133,31,0.45);border-radius:12px;padding:0.75rem 1.1rem;backdrop-filter:blur(12px);text-align:center}
-.map-badge-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:#C8851F;line-height:1}
+.map-badge-num{font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;font-size:1.8rem;font-weight:700;color:#C8851F;line-height:1}
 .map-badge-lbl{font-size:12px;color:rgba(255,255,255,0.8);margin-top:3px}
 .api-notice{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);z-index:20;background:rgba(10,10,10,0.88);border:1px solid rgba(200,133,31,0.25);border-radius:8px;padding:0.5rem 1rem;font-size:11px;color:rgba(200,133,31,0.55);backdrop-filter:blur(8px);white-space:nowrap}
 .map-footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1rem 1.25rem;background:#000;border-top:1px solid rgba(200,133,31,0.15);padding:2rem clamp(1.25rem,5vw,3rem);text-align:center}
@@ -71,7 +71,7 @@ a{text-decoration:none;color:inherit}
 .info-card-title{font-size:1.02rem;font-weight:700;color:#E8A83A;margin-bottom:0.3rem}
 .info-card-text{font-size:0.92rem;color:rgba(255,255,255,0.82);line-height:1.6}
 .cta-bar{margin:2rem auto 4rem;width:calc(100% - 2*clamp(1.25rem,5vw,3rem));max-width:1004px;background:rgba(200,133,31,0.06);border:1px solid rgba(200,133,31,0.3);border-radius:16px;padding:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
-.cta-bar-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:0.2rem}
+.cta-bar-title{font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:0.2rem}
 .cta-bar-sub{font-size:0.95rem;color:rgba(255,255,255,0.8)}
 .cta-btns{display:flex;gap:0.75rem;flex-wrap:wrap}
 .btn-gold{background:var(--gold);color:#000;padding:0.7rem 1.4rem;border-radius:8px;font-size:0.85rem;font-weight:700;transition:background 0.2s,transform 0.15s}
@@ -88,7 +88,7 @@ a{text-decoration:none;color:inherit}
 html, body { overscroll-behavior-x: none; }
 body { touch-action: pan-y pinch-zoom; }
 .map-filters{padding:0.7rem 1.5rem;display:flex;gap:0.45rem;flex-wrap:wrap;border-bottom:1px solid rgba(200,133,31,0.12)}
-.mf-btn{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.81);padding:0.5rem 0.95rem;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:5px;font-family:'Inter',sans-serif}
+.mf-btn{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.81);padding:0.5rem 0.95rem;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:5px;font-family:'Inter', 'Inter nahrada',sans-serif}
 .mf-btn:hover{border-color:rgba(200,133,31,0.4);color:rgba(255,255,255,0.82);background:rgba(200,133,31,0.07)}
 .mf-btn.active{background:rgba(200,133,31,0.15);border-color:rgba(200,133,31,0.55);color:#E8A83A}
 .mf-count{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.66);border-radius:10px;padding:1px 7px;font-size:12px;font-weight:700}
@@ -375,6 +375,8 @@ function makePinSvg(c) {
   );
 }
 
+// Mapa je najťažšia časť stránky (asi 300 kB skriptov), preto začne až po zobrazení obsahu a keď je na obrazovke.
+function loadMap() {
 fetch('/api/maps-key')
   .then(r => r.json())
   .then(({ key }) => {
@@ -383,6 +385,13 @@ fetch('/api/maps-key')
     script.async = true;
     document.head.appendChild(script);
   });
+}
+window.addEventListener('load', function () {
+  const start = () => (window.requestIdleCallback || (f => setTimeout(f, 200)))(loadMap, { timeout: 1500 });
+  if (!('IntersectionObserver' in window)) { start(); return; }
+  const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '300px' });
+  io.observe(document.getElementById('gmap'));
+});
 
 function initMap() {
   const map = new google.maps.Map(document.getElementById('gmap'), {

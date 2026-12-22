@@ -22,19 +22,26 @@ const BOOK_TITLES = {
 };
 
 const app = express();
+app.disable('x-powered-by');
 const PORT = process.env.PORT || 3000;
 
 // Prečíta stránku, doplní hreflang/canonical (a prípadne preloží obsah pre en/ua/de)
 // a pošle výsledné HTML. urlLangSegment = null pre sk, inak 'en' | 'ua' | 'de'.
+const rendered = new Map(); // hotové HTML; po reštarte (každé nasadenie) sa vytvorí nanovo
 function sendLocalizedHtml(res, filePath, canonicalPath, urlLangSegment) {
+    const cacheKey = `${urlLangSegment || 'sk'}${canonicalPath}|${new Date().getFullYear()}`;
+    const useCache = !!process.env.RAILWAY_ENVIRONMENT_NAME || process.env.NODE_ENV === 'production';
     fs.readFile(filePath, 'utf8', (err, html) => {
         if (err) {
             console.error('[sendLocalizedHtml] read error:', err);
             return res.status(404).send('Stránka nebola nájdená.');
         }
-        let out;
+        let out = useCache && rendered.get(cacheKey);
         try {
-            out = renderLocalized(html, canonicalPath, urlLangSegment);
+            if (!out) {
+                out = renderLocalized(html, canonicalPath, urlLangSegment);
+                rendered.set(cacheKey, out);
+            }
         } catch (renderErr) {
             console.error('[sendLocalizedHtml] render error:', renderErr);
             out = html;
@@ -81,7 +88,10 @@ app.use(express.static(path.join(__dirname, 'public'), {
     maxAge: '7d',
     setHeaders: (res, filePath) => {
         const ext = path.extname(filePath).toLowerCase();
-        if (ext === '.html') {
+        if (res.req.query.v && (ext === '.css' || ext === '.js')) {
+            // adresa obsahuje verziu súboru, po zmene sa zmení aj ona
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        } else if (ext === '.html') {
             res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
             res.setHeader('Pragma', 'no-cache');
             res.setHeader('Expires', '0');

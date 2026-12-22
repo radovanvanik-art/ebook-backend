@@ -35,7 +35,7 @@
   --shadow-lg:0 16px 48px rgba(0,0,0,0.14);
 }
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter', 'Inter nahrada',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{text-decoration:none;color:inherit}
 .floats{position:fixed;bottom:1.75rem;right:1.5rem;display:flex;flex-direction:column;align-items:flex-end;gap:0.75rem;z-index:300}
@@ -79,7 +79,7 @@ body { touch-action: pan-y pinch-zoom; }
 .hero-sub-breadcrumb a:hover {color:var(--gold)}
 .hero-sub-breadcrumb span {color:rgba(255,255,255,0.56)}
 .hero-sub h1 {
-  font-family:'Cormorant Garamond',serif;
+  font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;
   font-size:clamp(2.4rem,5vw,4rem);font-weight:700;
   color:white;line-height:1.08;letter-spacing:-0.02em;
   margin-bottom:1.2rem;
@@ -128,7 +128,7 @@ body { touch-action: pan-y pinch-zoom; }
 }
 .book-cover-tag {font-size:0.75rem;line-height:1.35;padding-right:2.6rem;color:#D94F3B;font-weight:700;margin-left:1rem;margin-bottom:0.8rem}
 .book-cover-emoji {position:absolute;right:1rem;top:1.5rem;font-size:2rem;line-height:1}
-.book-cover-title {hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;line-height:1.2;color:#1a1612;margin-left:1rem;margin-bottom:auto}
+.book-cover-title {hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;font-size:1.45rem;font-weight:700;line-height:1.2;color:#1a1612;margin-left:1rem;margin-bottom:auto}
 .book-cover-deco {width:32px;height:2px;background:#D94F3B;margin:0.8rem 0 0.6rem 1rem;border-radius:1px}
 .book-cover-author {font-size:0.75rem;color:#6d5d4f;margin-left:1rem;font-weight:500}
 .book-cover-pages {
@@ -156,8 +156,8 @@ body { touch-action: pan-y pinch-zoom; }
   font-size:0.8rem;font-weight:600;
   color:#9A6212;margin-bottom:0.4rem;
 }
-.form-card h3 {
-  font-family:'Cormorant Garamond',serif;
+.form-card h3, .form-card .form-h {
+  font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;
   font-size:1.7rem;font-weight:700;margin-bottom:0.6rem;
 }
 .form-card-hook {
@@ -198,7 +198,7 @@ body { touch-action: pan-y pinch-zoom; }
 }
 .form-success {display:none;text-align:center;padding:1rem 0}
 .form-success-icon {font-size:2.5rem;margin-bottom:0.75rem}
-.form-success h3 {font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;margin-bottom:0.4rem}
+.form-success h3 {font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;font-size:1.3rem;font-weight:700;margin-bottom:0.4rem}
 .form-success p {font-size:0.95rem;color:var(--muted)}
 .form-success-cta {
   display:flex;align-items:center;justify-content:center;gap:0.5rem;
@@ -225,7 +225,7 @@ body { touch-action: pan-y pinch-zoom; }
   text-transform:uppercase;color:#9A6212;margin-bottom:0.75rem;
 }
 .section-h2 {
-  font-family:'Cormorant Garamond',serif;
+  font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;
   font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700;
   line-height:1.15;letter-spacing:-0.01em;margin-bottom:1rem;
 }
@@ -353,7 +353,7 @@ body { touch-action: pan-y pinch-zoom; }
     <div>
       <div class="form-card reveal" id="download-form">
         <div class="form-card-tag" data-i18n="form_card_tag">Dlhová kríza · Strach, naliehavosť</div>
-        <h3 data-i18n="form_h3">Stiahnuť zadarmo</h3>
+        <h2 class="form-h" data-i18n="form_h3">Stiahnuť zadarmo</h2>
         <div class="form-card-hook" data-i18n="form_hook">Pocit, že vám pod nohami horí pôda, poznám. V tejto situácii nie je priestor na chyby ani na vyčkávanie. Táto e-kniha je váš akčný plán - ako prediś dražbe a začať znova s čistým štítom.</div>
         <div class="form-quote" data-i18n="form_quote">„Pomohol mi vyriešiť situáciu, o ktorej som sa bál hovoriť. Profesionálne a diskrétne.“ - Klient, február 2025</div>
         <div class="form-card-lock">
