@@ -1294,7 +1294,9 @@
     if (still) { applyFilter(category, btn); return; }
     const root = document.documentElement;
     root.classList.add('mo-filter');
-    document.startViewTransition(() => applyFilter(category, btn)).finished.finally(() => root.classList.remove('mo-filter'));
+    const vt = document.startViewTransition(() => applyFilter(category, btn));
+    if (window.moClickThrough) window.moClickThrough(vt);
+    vt.finished.finally(() => root.classList.remove('mo-filter'));
   }
 
   function applyFilter(category, btn) {

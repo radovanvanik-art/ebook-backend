@@ -7,7 +7,51 @@
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('mo');
 
-  window.addEventListener('pagereveal', function (e) { if (e.viewTransition) root.classList.add('mo-vt'); });
+  /* Počas prechodu prehliadač posiela všetky kliknutia na <html>. Dotyk preto prechod hneď ukončí
+     a kliknutie sa odovzdá prvku, ktorý je pod prstom alebo kurzorom. */
+  window.moClickThrough = function (vt) {
+    var running = true, pressed = false;
+    vt.ready.catch(function () { /* prerušený prechod */ });
+    function onDown() {
+      if (!running) return;
+      pressed = true;
+      vt.skipTransition();
+    }
+    function onClick(e) {
+      if (!running && !pressed) return;
+      stop();
+      if (e.target !== root || !e.detail) return;
+      vt.skipTransition();
+      vt.finished.then(function () {
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        if (!el || el === root) return;
+        var field = el.closest('input, select, textarea');
+        if (field) field.focus();
+        el.dispatchEvent(new MouseEvent('click', {
+          bubbles: true, cancelable: true, composed: true, view: window, detail: 1,
+          clientX: e.clientX, clientY: e.clientY,
+          ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, altKey: e.altKey
+        }));
+      });
+    }
+    function stop() {
+      window.removeEventListener('pointerdown', onDown, true);
+      window.removeEventListener('click', onClick, true);
+    }
+    window.addEventListener('pointerdown', onDown, true);
+    window.addEventListener('click', onClick, true);
+    vt.finished.then(function () {
+      running = false;
+      if (pressed) setTimeout(stop, 1000); // kliknutie príde až po pustení
+      else stop();
+    });
+  };
+
+  window.addEventListener('pagereveal', function (e) {
+    if (!e.viewTransition) return;
+    root.classList.add('mo-vt');
+    window.moClickThrough(e.viewTransition);
+  });
 
   /** Číslo v texte narastie od nuly; ostatný text (+, €) ostane a na konci je presne pôvodný obsah. */
   window.moCount = function (el, ms) {
