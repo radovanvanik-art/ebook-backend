@@ -80,12 +80,12 @@
       --green: #1E9E6A;
       --line: rgba(255,255,255,0.1);
       --text: rgba(255,255,255,0.74);
-      --serif: 'Cormorant Garamond', serif;
+      --serif: 'Cormorant Garamond', 'Cormorant nahrada', serif;
       --pad: clamp(1.25rem, 5vw, 3rem);
       --wrap: 1160px;
     }
     html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; scrollbar-width: thin; scrollbar-color: rgba(200,133,31,0.4) var(--dark); }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--dark); color: #fff; line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', 'Inter nahrada', system-ui, sans-serif; background: var(--dark); color: #fff; line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; }
     img { max-width: 100%; display: block; }
     a { text-decoration: none; color: inherit; }
     .ico { width: 1.5rem; height: 1.5rem; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -292,7 +292,7 @@
       <h1 id="hero-title"><span class="hl" data-i18n="hero_h1_hl">Realitný maklér a tvorca digitálnych nástrojov.</span></h1>
       <p class="hero-sub" data-i18n="hero_sub">Jeden cieľ – predať vašu nehnuteľnosť za maximum.</p>
     </div>
-    <img class="hero-photo" src="/radovan-hero.webp" alt="Radovan Vaník" width="760" height="775" decoding="async" fetchpriority="high"/>
+    <img class="hero-photo" src="/radovan-hero.webp" srcset="/radovan-hero-560.webp 560w, /radovan-hero.webp 760w" sizes="(max-width: 760px) min(100vw, 23rem), 46rem" alt="Radovan Vaník" width="760" height="775" decoding="async" fetchpriority="high"/>
     <div class="paths">
       <a href="#realitny-trh" id="path-reality" class="path reveal path--reality">
         <span class="path-ico"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg></span>

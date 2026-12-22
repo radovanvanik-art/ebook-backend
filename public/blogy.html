@@ -67,7 +67,7 @@
     * { scrollbar-width: thin; scrollbar-color: rgba(200,133,31,0.4) var(--dark); }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', 'Inter nahrada', system-ui, sans-serif;
       background: var(--dark);
       color: #fff;
       line-height: 1.6;
@@ -131,7 +131,7 @@
     }
     .bh-tag::before { display: none; }
     .blog-hero h1 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', 'Cormorant nahrada', serif;
       font-size: clamp(3.4rem, 8vw, 6rem);
       font-weight: 700; line-height: 1.05;
       letter-spacing: -0.028em;
@@ -166,7 +166,7 @@
     }
     .bh-stat { display: flex; flex-direction: column; gap: 0.22rem; }
     .bh-stat-num {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', 'Cormorant nahrada', serif;
       font-size: 1.9rem; font-weight: 700; line-height: 1;
       color: var(--gold-mid);
     }
@@ -322,7 +322,7 @@
       content: '\201C';
       position: absolute;
       bottom: 1.5rem; right: 2rem;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', 'Cormorant nahrada', serif;
       font-size: 14rem;
       line-height: 1;
       color: rgba(200,133,31,0.14);
@@ -366,7 +366,7 @@
       background: var(--gold); flex-shrink: 0;
     }
     .featured-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', 'Cormorant nahrada', serif;
       font-size: clamp(1.85rem, 2.5vw, 2.5rem);
       font-weight: 700; line-height: 1.15;
       color: #100900; margin-bottom: 1rem;
@@ -520,7 +520,7 @@
       content: '\201C';
       position: absolute;
       top: -0.8rem; left: 0.6rem;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', 'Cormorant nahrada', serif;
       font-size: 8rem;
       line-height: 1;
       color: rgba(155,110,25,0.10);
@@ -539,7 +539,7 @@
       background: var(--gold); flex-shrink: 0;
     }
     .card-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', 'Cormorant nahrada', serif;
       font-size: 1.42rem; font-weight: 700; line-height: 1.2;
       color: #0d0500; margin-bottom: 0.65rem;
       letter-spacing: -0.01em;
@@ -605,7 +605,7 @@
       text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
     }
     .cta-strip-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', 'Cormorant nahrada', serif;
       font-size: clamp(1.5rem, 3vw, 2rem);
       font-weight: 700; color: var(--white); line-height: 1.15;
     }
@@ -777,7 +777,7 @@
   <!-- HERO -->
   <section class="blog-hero">
     <!-- Video pozadie -->
-    <video class="blog-hero-video" autoplay muted loop playsinline preload="metadata" poster="/videoforblog-poster.jpg">
+    <video class="blog-hero-video" muted loop playsinline preload="none" poster="/videoforblog-poster.webp">
       <source src="/videoforblog.mp4" type="video/mp4">
     </video>
     <div class="blog-hero-video-overlay" aria-hidden="true"></div>
@@ -1319,6 +1319,13 @@
       }
     });
   }
+
+  // Video na pozadí sa sťahuje až po obsahu; pri šetrení dát alebo obmedzenom pohybe ostane fotka.
+  window.addEventListener('load', () => {
+    const saving = navigator.connection && navigator.connection.saveData;
+    if (saving || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelector('.blog-hero-video').play().catch(() => {});
+  });
 
   // ── CTA EMAIL FORM ───────────────────────────────────
   async function ctaEmailSubmit(e) {

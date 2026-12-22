@@ -33,7 +33,7 @@
 }
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 html{background:#0a0806}
-body{font-family:'Inter',system-ui,sans-serif;color:var(--white);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter', 'Inter nahrada',system-ui,sans-serif;color:var(--white);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 /* vlastná vrstva namiesto background-attachment:fixed, ktoré sa pri scrolle celé prekresľuje */
 body::before{content:'';position:fixed;inset:0;height:100lvh;z-index:-1;pointer-events:none;
   background:
@@ -49,7 +49,7 @@ a{text-decoration:none;color:inherit}
   background: transparent;
 }
 .page-hero .eyebrow{color:var(--gold-mid);font-size:0.8rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px;display:block}
-.page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;line-height:1.1;text-shadow:0 2px 16px rgba(0,0,0,0.6);margin-bottom:16px}
+.page-hero h1{font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;line-height:1.1;text-shadow:0 2px 16px rgba(0,0,0,0.6);margin-bottom:16px}
 .page-hero h1 em{font-style:italic;color:var(--gold)}
 .page-hero p{font-size:1rem;color:rgba(255,255,255,0.85);max-width:480px;margin:0 auto}
 
@@ -98,7 +98,7 @@ a{text-decoration:none;color:inherit}
 /* Obsah karty */
 .bc-content{flex:1;min-width:0;position:relative;z-index:1}
 .bc-tag{font-size:0.77rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--gold-mid);margin-bottom:0.3rem}
-.bc-title{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:700;color:#fff;margin-bottom:0.5rem;line-height:1.2}
+.bc-title{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;font-size:1.75rem;font-weight:700;color:#fff;margin-bottom:0.5rem;line-height:1.2}
 .bc-desc{overflow-wrap:anywhere;font-size:0.95rem;color:rgba(255,255,255,0.8);line-height:1.65;margin-bottom:0.9rem}
 .bc-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;
@@ -115,7 +115,7 @@ a{text-decoration:none;color:inherit}
 
 .bc-face-ico{font-size:2rem;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6));position:relative;z-index:1}
 .bc-face-line{width:55px;height:1px;background:rgba(255,255,255,0.25);position:relative;z-index:1}
-.bc-face-title{max-width:100%;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:#fff;text-align:center;padding:0 6px;line-height:1.3;letter-spacing:0.01em;text-shadow:0 1px 6px rgba(0,0,0,0.9);position:relative;z-index:1}
+.bc-face-title{max-width:100%;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;font-size:1rem;font-weight:700;color:#fff;text-align:center;padding:0 6px;line-height:1.3;letter-spacing:0.01em;text-shadow:0 1px 6px rgba(0,0,0,0.9);position:relative;z-index:1}
 .bc-face-yr{white-space:nowrap;font-size:0.75rem;color:rgba(255,255,255,0.88);letter-spacing:0.04em;position:relative;z-index:1}
 .bc-face-badge{font-size:0.7rem;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.92);padding:2px 5px;border-radius:3px;letter-spacing:0.08em;position:relative;z-index:1}
 .bc-face-bottom{display:flex;align-items:center;justify-content:space-between;width:100%;position:relative;z-index:1}
