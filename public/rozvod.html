@@ -21,14 +21,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Book","name":"Rozvod a predaj majetku","author":{"@type":"Person","name":"Radovan Vaník"},"description":"Citlivý sprievodca pre páry, ktoré sa rozchádzajú a potrebujú vyriešiť spoločnú nehnuteľnosť. BSM, možnosti vysporiadania, predaj bytu počas rozvodu.","inLanguage":"sk","isAccessibleForFree":true,"url":"https://www.radovanvanik.com/rozvod"}
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-X4R17WCR42"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X4R17WCR42');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://flagcdn.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"/></noscript>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X4R17WCR42');window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-X4R17WCR42';s.async=true;document.head.appendChild(s);});</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -135,7 +128,7 @@ body { touch-action: pan-y pinch-zoom; }
 }
 .book-cover-tag {font-size:0.75rem;line-height:1.35;padding-right:2.6rem;color:#4B7BF5;font-weight:700;margin-left:1rem;margin-bottom:0.8rem}
 .book-cover-emoji {position:absolute;right:1rem;top:1.5rem;font-size:2rem;line-height:1}
-.book-cover-title {font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;line-height:1.2;color:#1a1612;margin-left:1rem;margin-bottom:auto}
+.book-cover-title {hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;line-height:1.2;color:#1a1612;margin-left:1rem;margin-bottom:auto}
 .book-cover-deco {width:32px;height:2px;background:#4B7BF5;margin:0.8rem 0 0.6rem 1rem;border-radius:1px}
 .book-cover-author {font-size:0.75rem;color:#6d5d4f;margin-left:1rem;font-weight:500}
 .book-cover-pages {
@@ -226,7 +219,7 @@ body { touch-action: pan-y pinch-zoom; }
 .content-grid {
   display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;
 }
-@media(max-width:820px) {.content-grid{grid-template-columns:1fr;gap:3rem}}
+@media(max-width:820px) {.content-grid{grid-template-columns:minmax(0,1fr);gap:3rem}}
 .section-eyebrow {
   font-size:0.8rem;font-weight:600;letter-spacing:0.08em;
   text-transform:uppercase;color:#9A6212;margin-bottom:0.75rem;

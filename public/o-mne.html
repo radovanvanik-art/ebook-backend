@@ -28,14 +28,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Radovan Vaník","jobTitle":"Realitný maklér","image":"https://www.radovanvanik.com/radovan.webp","worksFor":{"@type":"RealEstateAgent","name":"Reality Najbývanie","url":"https://www.najbyvanie.sk"},"address":{"@type":"PostalAddress","addressLocality":"Ružomberok","addressRegion":"Žilinský kraj","addressCountry":"SK"},"telephone":"+421948310950","url":"https://www.radovanvanik.com/o-mne","sameAs":["https://www.najbyvanie.sk","https://www.facebook.com/radovan.vanik","https://www.instagram.com/radovanvanik"]}
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-X4R17WCR42"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X4R17WCR42');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://flagcdn.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IM+Fell+DW+Pica+SC&family=Cormorant+Upright:wght@300&display=swap"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IM+Fell+DW+Pica+SC&family=Cormorant+Upright:wght@300&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IM+Fell+DW+Pica+SC&family=Cormorant+Upright:wght@300&display=swap" rel="stylesheet"/></noscript>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X4R17WCR42');window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-X4R17WCR42';s.async=true;document.head.appendChild(s);});</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -74,6 +67,10 @@ a{text-decoration:none;color:inherit}
   position:relative;overflow:hidden;
   min-height:100svh;display:flex;align-items:center;
 }
+/* na mobile vidno iba stred fotky, preto stačí jej výrez (32 kB namiesto 195 kB) */
+@media(max-width:760px){.hero-about{background:
+    linear-gradient(90deg, rgba(11,14,24,0.92) 0%, rgba(11,14,24,0.82) 42%, rgba(11,14,24,0.9) 100%),
+    url('/liptov-stred.webp') center 38%/cover no-repeat}}
 .hero-about::before{
   content:'';position:absolute;inset:0;
   background:
@@ -157,6 +154,7 @@ a{text-decoration:none;color:inherit}
   box-shadow:0 18px 50px rgba(0,0,0,0.22);
   backdrop-filter:blur(10px);
 }
+@media(max-width:760px){.about-panel{backdrop-filter:none;-webkit-backdrop-filter:none}}
 .about-breadcrumb{display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;color:rgba(255,255,255,0.65);margin-bottom:1.5rem}
 .about-breadcrumb a{color:rgba(255,255,255,0.75);transition:color 0.2s}
 .about-breadcrumb a:hover{color:var(--gold)}

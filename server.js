@@ -39,9 +39,8 @@ function sendLocalizedHtml(res, filePath, canonicalPath, urlLangSegment) {
             console.error('[sendLocalizedHtml] render error:', renderErr);
             out = html;
         }
-        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-        res.setHeader('Pragma', 'no-cache');
-        res.setHeader('Expires', '0');
+        // Minúta v prehliadači stačí na prednačítanie odkazov (site.js); bez no-store je aj krok späť okamžitý.
+        res.setHeader('Cache-Control', 'private, max-age=60');
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.send(out);
     });
