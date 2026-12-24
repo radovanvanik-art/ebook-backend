@@ -5,7 +5,10 @@ const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
 const fs = require('fs');
-const { renderLocalized } = require('./lib/i18n-render');
+const { renderLocalized, renderSlovakOnly } = require('./lib/i18n-render');
+const { articles, bySlug, articlePage, articleCards, articleForBook } = require('./lib/articles');
+const { sitemapXml } = require('./lib/sitemap');
+const { notFoundPage } = require('./lib/not-found');
 
 function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, (ch) => ({
@@ -27,6 +30,15 @@ const PORT = process.env.PORT || 3000;
 
 // Prečíta stránku, doplní hreflang/canonical (a prípadne preloží obsah pre en/ua/de)
 // a pošle výsledné HTML. urlLangSegment = null pre sk, inak 'en' | 'ua' | 'de'.
+// Články sú len po slovensky, preto sa odkazy na ne vkladajú iba do slovenskej verzie.
+function addArticles(canonicalPath) {
+    return ($, lang) => {
+        if (lang !== 'sk') return;
+        if (canonicalPath === '/blogy') $('.blog-container').prepend(articleCards());
+        else $('.other-books-section').before(articleForBook(canonicalPath.slice(1)));
+    };
+}
+
 const rendered = new Map(); // hotové HTML; po reštarte (každé nasadenie) sa vytvorí nanovo
 function sendLocalizedHtml(res, filePath, canonicalPath, urlLangSegment) {
     const cacheKey = `${urlLangSegment || 'sk'}${canonicalPath}|${new Date().getFullYear()}`;
@@ -39,7 +51,7 @@ function sendLocalizedHtml(res, filePath, canonicalPath, urlLangSegment) {
         let out = useCache && rendered.get(cacheKey);
         try {
             if (!out) {
-                out = renderLocalized(html, canonicalPath, urlLangSegment);
+                out = renderLocalized(html, canonicalPath, urlLangSegment, addArticles(canonicalPath));
                 rendered.set(cacheKey, out);
             }
         } catch (renderErr) {
@@ -51,6 +63,16 @@ function sendLocalizedHtml(res, filePath, canonicalPath, urlLangSegment) {
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.send(out);
     });
+}
+
+function sendSlovakOnly(res, status, html, canonicalPath, langPath) {
+    res.status(status);
+    res.setHeader('Cache-Control', 'private, max-age=60');
+    res.type('html').send(renderSlovakOnly(html, canonicalPath, langPath));
+}
+
+function sendNotFound(res) {
+    sendSlovakOnly(res, 404, notFoundPage(), null, '/');
 }
 
 // ─── HTTP → HTTPS + non-www → www redirect (produkcia) ──────────────────
@@ -169,6 +191,13 @@ subpages.forEach(page => {
     });
 });
 
+// ─── ČLÁNKY BLOGU ─────────────────────────────────────────────────────────
+app.get('/blogy/:slug', (req, res, next) => {
+    const article = bySlug.get(req.params.slug);
+    if (!article) return next();
+    sendSlovakOnly(res, 200, articlePage(article), article.path, '/blogy');
+});
+
 // ─── JAZYKOVÉ VARIANTY /en /ua /de — server-side preložené verzie ─────────
 // (SEO: crawler vidí reálny preložený obsah priamo v HTML, nielen po JS swape)
 const LOCALIZED_PAGE_FILES = { '': 'index.html' };
@@ -285,8 +314,7 @@ app.post('/api/lead', formLimiter, async (req, res) => {
 
 // ─── SEO FILES ────────────────────────────────────────────────────────────
 app.get('/sitemap.xml', (req, res) => {
-    res.setHeader('Content-Type', 'application/xml');
-    res.sendFile(path.join(__dirname, 'public', 'sitemap.xml'));
+    res.type('application/xml').send(sitemapXml(['/', ...subpages.map(page => `/${page}`)], articles));
 });
 
 app.get('/robots.txt', (req, res) => {
@@ -294,9 +322,8 @@ app.get('/robots.txt', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'robots.txt'));
 });
 
-app.get('*', (req, res) => {
-    sendLocalizedHtml(res, path.join(__dirname, 'public', 'index.html'), '/', null);
-});
+// Neznáma adresa musí vrátiť 404, inak ju vyhľadávače berú ako kópiu úvodnej stránky.
+app.get('*', (req, res) => sendNotFound(res));
 
 app.listen(PORT, () => {
   console.log(`✅ Server beží na http://localhost:${PORT}`);

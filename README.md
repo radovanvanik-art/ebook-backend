@@ -33,6 +33,12 @@ vizuálne, ale odoslanie e-mailu zlyhá — to je pri lokálnom vývoji očakáv
   spoločného layoutu (žiadny templating systém — pri úprave nav/footer treba
   meniť každý súbor zvlášť)
 
+- `content/blogy/` — články blogu (`/blogy/<názov-súboru>`). Nový článok je
+  jeden nový súbor podľa existujúcich; výpis na `/blogy`, sitemap a
+  štruktúrované dáta sa doplnia samy (`lib/articles.js`)
+- `lib/page-meta.js` — titulky a popisy pre `/en`, `/ua`, `/de`
+- `/sitemap.xml` generuje `lib/sitemap.js`, neznáme adresy vracajú 404
+
 ## Známy problém: apex doména (bez `www`)
 
 `radovanvanik.com` (bez www) má na registrátorovi (GoDaddy) nastavený domain
