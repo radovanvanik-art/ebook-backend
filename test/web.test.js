@@ -129,3 +129,12 @@ test('hlavičky, neznáme adresy a chýbajúci kľúč mapy', async () => {
   assert.equal((await realFetch(base + '/api/neexistuje')).status, 404);
   assert.equal((await realFetch(base + '/api/maps-key')).status, 503);
 });
+
+test('ocenenie: ceny domov a pozemkov nie sú odvodené z ceny bytov', async () => {
+  const html = await (await realFetch(`${base}/ocenenie-bytu`)).text();
+  const prices = new Function(`return ${html.match(/const PRICE_M2 = (\{[\s\S]*?\n\});/)[1]}`)();
+  for (const town of Object.keys(prices.byt)) {
+    assert.ok(prices.dom[town] <= prices.byt[town], `dom, ${town}`);
+    assert.ok(prices.pozemok[town] < 200, `pozemok, ${town}`);
+  }
+});

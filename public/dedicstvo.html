@@ -183,12 +183,6 @@ body { touch-action: pan-y pinch-zoom; }
 .form-submit:hover:not(:disabled) {background:var(--gold-mid);transform:translateY(-1px)}
 .form-submit:disabled {opacity:0.55;cursor:not-allowed}
 .form-err {font-size:0.78rem;color:#D94F3B;margin-top:0.5rem;display:none}
-.form-quote {
-  font-size:0.88rem;color:var(--muted);line-height:1.6;
-  padding:0.7rem 0.9rem;background:var(--cream);
-  border-left:3px solid var(--gold);border-radius:0 6px 6px 0;
-  margin-bottom:1rem;font-style:italic;
-}
 .form-success {display:none;text-align:center;padding:1rem 0}
 .form-success:focus {outline:none}
 .form-label {display:block;font-size:0.88rem;font-weight:600;margin-bottom:0.45rem}
@@ -353,7 +347,6 @@ body { touch-action: pan-y pinch-zoom; }
         <div class="form-card-tag" data-i18n="form_card_tag">Dedičstvo · Zmätok, papierovačky</div>
         <h2 class="form-h" data-i18n="form_h3">Stiahnuť zadarmo</h2>
         <div class="form-card-hook" data-i18n="form_hook">Dedičstvo by malo byť darom, nie bremenom. Často však prichádza spolu s právnymi záludnosťami, dlhmi alebo nezhodami v rodine. Táto príručka vás prevedie od kontroly listu vlastníctva až po úspešné rozhodnutie.</div>
-        <div class="form-quote" data-i18n="form_quote">„Zdedili sme byt so sestrou a nevedeli sme, kde začať. Táto príručka nám ušetrila mesiace zmätku.“ - Klientka, január 2025</div>
         <div class="form-card-lock">
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="2" y="5" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 5V3.5a2 2 0 0 1 4 0V5" stroke="currentColor" stroke-width="1.2"/></svg>
           <span data-i18n="form_lock">Vaše informácie sú v bezpečí. Diskrétnosť je prioritou.</span>
@@ -483,7 +476,6 @@ const TRANSLATIONS = {
     form_card_tag:'Dedičstvo · Zmätok, papierovačky', form_h3:'Stiahnuť zadarmo',
     form_hook:'Dedičstvo by malo byť darom, nie bremenom. Často však prichádza spolu s právnymi záludnosťami, dlhmi alebo nezhodami v rodine. Táto príručka vás prevedie od kontroly listu vlastníctva až po úspešné rozhodnutie.',
     form_lock:'Vaše informácie sú v bezpečí. Diskrétnosť je prioritou.',
-    form_quote:'„Zdedili sme byt so sestrou a nevedeli sme, kde začať. Táto príručka nám ušetrila mesiace zmätku.“ - Klientka, január 2025',
     form_submit:'Stiahnuť →', form_sending:'Posielam…', form_spam:'🔒 E-mail použijem len na zaslanie e-knihy a prípadný kontakt. <a href="/ochrana-sukromia">Ochrana súkromia</a>',
     form_err_email:'Zadajte platný e-mail.', form_err_server:'Nastala chyba. Skúste to znova.',
     form_success_title:'Výborne! Sťahovanie začína.',
@@ -504,7 +496,6 @@ const TRANSLATIONS = {
     form_card_tag:'Inheritance · Confusion, paperwork', form_h3:'Download free',
     form_hook:'Inheritance should be a gift, not a burden. But it often comes with legal complications, debts or family disagreements. This guide takes you from checking the title deed to making the right decision.',
     form_lock:'Your info is safe. Discretion is a priority.',
-    form_quote:'„My sister and I inherited a flat and didn\'t know where to start. This guide saved us months of confusion.“ - Client, January 2025',
     form_submit:'Download →', form_sending:'Sending…', form_spam:'🔒 I only use your email to send the e-book and to get in touch if needed. <a href="/ochrana-sukromia">Privacy</a>',
     form_err_email:'Enter a valid email.', form_err_server:'An error occurred. Please try again.',
     form_success_title:'Great! Download starting.',
@@ -525,7 +516,6 @@ const TRANSLATIONS = {
     form_card_tag:'Спадщина · Нерозуміння, папери', form_h3:'Завантажити безкоштовно',
     form_hook:'Спадщина має бути дарунком, а не тягарем. Але часто вона приходить разом із юридичними складнощами, боргами чи сімейними незгодами. Ця приручка проведе вас від перевірки добровільного посвідчення до прийняття правильного рішення.',
     form_lock:'Ваші дані в безпеці. Конфіденційність - пріоритет.',
-    form_quote:'„Ми з сестрою успадкували квартиру і не знали, з чого почати. Ця посібник заощадив нам місяці плутанини.“ - Клієнтка, січень 2025',
     form_submit:'Завантажити →', form_sending:'Надсилаю…', form_spam:'🔒 Email використаю лише для надсилання книги та можливого контакту. <a href="/ochrana-sukromia">Конфіденційність</a>',
     form_err_email:'Введіть дійсний email.', form_err_server:'Виникла помилка. Спробуйте ще раз.',
     form_success_title:'Чудово! Завантаження розпочинається.',
@@ -546,7 +536,6 @@ const TRANSLATIONS = {
     form_card_tag:'Erbschaft · Verwirrung, Papierkram', form_h3:'Kostenlos herunterladen',
     form_hook:'Eine Erbschaft sollte ein Geschenk sein, keine Last. Aber oft kommt sie mit rechtlichen Komplikationen, Schulden oder Familienstreitigkeiten. Dieser Leitfaden führt Sie von der Grundbuchprüfung bis zur richtigen Entscheidung.',
     form_lock:'Ihre Daten sind sicher. Diskretion hat Priorität.',
-    form_quote:'„Meine Schwester und ich erbten eine Wohnung und wussten nicht, wo wir anfangen sollten. Dieser Leitfaden ersparte uns Monate der Verwirrung.“ - Kundin, Januar 2025',
     form_submit:'Herunterladen →', form_sending:'Wird gesendet…', form_spam:'🔒 Ihre E-Mail nutze ich nur für den Versand des E-Books und eine mögliche Kontaktaufnahme. <a href="/ochrana-sukromia">Datenschutz</a>',
     form_err_email:'Bitte geben Sie eine gültige E-Mail ein.', form_err_server:'Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.',
     form_success_title:'Prima! Download startet.',
