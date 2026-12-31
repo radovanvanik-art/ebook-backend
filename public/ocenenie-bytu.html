@@ -125,29 +125,20 @@
     line-height: 1.6;
   }
 
-  .buyers-count {
+  .hero-note {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     background: var(--dark-3);
     border: 1px solid var(--border);
     padding: 12px 20px;
     border-radius: var(--radius);
-  }
-
-  .buyers-count .number {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--gold);
-  }
-
-  .buyers-count .label {
-    font-size: 12px;
+    font-size: 14px;
+    line-height: 1.5;
     color: var(--text-muted);
-    line-height: 1.4;
     text-align: left;
   }
+  .hero-note-ico { font-size: 22px; line-height: 1; color: var(--gold); }
 
   /* Steps indicator */
   .steps-nav {
@@ -187,8 +178,10 @@
     color: var(--dark);
   }
 
+  .step-dot.done { font-size: 0; }
   .step-dot.done::after {
     content: '✓';
+    font-size: 14px;
   }
 
   .step-line {
@@ -247,7 +240,7 @@
 
   .form-group.span-2 { grid-column: span 2; }
 
-  label {
+  label, .label {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1px;
@@ -263,7 +256,6 @@
     font-size: 15px;
     padding: 12px 16px;
     border-radius: var(--radius);
-    outline: none;
     transition: border-color 0.2s;
     width: 100%;
     -webkit-appearance: none;
@@ -451,7 +443,7 @@
 
   .result-stats {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 16px;
     margin-bottom: 28px;
   }
@@ -469,6 +461,7 @@
     font-size: 24px;
     font-weight: 700;
     color: var(--gold);
+    font-variant-numeric: lining-nums;
   }
 
   .stat-box .stat-lbl {
@@ -478,7 +471,7 @@
     line-height: 1.4;
   }
 
-  .buyers-highlight {
+  .next-note {
     background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -489,7 +482,7 @@
     margin-bottom: 24px;
   }
 
-  .buyers-icon {
+  .next-note-ico {
     width: 48px;
     height: 48px;
     background: var(--gold-dim);
@@ -502,13 +495,13 @@
     flex-shrink: 0;
   }
 
-  .buyers-text strong {
+  .next-note-text strong {
     color: var(--gold);
     font-size: 18px;
     font-family: 'Playfair Display', serif;
   }
 
-  .buyers-text p {
+  .next-note-text p {
     font-size: 13px;
     color: var(--text-muted);
     margin-top: 2px;
@@ -555,6 +548,7 @@
     pointer-events: none;
   }
 
+  .consent a { color: var(--gold); text-underline-offset: 3px; }
   .consent {
     font-size: 12.5px;
     color: var(--text-dim);
@@ -606,20 +600,12 @@
   /* Error */
   .error-msg {
     color: #e07070;
-    font-size: 12px;
-    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.4;
   }
 
-  .field-error { border-color: #e07070 !important; }
-
-  /* Float buttons */
-  .floats { position: fixed; bottom: 24px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 900; }
-  .float-btn { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.35); transition: transform 0.2s, box-shadow 0.2s; position: relative; text-decoration: none; }
-  .float-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
-  .float-wa { background: #25D366; }
-  .float-ph { background: var(--gold); }
-  .float-tip { position: absolute; right: 62px; background: rgba(13,13,13,0.95); color: #fff; font-size: 12px; font-weight: 500; white-space: nowrap; padding: 6px 12px; border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
-  .float-btn:hover .float-tip { opacity: 1; }
+  .error-msg:empty { display: none; }
+  [aria-invalid="true"], .field-error { border-color: #e07070 !important; }
 
   /* Spinner */
   .spinner {
@@ -646,11 +632,9 @@
     .condition-grid { grid-template-columns: repeat(2, 1fr); }
     .rooms-grid { gap: 6px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .room-btn { padding-inline: 2px; }
-    .result-stats { grid-template-columns: 1fr 1fr; }
     .form-row { grid-template-columns: 1fr; }
     .step-line { width: 28px; }
-    .buyers-count { flex-direction: column; text-align: center; gap: 6px; }
-    .buyers-highlight { flex-direction: column; text-align: center; }
+    .next-note { flex-direction: column; text-align: center; }
     .card-title { font-size: 19px; }
     .hero h1 { font-size: clamp(28px, 8vw, 48px); }
   }
@@ -695,7 +679,6 @@
   .mt-16 { margin-top: 16px; }
   .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .flex-between .btn-secondary { white-space: nowrap; }
-  @media (max-width: 480px) { .stat-box:nth-child(3):last-child { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -708,14 +691,14 @@
     <div class="hero-badge" data-i18n="hero_badge">Bezplatné ocenenie</div>
     <h1><span data-i18n="hero_h1_1">Zistite hodnotu</span><br><span data-i18n="hero_h1_2">vašej</span> <em data-i18n="hero_h1_em">nehnuteľnosti</em></h1>
     <p data-i18n="hero_sub">Okamžitý odhad trhovej ceny. Bez záväzkov, bez čakania.</p>
-    <div class="buyers-count">
-      <span class="number" id="buyerCount">247</span>
-      <span class="label" data-i18n="buyers_label">overených kupujúcich<br>čaká na ponuku vo vašej oblasti</span>
+    <div class="hero-note">
+      <span class="hero-note-ico">🛡️</span>
+      <span data-i18n="hero_note">Odhad uvidíte hneď. Presnejšiu cenu vám do 24 hodín osobne potvrdím, zadarmo.</span>
     </div>
   </div>
 
   <!-- STEPS NAV -->
-  <div class="steps-nav">
+  <div class="steps-nav" id="stepsNav" aria-hidden="true">
     <div class="step-dot active" id="dot1">1</div>
     <div class="step-line" id="line1"></div>
     <div class="step-dot" id="dot2">2</div>
@@ -728,20 +711,20 @@
 
     <!-- SEKCIA 1: Základné údaje -->
     <div class="card">
-      <div class="card-title" data-i18n="card1_title">Základné údaje</div>
+      <h2 class="card-title" data-i18n="card1_title">Základné údaje</h2>
       <div class="card-subtitle" data-i18n="card1_sub">Poloha a typ nehnuteľnosti</div>
 
       <!-- Typ nehnuteľnosti -->
       <div class="form-group" style="margin-bottom:20px">
-        <label data-i18n="lbl_type">Typ nehnuteľnosti</label>
-        <div class="type-grid" id="typeGrid">
-          <button class="type-btn selected" data-val="byt" onclick="selectType(this)">
+        <span class="label" id="lbl_type" data-i18n="lbl_type">Typ nehnuteľnosti</span>
+        <div class="type-grid" id="typeGrid" role="group" aria-labelledby="lbl_type">
+          <button type="button" class="type-btn selected" aria-pressed="true" data-val="byt">
             <span class="icon">🏢</span><span data-i18n="type_byt">Byt</span>
           </button>
-          <button class="type-btn" data-val="dom" onclick="selectType(this)">
+          <button type="button" class="type-btn" aria-pressed="false" data-val="dom">
             <span class="icon">🏠</span><span data-i18n="type_dom">Dom</span>
           </button>
-          <button class="type-btn" data-val="pozemok" onclick="selectType(this)">
+          <button type="button" class="type-btn" aria-pressed="false" data-val="pozemok">
             <span class="icon">🌿</span><span data-i18n="type_pozemok">Pozemok</span>
           </button>
         </div>
@@ -762,14 +745,14 @@
 
         <!-- Mesto / Dedina -->
         <div class="form-group span-2" id="locTypeGroup">
-          <label data-i18n="lbl_loctype">Poloha nehnuteľnosti</label>
-          <div class="loc-toggle">
-            <button class="loc-btn selected" data-val="mesto" onclick="selectLocType(this)">
+          <span class="label" id="lbl_loctype" data-i18n="lbl_loctype">Poloha nehnuteľnosti</span>
+          <div class="loc-toggle" role="group" aria-labelledby="lbl_loctype">
+            <button type="button" class="loc-btn selected" aria-pressed="true" data-val="mesto">
               <span class="loc-icon">🏙️</span>
               <span data-i18n="loc_mesto">Mesto</span>
               <span class="loc-sub" data-i18n="loc_mesto_sub">centrum, mestská časť</span>
             </button>
-            <button class="loc-btn" data-val="dedina" onclick="selectLocType(this)">
+            <button type="button" class="loc-btn" aria-pressed="false" data-val="dedina">
               <span class="loc-icon">🏡</span>
               <span data-i18n="loc_dedina">Dedina / obec</span>
               <span class="loc-sub" data-i18n="loc_dedina_sub">vidiecka lokalita, okolie</span>
@@ -778,7 +761,7 @@
         </div>
 
         <!-- Dostupnosť občianskej vybavenosti -->
-        <div class="form-group span-2">
+        <div class="form-group span-2" id="transportGroup">
           <label for="transport" data-i18n="lbl_transport">Dostupnosť MHD / centrom (pešo)</label>
           <select id="transport">
             <option value="very_good" data-i18n="opt_transport_very_good">Do 5 minút — výborná dostupnosť</option>
@@ -792,56 +775,56 @@
 
     <!-- SEKCIA 2: Rozmery a plochy -->
     <div class="card">
-      <div class="card-title" data-i18n="card2_title">Rozmery a plochy</div>
+      <h2 class="card-title" data-i18n="card2_title">Rozmery a plochy</h2>
       <div class="card-subtitle" data-i18n="card2_sub">Čisté číselné dáta — základ výpočtu ceny/m²</div>
 
       <div class="form-grid">
         <!-- Počet izieb -->
         <div class="form-group span-2" id="roomsGroup">
-          <label data-i18n="lbl_rooms">Počet izieb</label>
-          <div class="rooms-grid">
-            <button class="room-btn" data-val="1" onclick="selectRoom(this)">1<span class="sub" data-i18n="room_sub_1">izba</span></button>
-            <button class="room-btn" data-val="2" onclick="selectRoom(this)">2<span class="sub" data-i18n="room_sub_2">izby</span></button>
-            <button class="room-btn selected" data-val="3" onclick="selectRoom(this)">3<span class="sub" data-i18n="room_sub_3">izby</span></button>
-            <button class="room-btn" data-val="4" onclick="selectRoom(this)">4<span class="sub" data-i18n="room_sub_4">izby</span></button>
-            <button class="room-btn" data-val="5" onclick="selectRoom(this)">5+<span class="sub" data-i18n="room_sub_5">izieb</span></button>
+          <span class="label" id="lbl_rooms" data-i18n="lbl_rooms">Počet izieb</span>
+          <div class="rooms-grid" role="group" aria-labelledby="lbl_rooms">
+            <button type="button" class="room-btn" aria-pressed="false" data-val="1">1<span class="sub" data-i18n="room_sub_1">izba</span></button>
+            <button type="button" class="room-btn" aria-pressed="false" data-val="2">2<span class="sub" data-i18n="room_sub_2">izby</span></button>
+            <button type="button" class="room-btn selected" aria-pressed="true" data-val="3">3<span class="sub" data-i18n="room_sub_3">izby</span></button>
+            <button type="button" class="room-btn" aria-pressed="false" data-val="4">4<span class="sub" data-i18n="room_sub_4">izby</span></button>
+            <button type="button" class="room-btn" aria-pressed="false" data-val="5">5+<span class="sub" data-i18n="room_sub_5">izieb</span></button>
           </div>
         </div>
 
         <!-- Úžitková plocha -->
         <div class="form-group" id="areaGroup">
-          <label data-i18n="lbl_area">Úžitková plocha (m²)</label>
-          <input type="number" id="area" placeholder="napr. 68" min="10" max="1000">
+          <label for="area" data-i18n="lbl_area">Úžitková plocha (m²)</label>
+          <input type="number" inputmode="decimal" step="any" id="area" placeholder="napr. 68" min="10" max="1000">
         </div>
 
         <!-- Obytná plocha -->
         <div class="form-group" id="livingAreaGroup">
-          <label data-i18n="lbl_living_area">Obytná plocha (m²) <span style="font-weight:400" data-i18n="lbl_optional">voliteľné</span></label>
-          <input type="number" id="livingArea" placeholder="napr. 52" min="5" max="1000">
+          <label for="livingArea"><span data-i18n="lbl_living_area">Obytná plocha (m²)</span> <span style="font-weight:400" data-i18n="lbl_optional">voliteľné</span></label>
+          <input type="number" inputmode="decimal" step="any" id="livingArea" placeholder="napr. 52" min="5" max="1000">
         </div>
 
         <!-- Príslušenstvo: balkón/loggia/terasa -->
         <div class="form-group" id="balconyGroup">
-          <label data-i18n="lbl_balcony">Balkón / loggia / terasa (m²)</label>
-          <input type="number" id="balconyArea" placeholder="napr. 8" min="0" max="200">
+          <label for="balconyArea" data-i18n="lbl_balcony">Balkón / loggia / terasa (m²)</label>
+          <input type="number" inputmode="decimal" step="any" id="balconyArea" placeholder="napr. 8" min="0" max="200">
         </div>
 
         <!-- Pivnica/kobka -->
         <div class="form-group" id="cellarGroup">
-          <label data-i18n="lbl_cellar">Pivnica / kobka (m²)</label>
-          <input type="number" id="cellarArea" placeholder="napr. 4" min="0" max="100">
+          <label for="cellarArea" data-i18n="lbl_cellar">Pivnica / kobka (m²)</label>
+          <input type="number" inputmode="decimal" step="any" id="cellarArea" placeholder="napr. 4" min="0" max="100">
         </div>
 
         <!-- Parcela -->
         <div class="form-group hidden" id="landGroup">
-          <label data-i18n="lbl_land">Plocha pozemku (m²)</label>
-          <input type="number" id="landArea" placeholder="napr. 450" min="50" max="50000">
+          <label for="landArea" data-i18n="lbl_land">Plocha pozemku (m²)</label>
+          <input type="number" inputmode="decimal" step="any" id="landArea" placeholder="napr. 450" min="50" max="50000">
         </div>
 
         <!-- Zastavaná plocha domu -->
         <div class="form-group hidden" id="builtAreaGroup">
-          <label data-i18n="lbl_built_area">Zastavaná plocha domu (m²)</label>
-          <input type="number" id="builtArea" placeholder="napr. 120" min="20" max="1000">
+          <label for="builtArea" data-i18n="lbl_built_area">Zastavaná plocha domu (m²)</label>
+          <input type="number" inputmode="decimal" step="any" id="builtArea" placeholder="napr. 120" min="20" max="1000">
         </div>
 
         <!-- Svetlá výška -->
@@ -900,23 +883,23 @@
 
     <!-- SEKCIA 3: Technický stav -->
     <div class="card">
-      <div class="card-title" data-i18n="card3_title">Technický stav a kvalita</div>
-      <div class="card-subtitle" data-i18n="card3_sub">Parametre určujúce opotrebenie a životnosť stavby</div>
+      <h2 class="card-title" data-i18n="card3_title">Technický stav a kvalita</h2>
+      <div class="card-subtitle" id="card3Sub" data-i18n="card3_sub">Parametre určujúce opotrebenie a životnosť stavby</div>
 
       <div class="form-grid">
         <!-- Stav nehnuteľnosti -->
         <div class="form-group span-2" id="condGroup">
-          <label data-i18n="lbl_condition">Stav nehnuteľnosti</label>
-          <div class="condition-grid" id="conditionGrid">
-            <button class="cond-btn" data-val="novostavba" onclick="selectCond(this)">🏗️<br><span data-i18n="cond_novostavba">Novostavba</span></button>
-            <button class="cond-btn selected" data-val="po_rekonstrukcii" onclick="selectCond(this)">✨<br><span data-i18n="cond_po_rekon">Po rekonštr.</span></button>
-            <button class="cond-btn" data-val="dobry" onclick="selectCond(this)">👍<br><span data-i18n="cond_dobry">Dobrý stav</span></button>
-            <button class="cond-btn" data-val="na_rekonstrukciu" onclick="selectCond(this)">🔧<br><span data-i18n="cond_na_rekon">Na rekonštr.</span></button>
+          <span class="label" id="lbl_condition" data-i18n="lbl_condition">Stav nehnuteľnosti</span>
+          <div class="condition-grid" id="conditionGrid" role="group" aria-labelledby="lbl_condition">
+            <button type="button" class="cond-btn" aria-pressed="false" data-val="novostavba">🏗️<br><span data-i18n="cond_novostavba">Novostavba</span></button>
+            <button type="button" class="cond-btn selected" aria-pressed="true" data-val="po_rekonstrukcii">✨<br><span data-i18n="cond_po_rekon">Po rekonštr.</span></button>
+            <button type="button" class="cond-btn" aria-pressed="false" data-val="dobry">👍<br><span data-i18n="cond_dobry">Dobrý stav</span></button>
+            <button type="button" class="cond-btn" aria-pressed="false" data-val="na_rekonstrukciu">🔧<br><span data-i18n="cond_na_rekon">Na rekonštr.</span></button>
           </div>
         </div>
 
         <!-- Rok výstavby -->
-        <div class="form-group">
+        <div class="form-group" id="yearGroup">
           <label for="yearBuilt" data-i18n="lbl_year">Rok výstavby (orientačne)</label>
           <select id="yearBuilt">
             <option value="new" data-i18n="opt_year_new">Po roku 2010</option>
@@ -926,7 +909,7 @@
         </div>
 
         <!-- Energetický certifikát -->
-        <div class="form-group">
+        <div class="form-group" id="energyGroup">
           <label for="energyCert" data-i18n="lbl_energy">Energetický certifikát</label>
           <select id="energyCert">
             <option value="A0" data-i18n="opt_energy_a0">A0 — Ultra nízkoenergetická</option>
@@ -953,7 +936,7 @@
         </div>
 
         <!-- Zateplenie -->
-        <div class="form-group">
+        <div class="form-group" id="insulationGroup">
           <label for="insulation" data-i18n="lbl_insulation">Zateplenie fasády</label>
           <select id="insulation">
             <option value="none" data-i18n="opt_insulation_none">Bez zateplenia</option>
@@ -977,7 +960,7 @@
       </div>
     </div>
 
-    <button class="btn-primary" onclick="goToStep2()" id="btnStep1">
+    <button class="btn-primary" type="button" onclick="goToStep2()" id="btnStep1">
       <span data-i18n="btn_step1">Vypočítať odhad ceny →</span>
     </button>
   </div>
@@ -997,30 +980,27 @@
       <div class="result-stats">
         <div class="stat-box">
           <div class="stat-val" id="statPriceM2">—</div>
-          <div class="stat-lbl" data-i18n="stat1_lbl">€ / m²<br>v lokalite</div>
+          <div class="stat-lbl" data-i18n="stat1_lbl">€ / m²<br>podľa zadaných údajov</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-val" id="statDays">28</div>
-          <div class="stat-lbl" data-i18n="stat2_lbl">priem. dní<br>predaja</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="statDemand">Vysoký</div>
-          <div class="stat-lbl" data-i18n="stat3_lbl">dopyt<br>v oblasti</div>
+        <div class="stat-box" id="statTime">
+          <div class="stat-val" data-i18n="stat2_val">2 – 4</div>
+          <div class="stat-lbl" data-i18n="stat2_lbl">mesiace trvá obvyklý predaj<br>pri správnej cene</div>
         </div>
       </div>
 
-      <div class="buyers-highlight">
-        <div class="buyers-icon">👥</div>
-        <div class="buyers-text">
-          <strong id="buyersLocal">47</strong> <span data-i18n="buyers_highlight_suffix">overených kupujúcich</span>
-          <p data-i18n="buyers_highlight_p">aktívne hľadá nehnuteľnosť vo vašej lokalite práve teraz</p>
+      <div class="next-note">
+        <div class="next-note-ico">🎯</div>
+        <div class="next-note-text">
+          <strong data-i18n="next_title">Čo online odhad nevidí</strong>
+          <p data-i18n="next_text">Skutočný stav, výhľad, susedov ani posledné predaje v okolí. Preto sa oplatí nechať si cenu potvrdiť skôr, než ju dáte do inzerátu.</p>
+          <p id="landNote" class="hidden" data-i18n="land_note">Pri dome odhad nezahŕňa hodnotu väčšieho pozemku, tú doplním v presnom ocenení.</p>
         </div>
       </div>
 
       <div class="flex-between mt-16">
-        <button class="btn-secondary" onclick="goBack(1)"><span data-i18n="btn_back">← Späť</span></button>
-        <button class="btn-primary" style="width:auto;margin-top:0;padding:14px 32px" onclick="goToStep3()">
-          <span data-i18n="btn_step2">Zobraziť kupujúcich →</span>
+        <button type="button" class="btn-secondary" onclick="goBack(1)"><span data-i18n="btn_back">← Späť</span></button>
+        <button type="button" class="btn-primary" style="width:auto;margin-top:0;padding:14px 32px" onclick="goToStep3()">
+          <span data-i18n="btn_step2">Chcem presnejšiu cenu →</span>
         </button>
       </div>
 
@@ -1031,49 +1011,47 @@
   <div id="step3" class="hidden">
     <div class="card">
 
-      <div class="lead-title" data-i18n="lead_title">Kontaktujte kupujúcich</div>
-      <div class="lead-subtitle" data-i18n="lead_sub">
-        Zanechajte kontakt a ja vám do 24 hodín pošlem zoznam overených záujemcov spolu s podrobnou analýzou trhu vo vašej lokalite.
-      </div>
+      <h2 class="lead-title" data-i18n="lead_title">Presnejšie ocenenie zadarmo</h2>
+      <div class="lead-subtitle" data-i18n="lead_sub">Nechajte mi kontakt. Do 24 hodín sa ozvem s cenou, ktorá zohľadní stav nehnuteľnosti a predaje vo vašej lokalite.</div>
 
+      <form id="leadForm" novalidate>
       <div class="form-row">
         <div class="form-group">
-          <label data-i18n="lbl_name">Meno a priezvisko</label>
+          <label for="leadName" data-i18n="lbl_name">Meno a priezvisko</label>
           <div class="input-icon-wrap">
             <span class="input-icon">👤</span>
-            <input type="text" id="leadName" placeholder="Ján Novák">
+            <input type="text" id="leadName" autocomplete="name" required placeholder="Ján Novák">
           </div>
         </div>
         <div class="form-group">
-          <label data-i18n="lbl_phone">Telefónne číslo</label>
+          <label for="leadPhone" data-i18n="lbl_phone">Telefónne číslo</label>
           <div class="input-icon-wrap">
             <span class="input-icon">📱</span>
-            <input type="tel" id="leadPhone" placeholder="+421 9XX XXX XXX">
+            <input type="tel" id="leadPhone" autocomplete="tel" required placeholder="+421 9XX XXX XXX">
           </div>
         </div>
       </div>
 
       <div class="form-group">
-        <label data-i18n="lbl_email">E-mailová adresa</label>
+        <label for="leadEmail" data-i18n="lbl_email">E-mailová adresa</label>
         <div class="input-icon-wrap">
           <span class="input-icon">✉️</span>
-          <input type="email" id="leadEmail" placeholder="jan.novak@email.sk" style="padding-left:42px">
+          <input type="email" id="leadEmail" autocomplete="email" required placeholder="jan.novak@email.sk">
         </div>
       </div>
 
-      <div id="leadError" class="error-msg hidden" style="margin-top:12px"></div>
+      <div class="hp" aria-hidden="true"><label>Web <input type="text" id="leadWeb" tabindex="-1" autocomplete="off"></label></div>
+      <p id="leadError" class="error-msg" role="alert" style="margin-top:12px"></p>
 
-      <button class="btn-primary" onclick="submitLead()" id="btnSubmit">
-        <span data-i18n="btn_submit">Odoslať a zobraziť kupujúcich →</span>
+      <button type="submit" class="btn-primary" id="btnSubmit">
+        <span data-i18n="btn_submit">Odoslať žiadosť →</span>
       </button>
 
-      <div class="consent" data-i18n="consent_text">
-        Odoslaním súhlasíte so spracovaním osobných údajov v súlade s GDPR.<br>
-        Údaje budú použité výlučne na účely sprostredkovania predaja nehnuteľnosti.
-      </div>
+      <div class="consent" data-i18n="consent_text">Údaje použijem iba na ocenenie a na to, aby som sa vám ozval. Viac v <a href="/ochrana-sukromia">ochrane súkromia</a>.</div>
+      </form>
 
       <div class="flex-between mt-16">
-        <button class="btn-secondary" onclick="goBack(2)"><span data-i18n="btn_back">← Späť</span></button>
+        <button type="button" class="btn-secondary" onclick="goBack(2)"><span data-i18n="btn_back">← Späť</span></button>
       </div>
 
     </div>
@@ -1084,13 +1062,11 @@
     <div class="card">
       <div class="success-wrap">
         <div class="success-icon">✓</div>
-        <h2><span data-i18n="success_h2">Výborne,</span> <span id="successName"></span>!</h2>
-        <p data-i18n="success_p">
-          Vaša žiadosť bola odoslaná. Ozvem sa vám do 24 hodín so zoznamom overených kupujúcich a podrobnou analýzou ceny vo vašej lokalite.
-        </p>
+        <h2 tabindex="-1"><span data-i18n="success_h2">Výborne,</span> <span id="successName"></span>!</h2>
+        <p data-i18n="success_p">Vaša žiadosť je odoslaná. Do 24 hodín sa vám ozvem s presnejšou cenou a potvrdenie nájdete aj v e-maile.</p>
         <div style="margin-top:32px;padding:20px;background:var(--dark-3);border:1px solid var(--border);border-radius:4px;text-align:left">
           <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px" data-i18n="summary_label">Súhrn vašej nehnuteľnosti</div>
-          <div id="summaryText" style="font-size:14px;color:var(--text-muted);line-height:1.8"></div>
+          <div id="summaryText" style="white-space:pre-line;font-size:14px;color:var(--text-muted);line-height:1.8"></div>
         </div>
       </div>
     </div>
@@ -1100,53 +1076,10 @@
 
 </div>
 
-<!-- FLOATING CONTACT BUTTONS -->
-<div class="floats" aria-label="Kontakt">
-  <a href="https://wa.me/421948310950?text=Dobrý%20deň%2C%20rád%20by%20som%20sa%20poradiť%20ohľadom%20ocenenia%20nehnuteľnosti."
-     class="float-btn float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <span class="float-tip" data-i18n="float_wa">Napíšte na WhatsApp</span>
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
-  <a href="tel:+421948310950" class="float-btn float-ph" aria-label="Zavolať Radovanovi">
-    <span class="float-tip" data-i18n="float_ph">Zavolať Radovanovi</span>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-  </a>
-</div>
 
 <script>
-// ============================================================
-// KONFIGURÁCIA — API ide cez backend /api/lead
-// ============================================================
-
-// ============================================================
-// CENOVÉ DÁTA (€/m²) — trhové odhady 2026
-// ============================================================
-const PRICE_DATA = {
-  ruzomberok: {
-    base: 2150,
-    demand: "stredny",
-    avgDays: 32,
-    buyers: 41
-  },
-  liptovsky_mikulas: {
-    base: 2400,
-    demand: "vysoky",
-    avgDays: 24,
-    buyers: 63
-  },
-  martin: {
-    base: 2300,
-    demand: "vysoky",
-    avgDays: 28,
-    buyers: 58
-  },
-  dolny_kubin: {
-    base: 1950,
-    demand: "stredny",
-    avgDays: 38,
-    buyers: 34
-  }
-};
+// Orientačné ceny v €/m² podľa najbližšieho mesta, odhad pre rok 2026.
+const PRICE_M2 = { ruzomberok: 2150, liptovsky_mikulas: 2400, martin: 2300, dolny_kubin: 1950 };
 
 // Koeficienty
 const COEF = {
@@ -1187,280 +1120,193 @@ const state = {
   locationType: "mesto"  // "mesto" | "dedina"
 };
 
-// Live buyer counter animation
-let currentCount = 247;
-function animateBuyerCount() {
-  const el = document.getElementById("buyerCount");
-  const change = Math.random() > 0.5 ? 1 : -1;
-  currentCount = Math.max(220, Math.min(280, currentCount + change));
-  el.textContent = currentCount;
-}
-setInterval(animateBuyerCount, 4500);
+const $ = id => document.getElementById(id);
 
 // ============================================================
-// TYPE / ROOM / CONDITION selectors
+// VÝBER TLAČIDLAMI
 // ============================================================
-function selectType(btn) {
-  document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("selected"));
-  btn.classList.add("selected");
-  state.type = btn.dataset.val;
+const TOGGLES = { "type-btn": "type", "room-btn": "rooms", "cond-btn": "condition", "loc-btn": "locationType" };
+Object.entries(TOGGLES).forEach(([cls, key]) => {
+  const buttons = document.querySelectorAll("." + cls);
+  buttons.forEach(btn => btn.addEventListener("click", () => {
+    buttons.forEach(b => {
+      b.classList.toggle("selected", b === btn);
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+    state[key] = btn.dataset.val;
+    if (key === "type") showFields();
+  }));
+});
 
-  const isPozemok = state.type === "pozemok";
-  const isDom = state.type === "dom";
-  const isByt = state.type === "byt";
-
-  document.getElementById("roomsGroup").classList.toggle("hidden", isPozemok);
-  document.getElementById("areaGroup").classList.toggle("hidden", isPozemok);
-  document.getElementById("livingAreaGroup").classList.toggle("hidden", isPozemok);
-  document.getElementById("balconyGroup").classList.toggle("hidden", isPozemok);
-  document.getElementById("cellarGroup").classList.toggle("hidden", isPozemok);
-  document.getElementById("landGroup").classList.toggle("hidden", !isDom && !isPozemok);
-  document.getElementById("builtAreaGroup").classList.toggle("hidden", !isDom);
-  document.getElementById("floorGroup").classList.toggle("hidden", !isByt);
-  document.getElementById("liftGroup").classList.toggle("hidden", !isByt);
-  document.getElementById("orientationGroup").classList.toggle("hidden", !isByt);
-  document.getElementById("storeyGroup").classList.toggle("hidden", !isDom);
-  document.getElementById("ceilingGroup").classList.toggle("hidden", isPozemok);
-  document.getElementById("condGroup").classList.toggle("hidden", isPozemok);
-  document.getElementById("materialGroup").classList.toggle("hidden", isPozemok);
-}
-
-function selectRoom(btn) {
-  document.querySelectorAll(".room-btn").forEach(b => b.classList.remove("selected"));
-  btn.classList.add("selected");
-  state.rooms = btn.dataset.val;
-}
-
-function selectCond(btn) {
-  document.querySelectorAll(".cond-btn").forEach(b => b.classList.remove("selected"));
-  btn.classList.add("selected");
-  state.condition = btn.dataset.val;
-}
-
-function selectLocType(btn) {
-  document.querySelectorAll(".loc-btn").forEach(b => b.classList.remove("selected"));
-  btn.classList.add("selected");
-  state.locationType = btn.dataset.val;
+/** Pre každý typ nehnuteľnosti ukáže len otázky, ktoré sa ho týkajú. */
+const FIELDS_FOR = {
+  roomsGroup: ["byt", "dom"], areaGroup: ["byt", "dom"], livingAreaGroup: ["byt", "dom"], balconyGroup: ["byt", "dom"],
+  cellarGroup: ["byt", "dom"], ceilingGroup: ["byt", "dom"], condGroup: ["byt", "dom"], materialGroup: ["byt", "dom"],
+  yearGroup: ["byt", "dom"], energyGroup: ["byt", "dom"], insulationGroup: ["byt", "dom"], transportGroup: ["byt", "dom"],
+  floorGroup: ["byt"], liftGroup: ["byt"], orientationGroup: ["byt"],
+  landGroup: ["dom", "pozemok"], builtAreaGroup: ["dom"], storeyGroup: ["dom"]
+};
+function showFields() {
+  Object.entries(FIELDS_FOR).forEach(([id, types]) => $(id).classList.toggle("hidden", !types.includes(state.type)));
+  const land = state.type === "pozemok";
+  document.querySelector('[data-i18n="card3_title"]').textContent = t(land ? "card3_land" : "card3_title");
+  $("card3Sub").textContent = t(land ? "card3_land_sub" : "card3_sub");
 }
 
 // ============================================================
-// STEP NAVIGATION
+// CHYBY PRI POLIACH
+// ============================================================
+function setError(input, msg) {
+  let el = $(input.id + "Err");
+  if (!el) {
+    el = document.createElement("p");
+    el.className = "error-msg";
+    el.id = input.id + "Err";
+    input.closest(".form-group").appendChild(el);
+    input.setAttribute("aria-describedby", el.id);
+    input.addEventListener("input", () => setError(input, ""));
+  }
+  el.textContent = msg;
+  if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+}
+/** checks = [pole, je v poriadku, správa]; označí všetky chyby a prejde na prvú. */
+function validate(checks) {
+  checks.forEach(([input, ok, msg]) => setError(input, ok ? "" : msg));
+  const bad = checks.find(([, ok]) => !ok);
+  if (!bad) return true;
+  bad[0].focus({ preventScroll: true });
+  bad[0].closest(".form-group").scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" });
+  return false;
+}
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const num = id => parseFloat($(id).value) || 0;
+
+// ============================================================
+// VÝPOČET
 // ============================================================
 function goToStep2() {
-  const location = document.getElementById("location").value;
-  const area = parseFloat(document.getElementById("area").value);
   const type = state.type;
+  const land = type === "pozemok";
+  const area = num(land ? "landArea" : "area");
+  const ok = validate([
+    [$("location"), !!$("location").value, t("alert_select_location")],
+    land
+      ? [$("landArea"), area >= 50 && area <= 50000, t("alert_invalid_land")]
+      : [$("area"), area >= 10 && area <= 1000, t("alert_invalid_area")]
+  ]);
+  if (!ok) return;
 
-  if (!location) { alert(t("alert_select_location")); return; }
-
-  if (type !== "pozemok" && (!area || area < 10)) {
-    alert(t("alert_invalid_area")); return;
+  let pm2 = PRICE_M2[$("location").value] * COEF.type[type] * COEF.locationType[state.locationType] * COEF.encumbrance[$("encumbrance").value];
+  let countedArea = area;
+  if (!land) {
+    pm2 *= COEF.rooms[state.rooms] * COEF.condition[state.condition]
+      * COEF.yearBuilt[$("yearBuilt").value] * COEF.energyCert[$("energyCert").value]
+      * COEF.material[$("material").value] * COEF.insulation[$("insulation").value]
+      * COEF.ceilingHeight[$("ceilingHeight").value] * COEF.transport[$("transport").value];
+    if (type === "byt") pm2 *= COEF.floor[$("floor").value] * COEF.lift[$("lift").value] * COEF.orientation[$("orientation").value];
+    if (type === "dom") pm2 *= COEF.storeys[$("storeys").value];
+    // Balkón a pivnica majú nižšiu hodnotu ako obytná plocha.
+    countedArea += num("balconyArea") * 0.25 + num("cellarArea") * 0.15;
   }
-
-  // --- výpočet ---
-  const locData = PRICE_DATA[location];
-  let pricePerM2 = locData.base;
-  const locTypeCoef = COEF.locationType[state.locationType] || 1.0;
-
-  if (type === "pozemok") {
-    const landArea = parseFloat(document.getElementById("landArea").value) || 400;
-    const base = pricePerM2 * locTypeCoef;
-    const totalLow  = Math.round(landArea * base * 0.12 * 0.90 / 1000) * 1000;
-    const totalMid  = Math.round(landArea * base * 0.12 / 1000) * 1000;
-    const totalHigh = Math.round(landArea * base * 0.12 * 1.10 / 1000) * 1000;
-
-    showResult(totalMid, totalLow, totalHigh, Math.round(base * 0.12), locData, type, area || landArea);
-  } else {
-    const rooms       = state.rooms;
-    const cond        = state.condition;
-    const floor       = document.getElementById("floor")?.value || "1";
-    const year        = document.getElementById("yearBuilt").value;
-    const lift        = document.getElementById("lift")?.value || "no";
-    const storeys     = document.getElementById("storeys")?.value || "1";
-    const energy      = document.getElementById("energyCert").value;
-    const material    = document.getElementById("material")?.value || "tehla";
-    const insulation  = document.getElementById("insulation").value;
-    const orientation = document.getElementById("orientation")?.value || "average";
-    const ceiling     = document.getElementById("ceilingHeight").value;
-    const transport   = document.getElementById("transport").value;
-    const encumbrance = document.getElementById("encumbrance").value;
-
-    let coef = COEF.type[type]
-             * (COEF.rooms[rooms] || 1.0)
-             * COEF.condition[cond]
-             * (type === "byt" ? COEF.floor[floor] : 1.0)
-             * COEF.yearBuilt[year]
-             * (type === "byt" ? COEF.lift[lift] : 1.0)
-             * (type === "dom" ? COEF.storeys[storeys] : 1.0)
-             * locTypeCoef
-             * COEF.energyCert[energy]
-             * (type !== "pozemok" ? COEF.material[material] : 1.0)
-             * COEF.insulation[insulation]
-             * (type === "byt" ? COEF.orientation[orientation] : 1.0)
-             * COEF.ceilingHeight[ceiling]
-             * COEF.transport[transport]
-             * COEF.encumbrance[encumbrance];
-
-    const adjustedPriceM2 = pricePerM2 * coef;
-
-    // Príslušenstvo (balkón/loggia/pivnica) sa počíta so zníženou hodnotou
-    const balcony = parseFloat(document.getElementById("balconyArea")?.value) || 0;
-    const cellar  = parseFloat(document.getElementById("cellarArea")?.value) || 0;
-    const bonusArea = balcony * 0.25 + cellar * 0.15; // nižšia hodnota ako obytná plocha
-
-    const totalMid  = Math.round((area * adjustedPriceM2 + bonusArea * adjustedPriceM2) / 1000) * 1000;
-    const totalLow  = Math.round(totalMid * 0.93 / 1000) * 1000;
-    const totalHigh = Math.round(totalMid * 1.07 / 1000) * 1000;
-
-    showResult(totalMid, totalLow, totalHigh, Math.round(adjustedPriceM2), locData, type, area);
-  }
-
+  const round = v => Math.round(v / 1000) * 1000;
+  const spread = land ? 0.10 : 0.07;
+  const mid = countedArea * pm2;
+  showResult({ mid: round(mid), low: round(mid * (1 - spread)), high: round(mid * (1 + spread)), pm2: Math.round(pm2) });
   setStep(2);
+  if (window.gtag) gtag("event", "valuation_estimate", { property_type: type });
 }
 
-function showResult(mid, low, high, pm2, locData, type, area) {
-  document.getElementById("resultPrice").textContent = formatEur(mid);
-  if (window.moCount) moCount(document.getElementById("resultPrice"), 1600);
-  document.getElementById("resultRange").textContent = `${t("range_prefix")} ${formatEur(low)} – ${formatEur(high)}`;
-  document.getElementById("statPriceM2").textContent = `${pm2.toLocaleString("sk")}`;
-  document.getElementById("statDays").textContent = locData.avgDays;
-  document.getElementById("statDemand").textContent = t("demand_" + locData.demand);
-  document.getElementById("buyersLocal").textContent = locData.buyers;
-
-  // store for summary
-  state.calcResult = { mid, low, high, pm2, locData };
+function showResult(r) {
+  state.result = r;
+  $("resultPrice").textContent = formatEur(r.mid);
+  if (window.moCount) moCount($("resultPrice"), 1600);
+  $("resultRange").textContent = `${t("range_prefix")} ${formatEur(r.low)} – ${formatEur(r.high)}`;
+  $("statPriceM2").textContent = r.pm2.toLocaleString("sk-SK");
+  $("statTime").classList.toggle("hidden", state.type !== "byt");
+  $("landNote").classList.toggle("hidden", state.type !== "dom");
 }
 
-function goToStep3() {
-  setStep(3);
-}
-
-function goBack(to) {
-  setStep(to);
-}
+function goToStep3() { setStep(3); }
+function goBack(to) { setStep(to); }
 
 function setStep(n) {
-  [1,2,3,4].forEach(i => {
-    document.getElementById(`step${i}`).classList.toggle("hidden", i !== n);
+  [1, 2, 3, 4].forEach(i => $(`step${i}`).classList.toggle("hidden", i !== n));
+  [1, 2, 3].forEach(i => {
+    $(`dot${i}`).classList.toggle("done", i < n);
+    $(`dot${i}`).classList.toggle("active", i === n);
+    if ($(`line${i}`)) $(`line${i}`).classList.toggle("done", i < n);
   });
-
-  // dots
-  [1,2,3].forEach(i => {
-    const dot = document.getElementById(`dot${i}`);
-    const line = document.getElementById(`line${i}`);
-    dot.classList.remove("active","done");
-    if (line) line.classList.remove("done");
-    if (i < n) { dot.classList.add("done"); if (line) line.classList.add("done"); }
-    else if (i === n) dot.classList.add("active");
-  });
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  $("stepsNav").scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
+  // Čítačka obrazovky aj klávesnica pokračujú na začiatku nového kroku.
+  const head = $(`step${n}`).querySelector("h2, .result-label");
+  head.setAttribute("tabindex", "-1");
+  head.focus({ preventScroll: true });
 }
 
 // ============================================================
-// SUBMIT LEAD → Brevo
+// ODOSLANIE ŽIADOSTI
 // ============================================================
-async function submitLead() {
-  const name  = document.getElementById("leadName").value.trim();
-  const phone = document.getElementById("leadPhone").value.trim();
-  const email = document.getElementById("leadEmail").value.trim();
-  const errEl = document.getElementById("leadError");
+/** Vyplnené a viditeľné polia ako „popis: hodnota" v jazyku dict. */
+function describe(dict) {
+  const text = el => dict[el.dataset.i18n] || el.textContent.trim();
+  const lines = [];
+  document.querySelectorAll("#step1 .form-group").forEach(group => {
+    if (group.classList.contains("hidden")) return;
+    const label = text(group.querySelector("[data-i18n]"));
+    const input = group.querySelector("input, select");
+    const picked = group.querySelector("button.selected");
+    let value = "";
+    if (picked) value = picked.classList.contains("room-btn") ? picked.firstChild.textContent.trim() : text(picked.querySelector("[data-i18n]"));
+    else if (input.tagName === "SELECT") value = text(input.selectedOptions[0]);
+    else value = input.value;
+    if (value) lines.push(`${label}: ${value}`);
+  });
+  const r = state.result;
+  if (r) lines.push(`${dict.est}: ${formatEur(r.mid)} (${formatEur(r.low)} – ${formatEur(r.high)}), ${r.pm2.toLocaleString("sk-SK")} € / m²`);
+  return lines.join("\n");
+}
 
-  errEl.classList.add("hidden");
+$("leadForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("leadName").value.trim(), phone = $("leadPhone").value.trim(), email = $("leadEmail").value.trim();
+  $("leadError").textContent = "";
+  const ok = validate([
+    [$("leadName"), !!name, t("err_name")],
+    [$("leadPhone"), phone.replace(/\D/g, "").length >= 6, t("err_phone")],
+    [$("leadEmail"), /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), t("err_email")]
+  ]);
+  if (!ok) return;
 
-  if (!name)  { showError(t("err_name")); return; }
-  if (!phone) { showError(t("err_phone")); return; }
-  if (!email || !email.includes("@")) { showError(t("err_email")); return; }
-
-  const btn = document.getElementById("btnSubmit");
+  const btn = $("btnSubmit");
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span>' + t("sending");
-
-  // Zostavíme poznámku s parametrami
-  const location = document.getElementById("location").options[document.getElementById("location").selectedIndex]?.text || "";
-  const area     = document.getElementById("area").value;
-  const noteText = buildSummary(name, location, area);
-
+  let error = t("err_network");
   try {
     const res = await fetch("/api/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, phone, email, note: noteText })
+      body: JSON.stringify({ name, phone, email, note: describe(TRANSLATIONS.sk), lang: pageLang(), web: $("leadWeb").value })
     });
-
     const data = await res.json().catch(() => ({}));
     if (data.success) {
-      showSuccess(name, noteText);
-    } else {
-      showError(data.error || t("err_submit"));
-      btn.disabled = false;
-      btn.innerHTML = '<span data-i18n="btn_submit">' + t("btn_submit") + '</span>';
+      $("successName").textContent = name.split(" ")[0];
+      $("summaryText").textContent = describe(TRANSLATIONS[pageLang()]);
+      setStep(4);
+      if (window.gtag) gtag("event", "generate_lead", { source: "ocenenie", property_type: state.type });
+      return;
     }
-  } catch (e) {
-    showError(t("err_network"));
-    btn.disabled = false;
-    btn.innerHTML = '<span data-i18n="btn_submit">' + t("btn_submit") + '</span>';
-  }
-}
+    error = data.error || t("err_submit");
+  } catch (_) { /* bez spojenia ostane err_network */ }
+  $("leadError").textContent = error;
+  btn.disabled = false;
+  btn.textContent = t("btn_submit");
+});
 
-function showError(msg) {
-  const el = document.getElementById("leadError");
-  el.textContent = msg;
-  el.classList.remove("hidden");
-}
-
-function showSuccess(name, summary) {
-  document.getElementById("successName").textContent = name.split(" ")[0];
-  document.getElementById("summaryText").innerHTML = summary.replace(/\n/g, "<br>");
-  setStep(4);
-}
-
-function buildSummary(name, location, area) {
-  const typeLabels  = { byt:"Byt", dom:"Rodinný dom", pozemok:"Pozemok" };
-  const condLabels  = { novostavba:"Novostavba", po_rekonstrukcii:"Po rekonštrukcii", dobry:"Dobrý stav", na_rekonstrukciu:"Na rekonštrukciu" };
-  const matLabels   = { tehla:"Tehla", panel:"Panel", porobeton:"Pórobetón/Ytong", drevo:"Drevo/zrub", iné:"Iné" };
-  const encLabels   = { none:"Žiadne", mortgage:"Hypotéka", easement:"Vecné bremeno", lifetime:"Právo dožitia", multiple:"Viacero bremien" };
-  const transLabels = { very_good:"Do 5 min", good:"5–15 min", medium:"15–30 min", low:"30+ min" };
-  const r = state.calcResult || {};
-
-  const getVal = (id) => { const el = document.getElementById(id); return el ? el.value : ""; };
-  const getSelText = (id) => { const el = document.getElementById(id); return el ? (el.options[el.selectedIndex]?.text || "") : ""; };
-
-  const lines = [
-    `Meno: ${name}`,
-    `Typ: ${typeLabels[state.type] || state.type}`,
-    `Lokalita: ${location} (${state.locationType === "dedina" ? "Dedina/obec" : "Mesto"})`,
-  ];
-  if (area) lines.push(`Úžitková plocha: ${area} m²`);
-  const living = getVal("livingArea");
-  if (living) lines.push(`Obytná plocha: ${living} m²`);
-  const balcony = getVal("balconyArea");
-  if (balcony) lines.push(`Balkón/loggia/terasa: ${balcony} m²`);
-  const cellar = getVal("cellarArea");
-  if (cellar) lines.push(`Pivnica/kobka: ${cellar} m²`);
-  const land = getVal("landArea");
-  if (land) lines.push(`Pozemok: ${land} m²`);
-  if (state.type !== "pozemok") {
-    lines.push(`Izby: ${state.rooms}`);
-    lines.push(`Stav: ${condLabels[state.condition] || state.condition}`);
-    lines.push(`Rok výstavby: ${getSelText("yearBuilt")}`);
-    lines.push(`Energetický certifikát: ${getVal("energyCert")}`);
-    lines.push(`Materiál nosných stien: ${matLabels[getVal("material")] || getVal("material")}`);
-    lines.push(`Zateplenie: ${getSelText("insulation")}`);
-    lines.push(`Dostupnosť MHD: ${transLabels[getVal("transport")] || ""}`);
-  }
-  lines.push(`Ťarchy: ${encLabels[getVal("encumbrance")] || "Žiadne"}`);
-  if (r.mid) lines.push(`--- Odhad ceny: ${formatEur(r.mid)} (${formatEur(r.low)} – ${formatEur(r.high)})`);
-  if (r.pm2) lines.push(`Cena/m²: ${r.pm2.toLocaleString("sk")} €`);
-
-  return lines.join("\n");
-}
-
-// ============================================================
-// UTILS
-// ============================================================
 function formatEur(val) {
   return val.toLocaleString("sk-SK", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+}
+function pageLang() {
+  return (location.pathname.match(/^\/(en|ua|de)(?:\/|$)/) || [])[1] || "sk";
 }
 
 // ============================================================
@@ -1468,13 +1314,31 @@ function formatEur(val) {
 // ============================================================
 const TRANSLATIONS = {
   sk: {
-    nav_back: 'Späť na hlavnú',
+    hero_note: "Odhad uvidíte hneď. Presnejšiu cenu vám do 24 hodín osobne potvrdím, zadarmo.",
+    stat1_lbl: "€ / m²<br>podľa zadaných údajov",
+    stat2_val: "2 – 4",
+    stat2_lbl: "mesiace trvá obvyklý predaj<br>pri správnej cene",
+    next_title: "Čo online odhad nevidí",
+    next_text: "Skutočný stav, výhľad, susedov ani posledné predaje v okolí. Preto sa oplatí nechať si cenu potvrdiť skôr, než ju dáte do inzerátu.",
+    land_note: "Pri dome odhad nezahŕňa hodnotu väčšieho pozemku, tú doplním v presnom ocenení.",
+    btn_step2: "Chcem presnejšiu cenu →",
+    lead_title: "Presnejšie ocenenie zadarmo",
+    lead_sub: "Nechajte mi kontakt. Do 24 hodín sa ozvem s cenou, ktorá zohľadní stav nehnuteľnosti a predaje vo vašej lokalite.",
+    btn_submit: "Odoslať žiadosť →",
+    consent_text: "Údaje použijem iba na ocenenie a na to, aby som sa vám ozval. Viac v <a href=\"/ochrana-sukromia\">ochrane súkromia</a>.",
+    success_p: "Vaša žiadosť je odoslaná. Do 24 hodín sa vám ozvem s presnejšou cenou a potvrdenie nájdete aj v e-maile.",
+    alert_invalid_land: "Zadajte plochu pozemku, aspoň 50 m².",
+    card3_land: "Právny stav",
+    card3_land_sub: "Čo je zapísané na liste vlastníctva",
+    alert_select_location: "Vyberte najbližšie mesto.",
+    alert_invalid_area: "Zadajte úžitkovú plochu od 10 do 1 000 m².",
+    err_phone: "Zadajte platné telefónne číslo.",
+    est: "Online odhad",
     hero_badge: 'Bezplatné ocenenie',
     hero_h1_1: 'Zistite hodnotu',
     hero_h1_2: 'vašej',
     hero_h1_em: 'nehnuteľnosti',
     hero_sub: 'Okamžitý odhad trhovej ceny. Bez záväzkov, bez čakania.',
-    buyers_label: 'overených kupujúcich<br>čaká na ponuku vo vašej oblasti',
     card1_title: 'Základné údaje',
     card1_sub: 'Poloha a typ nehnuteľnosti',
     lbl_type: 'Typ nehnuteľnosti',
@@ -1546,43 +1410,45 @@ const TRANSLATIONS = {
     opt_enc_multiple: 'Viacero bremien',
     btn_step1: 'Vypočítať odhad ceny →',
     result_label: 'Odhadovaná trhová cena',
-    stat1_lbl: '€ / m²<br>v lokalite', stat2_lbl: 'priem. dní<br>predaja', stat3_lbl: 'dopyt<br>v oblasti',
-    buyers_highlight_suffix: 'overených kupujúcich',
-    buyers_highlight_p: 'aktívne hľadá nehnuteľnosť vo vašej lokalite práve teraz',
     btn_back: '← Späť',
-    btn_step2: 'Zobraziť kupujúcich →',
-    lead_title: 'Kontaktujte kupujúcich',
-    lead_sub: 'Zanechajte kontakt a ja vám do 24 hodín pošlem zoznam overených záujemcov spolu s podrobnou analýzou trhu vo vašej lokalite.',
     lbl_name: 'Meno a priezvisko',
     lbl_phone: 'Telefónne číslo',
     lbl_email: 'E-mailová adresa',
-    btn_submit: 'Odoslať a zobraziť kupujúcich →',
-    consent_text: 'Odoslaním súhlasíte so spracovaním osobných údajov v súlade s GDPR.<br>Údaje budú použité výlučne na účely sprostredkovania predaja nehnuteľnosti.',
     success_h2: 'Výborne,',
-    success_p: 'Vaša žiadosť bola odoslaná. Ozvem sa vám do 24 hodín so zoznamom overených kupujúcich a podrobnou analýzou ceny vo vašej lokalite.',
     summary_label: 'Súhrn vašej nehnuteľnosti',
-    float_wa: 'Napíšte na WhatsApp',
-    float_ph: 'Zavolať Radovanovi',
-    demand_stredny: 'Stredný',
-    demand_vysoky: 'Vysoký',
-    alert_select_location: 'Vyberte prosím lokalitu.',
-    alert_invalid_area: 'Zadajte platnú úžitkovú plochu.',
     range_prefix: 'Rozpätie:',
     err_name: 'Zadajte meno a priezvisko.',
-    err_phone: 'Zadajte telefónne číslo.',
     err_email: 'Zadajte platný e-mail.',
     sending: 'Odosiela sa...',
     err_submit: 'Nastala chyba pri odosielaní. Skúste to znova alebo volajte priamo.',
     err_network: 'Sieťová chyba. Skúste to prosím znova.',
   },
   en: {
-    nav_back: 'Back to home',
+    hero_note: "You see the estimate right away. I will personally confirm a more accurate price within 24 hours, for free.",
+    stat1_lbl: "€ / m²<br>based on your entries",
+    stat2_val: "2 – 4",
+    stat2_lbl: "months is a typical sale<br>at the right price",
+    next_title: "What an online estimate cannot see",
+    next_text: "The real condition, the view, the neighbours or recent sales nearby. That is why it pays to have the price confirmed before you advertise.",
+    land_note: "For a house, the estimate does not include the value of a larger plot. I will add it in the detailed valuation.",
+    btn_step2: "I want a more accurate price →",
+    lead_title: "A more accurate valuation for free",
+    lead_sub: "Leave me your contact details. Within 24 hours I will get back to you with a price that reflects the condition of the property and sales in your area.",
+    btn_submit: "Send the request →",
+    consent_text: "I will use the data only for the valuation and to get back to you. More in <a href=\"/ochrana-sukromia\">privacy</a>.",
+    success_p: "Your request has been sent. I will get back to you within 24 hours with a more accurate price, and you will also find a confirmation in your email.",
+    alert_invalid_land: "Enter the land area, at least 50 m².",
+    card3_land: "Legal status",
+    card3_land_sub: "What is recorded on the title deed",
+    alert_select_location: "Please choose the nearest town.",
+    alert_invalid_area: "Enter a usable floor area between 10 and 1,000 m².",
+    err_phone: "Please enter a valid phone number.",
+    est: "Online estimate",
     hero_badge: 'Free valuation',
     hero_h1_1: 'Find out the value',
     hero_h1_2: 'of your',
     hero_h1_em: 'property',
     hero_sub: 'Instant market price estimate. No obligation, no waiting.',
-    buyers_label: 'verified buyers<br>are waiting for an offer in your area',
     card1_title: 'Basic details',
     card1_sub: 'Location and property type',
     lbl_type: 'Property type',
@@ -1654,43 +1520,45 @@ const TRANSLATIONS = {
     opt_enc_multiple: 'Several encumbrances',
     btn_step1: 'Calculate the price estimate →',
     result_label: 'Estimated market price',
-    stat1_lbl: '€ / m²<br>in the area', stat2_lbl: 'avg. days<br>to sell', stat3_lbl: 'demand<br>in the area',
-    buyers_highlight_suffix: 'verified buyers',
-    buyers_highlight_p: 'are actively looking for a property in your area right now',
     btn_back: '← Back',
-    btn_step2: 'Show buyers →',
-    lead_title: 'Contact the buyers',
-    lead_sub: 'Leave your contact details and within 24 hours I’ll send you a list of verified prospects along with a detailed market analysis for your area.',
     lbl_name: 'Full name',
     lbl_phone: 'Phone number',
     lbl_email: 'Email address',
-    btn_submit: 'Submit and show buyers →',
-    consent_text: 'By submitting, you agree to the processing of personal data in accordance with GDPR.<br>The data will be used solely for the purpose of brokering the property sale.',
     success_h2: 'Great,',
-    success_p: 'Your request has been sent. I’ll get back to you within 24 hours with a list of verified buyers and a detailed price analysis for your area.',
     summary_label: 'Summary of your property',
-    float_wa: 'Message on WhatsApp',
-    float_ph: 'Call Radovan',
-    demand_stredny: 'Medium',
-    demand_vysoky: 'High',
-    alert_select_location: 'Please select a location.',
-    alert_invalid_area: 'Please enter a valid usable floor area.',
     range_prefix: 'Range:',
     err_name: 'Please enter your full name.',
-    err_phone: 'Please enter a phone number.',
     err_email: 'Please enter a valid email.',
     sending: 'Sending...',
     err_submit: 'Something went wrong while sending. Please try again or call directly.',
     err_network: 'Network error. Please try again.',
   },
   ua: {
-    nav_back: 'Назад на головну',
+    hero_note: "Оцінку ви побачите відразу. Точнішу ціну я особисто підтверджу протягом 24 годин, безкоштовно.",
+    stat1_lbl: "€ / м²<br>за введеними даними",
+    stat2_val: "2 – 4",
+    stat2_lbl: "місяці триває звичайний продаж<br>за правильної ціни",
+    next_title: "Чого не бачить онлайн-оцінка",
+    next_text: "Реального стану, виду, сусідів і останніх продажів поблизу. Тому варто підтвердити ціну до публікації оголошення.",
+    land_note: "Для будинку оцінка не включає вартість більшої ділянки, її я додам у точній оцінці.",
+    btn_step2: "Хочу точнішу ціну →",
+    lead_title: "Точніша оцінка безкоштовно",
+    lead_sub: "Залиште мені контакт. Протягом 24 годин я зв’яжуся з вами з ціною, яка враховує стан нерухомості та продажі у вашому районі.",
+    btn_submit: "Надіслати заявку →",
+    consent_text: "Дані використаю лише для оцінки та щоб зв’язатися з вами. Докладніше: <a href=\"/ochrana-sukromia\">конфіденційність</a>.",
+    success_p: "Вашу заявку надіслано. Протягом 24 годин я зв’яжуся з вами з точнішою ціною, а підтвердження знайдете і в електронній пошті.",
+    alert_invalid_land: "Введіть площу ділянки, щонайменше 50 м².",
+    card3_land: "Правовий стан",
+    card3_land_sub: "Що записано у реєстрі власності",
+    alert_select_location: "Оберіть найближче місто.",
+    alert_invalid_area: "Введіть корисну площу від 10 до 1 000 м².",
+    err_phone: "Введіть дійсний номер телефону.",
+    est: "Онлайн-оцінка",
     hero_badge: 'Безкоштовна оцінка',
     hero_h1_1: 'Дізнайтеся вартість',
     hero_h1_2: 'вашої',
     hero_h1_em: 'нерухомості',
     hero_sub: 'Миттєва оцінка ринкової ціни. Без зобов’язань, без очікування.',
-    buyers_label: 'перевірених покупців<br>чекають на пропозицію у вашому регіоні',
     card1_title: 'Основні дані',
     card1_sub: 'Розташування та тип нерухомості',
     lbl_type: 'Тип нерухомості',
@@ -1762,43 +1630,45 @@ const TRANSLATIONS = {
     opt_enc_multiple: 'Декілька обтяжень',
     btn_step1: 'Розрахувати оцінку ціни →',
     result_label: 'Орієнтовна ринкова ціна',
-    stat1_lbl: '€ / м²<br>у регіоні', stat2_lbl: 'сер. днів<br>продажу', stat3_lbl: 'попит<br>у регіоні',
-    buyers_highlight_suffix: 'перевірених покупців',
-    buyers_highlight_p: 'активно шукають нерухомість у вашому регіоні прямо зараз',
     btn_back: '← Назад',
-    btn_step2: 'Показати покупців →',
-    lead_title: 'Зв’яжіться з покупцями',
-    lead_sub: 'Залиште контакт, і протягом 24 годин я надішлю вам список перевірених покупців разом з детальним аналізом ринку у вашому регіоні.',
     lbl_name: 'Ім’я та прізвище',
     lbl_phone: 'Номер телефону',
     lbl_email: 'Електронна адреса',
-    btn_submit: 'Надіслати і показати покупців →',
-    consent_text: 'Надсилаючи форму, ви погоджуєтесь на обробку персональних даних відповідно до GDPR.<br>Дані будуть використані виключно для цілей посередництва у продажу нерухомості.',
     success_h2: 'Чудово,',
-    success_p: 'Вашу заявку надіслано. Я зв’яжуся з вами протягом 24 годин зі списком перевірених покупців та детальним аналізом ціни у вашому регіоні.',
     summary_label: 'Підсумок вашої нерухомості',
-    float_wa: 'Написати у WhatsApp',
-    float_ph: 'Зателефонувати Радовану',
-    demand_stredny: 'Середній',
-    demand_vysoky: 'Високий',
-    alert_select_location: 'Будь ласка, оберіть місцезнаходження.',
-    alert_invalid_area: 'Введіть дійсну корисну площу.',
     range_prefix: 'Діапазон:',
     err_name: 'Введіть ім’я та прізвище.',
-    err_phone: 'Введіть номер телефону.',
     err_email: 'Введіть дійсний email.',
     sending: 'Надсилається...',
     err_submit: 'Сталася помилка під час надсилання. Спробуйте ще раз або зателефонуйте напряму.',
     err_network: 'Помилка мережі. Спробуйте ще раз.',
   },
   de: {
-    nav_back: 'Zurück zur Startseite',
+    hero_note: "Die Schätzung sehen Sie sofort. Einen genaueren Preis bestätige ich Ihnen persönlich in 24 Stunden, kostenlos.",
+    stat1_lbl: "€ / m²<br>nach Ihren Angaben",
+    stat2_val: "2 – 4",
+    stat2_lbl: "Monate dauert ein üblicher Verkauf<br>beim richtigen Preis",
+    next_title: "Was die Online-Schätzung nicht sieht",
+    next_text: "Den tatsächlichen Zustand, die Aussicht, die Nachbarn und die letzten Verkäufe in der Umgebung. Deshalb lohnt es sich, den Preis vor dem Inserat bestätigen zu lassen.",
+    land_note: "Beim Haus enthält die Schätzung nicht den Wert eines größeren Grundstücks. Den ergänze ich in der genauen Bewertung.",
+    btn_step2: "Ich möchte einen genaueren Preis →",
+    lead_title: "Genauere Bewertung kostenlos",
+    lead_sub: "Hinterlassen Sie mir Ihren Kontakt. Innerhalb von 24 Stunden melde ich mich mit einem Preis, der den Zustand der Immobilie und die Verkäufe in Ihrer Umgebung berücksichtigt.",
+    btn_submit: "Anfrage senden →",
+    consent_text: "Die Daten verwende ich nur für die Bewertung und um mich bei Ihnen zu melden. Mehr im <a href=\"/ochrana-sukromia\">Datenschutz</a>.",
+    success_p: "Ihre Anfrage ist gesendet. Innerhalb von 24 Stunden melde ich mich mit einem genaueren Preis, eine Bestätigung finden Sie auch in Ihrer E-Mail.",
+    alert_invalid_land: "Geben Sie die Grundstücksfläche ein, mindestens 50 m².",
+    card3_land: "Rechtlicher Stand",
+    card3_land_sub: "Was im Grundbuch eingetragen ist",
+    alert_select_location: "Bitte wählen Sie die nächstgelegene Stadt.",
+    alert_invalid_area: "Geben Sie eine Nutzfläche zwischen 10 und 1.000 m² ein.",
+    err_phone: "Bitte geben Sie eine gültige Telefonnummer ein.",
+    est: "Online-Schätzung",
     hero_badge: 'Kostenlose Bewertung',
     hero_h1_1: 'Erfahren Sie den Wert',
     hero_h1_2: 'Ihrer',
     hero_h1_em: 'Immobilie',
     hero_sub: 'Sofortige Marktpreisschätzung. Unverbindlich, ohne Wartezeit.',
-    buyers_label: 'verifizierte Käufer<br>warten auf ein Angebot in Ihrer Region',
     card1_title: 'Grunddaten',
     card1_sub: 'Lage und Art der Immobilie',
     lbl_type: 'Immobilienart',
@@ -1870,30 +1740,14 @@ const TRANSLATIONS = {
     opt_enc_multiple: 'Mehrere Belastungen',
     btn_step1: 'Preisschätzung berechnen →',
     result_label: 'Geschätzter Marktpreis',
-    stat1_lbl: '€ / m²<br>in der Region', stat2_lbl: 'Ø Tage<br>bis Verkauf', stat3_lbl: 'Nachfrage<br>in der Region',
-    buyers_highlight_suffix: 'verifizierte Käufer',
-    buyers_highlight_p: 'suchen gerade aktiv eine Immobilie in Ihrer Region',
     btn_back: '← Zurück',
-    btn_step2: 'Käufer anzeigen →',
-    lead_title: 'Käufer kontaktieren',
-    lead_sub: 'Hinterlassen Sie Ihre Kontaktdaten und ich sende Ihnen innerhalb von 24 Stunden eine Liste verifizierter Interessenten zusammen mit einer detaillierten Marktanalyse für Ihre Region.',
     lbl_name: 'Vor- und Nachname',
     lbl_phone: 'Telefonnummer',
     lbl_email: 'E-Mail-Adresse',
-    btn_submit: 'Absenden und Käufer anzeigen →',
-    consent_text: 'Mit dem Absenden stimmen Sie der Verarbeitung personenbezogener Daten gemäß DSGVO zu.<br>Die Daten werden ausschließlich zur Vermittlung des Immobilienverkaufs verwendet.',
     success_h2: 'Ausgezeichnet,',
-    success_p: 'Ihre Anfrage wurde gesendet. Ich melde mich innerhalb von 24 Stunden mit einer Liste verifizierter Käufer und einer detaillierten Preisanalyse für Ihre Region.',
     summary_label: 'Zusammenfassung Ihrer Immobilie',
-    float_wa: 'Auf WhatsApp schreiben',
-    float_ph: 'Radovan anrufen',
-    demand_stredny: 'Mittel',
-    demand_vysoky: 'Hoch',
-    alert_select_location: 'Bitte wählen Sie einen Standort.',
-    alert_invalid_area: 'Bitte geben Sie eine gültige Nutzfläche ein.',
     range_prefix: 'Spanne:',
     err_name: 'Bitte geben Sie Ihren Vor- und Nachnamen ein.',
-    err_phone: 'Bitte geben Sie eine Telefonnummer ein.',
     err_email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
     sending: 'Wird gesendet...',
     err_submit: 'Beim Senden ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder rufen Sie direkt an.',

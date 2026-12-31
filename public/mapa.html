@@ -19,7 +19,6 @@
 <meta name="twitter:title" content="Mapa ponúk – Radovan Vaník"/>
 <meta name="twitter:description" content="Prehľad nehnuteľností Reality Najbývanie v regiónoch Liptovský Mikuláš, Ružomberok a Vrútky."/>
 <meta name="twitter:image" content="https://www.radovanvanik.com/og-image.jpg"/>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X4R17WCR42');window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-X4R17WCR42';s.async=true;document.head.appendChild(s);});</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--gold:#C8851F;--gold-mid:#E8A83A}
@@ -38,11 +37,6 @@ a{text-decoration:none;color:inherit}
 .map-header{padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-bottom:1px solid rgba(200,133,31,0.15)}
 .map-header-title{font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:0.2rem}
 .map-header-sub{font-size:0.87rem;color:rgba(255,255,255,0.72)}
-.map-legend{display:flex;gap:1.25rem}
-.leg{display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,0.8)}
-.leg-dot{width:10px;height:10px;border-radius:50%}
-.leg-dot.active{background:#C8851F;box-shadow:0 0 8px rgba(200,133,31,0.7)}
-.leg-dot.sold{background:rgba(255,255,255,0.4)}
 .map-wrap{position:relative;height:480px}
 @media(max-width:600px){.map-wrap{height:320px}}
 .map-wrap iframe{width:100%;height:100%;border:none;display:block}
@@ -56,7 +50,6 @@ a{text-decoration:none;color:inherit}
 .map-badge{position:absolute;top:1rem;right:1rem;z-index:20;background:rgba(10,10,10,0.92);border:1px solid rgba(200,133,31,0.45);border-radius:12px;padding:0.75rem 1.1rem;backdrop-filter:blur(12px);text-align:center}
 .map-badge-num{font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;font-size:1.8rem;font-weight:700;color:#C8851F;line-height:1}
 .map-badge-lbl{font-size:12px;color:rgba(255,255,255,0.8);margin-top:3px}
-.api-notice{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);z-index:20;background:rgba(10,10,10,0.88);border:1px solid rgba(200,133,31,0.25);border-radius:8px;padding:0.5rem 1rem;font-size:11px;color:rgba(200,133,31,0.55);backdrop-filter:blur(8px);white-space:nowrap}
 .map-footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1rem 1.25rem;background:#000;border-top:1px solid rgba(200,133,31,0.15);padding:2rem clamp(1.25rem,5vw,3rem);text-align:center}
 .map-footer-text{font-size:14px;color:rgba(255,255,255,0.72)}
 .map-cta{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(200,133,31,0.1);border:1px solid rgba(200,133,31,0.4);color:#E8A83A;padding:0.65rem 1.2rem;border-radius:8px;font-size:14px;font-weight:700;transition:all 0.2s}
@@ -75,13 +68,7 @@ a{text-decoration:none;color:inherit}
 .cta-bar-sub{font-size:0.95rem;color:rgba(255,255,255,0.8)}
 .cta-btns{display:flex;gap:0.75rem;flex-wrap:wrap}
 .btn-gold{background:var(--gold);color:#000;padding:0.7rem 1.4rem;border-radius:8px;font-size:0.85rem;font-weight:700;transition:background 0.2s,transform 0.15s}
-.floats{position:fixed;bottom:1.75rem;right:1.5rem;display:flex;flex-direction:column;align-items:flex-end;gap:0.75rem;z-index:300}
-.float-btn{display:flex;align-items:center;gap:0.6rem;padding:0.65rem 1.1rem;border-radius:999px;font-size:0.82rem;font-weight:700;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,0.35);transition:transform 0.2s,box-shadow 0.2s}
-.float-btn:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,0.4)}
-.float-wa{background:#25D366;color:#0a0a0a}
-.float-ph{background:var(--gold);color:#0a0a0a}
-.float-label{white-space:nowrap}
-@media(max-width:500px){.float-label{display:none}.float-btn.float-btn{padding:0.75rem;color:#fff}}
+
 .btn-gold:hover{background:var(--gold-mid);transform:translateY(-1px)}
 .btn-outline{background:transparent;border:1px solid rgba(200,133,31,0.35);color:var(--gold-mid);padding:0.7rem 1.2rem;border-radius:8px;font-size:0.85rem;font-weight:600;transition:all 0.2s}
 .btn-outline:hover{border-color:rgba(200,133,31,0.6);color:var(--gold-mid)}
@@ -93,6 +80,24 @@ body { touch-action: pan-y pinch-zoom; }
 .mf-btn.active{background:rgba(200,133,31,0.15);border-color:rgba(200,133,31,0.55);color:#E8A83A}
 .mf-count{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.66);border-radius:10px;padding:1px 7px;font-size:12px;font-weight:700}
 .mf-btn.active .mf-count{background:rgba(200,133,31,0.25);color:#E8A83A}
+/* farba ikony = farba značky na mape */
+[data-type="byt"] .icn{color:#7ab2e6}[data-type="dom"] .icn{color:#E8A030}[data-type="pozemok"] .icn{color:#6cc070}[data-type="chata"] .icn{color:#c09ade}[data-type="ostatne"] .icn{color:#b0b0b0}
+.map-off{position:absolute;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;padding:2rem;background:#111;text-align:center;color:rgba(255,255,255,0.82)}
+.map-off[hidden]{display:none}
+.offers-section{padding:1rem clamp(1.25rem,5vw,3rem) 1.5rem;max-width:1100px;margin:0 auto}
+.offers-section h2{font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;font-size:clamp(1.6rem,4vw,2.1rem);font-weight:700;line-height:1.15;margin-bottom:1rem}
+.offers{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0.9rem}
+.offer{display:flex;gap:0.9rem;padding:1.1rem;border:1px solid rgba(200,133,31,0.28);border-radius:14px;background:#0d0d0d;transition:border-color 0.2s}
+.offer[hidden]{display:none}
+.offer:hover{border-color:rgba(200,133,31,0.6)}
+.offer>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.offer-ico{font-size:1.35rem;line-height:1.2}
+.offer h3{font-size:0.98rem;font-weight:600;line-height:1.35;color:#fff}
+.offer p{margin:0.3rem 0 0.7rem;font-size:0.87rem;line-height:1.5;color:rgba(255,255,255,0.75)}
+.offer-links{display:flex;flex-wrap:wrap;gap:0.2rem 1.1rem;margin-top:auto}
+.offer-links button,.offer-links a{min-height:32px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:#E8A83A;font-weight:600;font-size:0.87rem;line-height:1.3;font-family:inherit;font-family:inherit;cursor:pointer}
+.offer-links button:hover,.offer-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.offer-links [data-offer][hidden]{display:none}
 </style>
 </head>
 <body>
@@ -112,25 +117,22 @@ body { touch-action: pan-y pinch-zoom; }
         <div class="map-header-title" data-i18n="map_title">Mapa ponúk - región Liptov &amp; Turiec</div>
         <div class="map-header-sub" data-i18n="map_sub">Od Liptovského Mikuláša po Vrútky</div>
       </div>
-      <div class="map-legend">
-        <div class="leg"><div class="leg-dot active"></div><span data-i18n="leg_active">Aktívna ponuka</span></div>
-        <div class="leg"><div class="leg-dot sold"></div><span data-i18n="leg_sold">Predané</span></div>
-      </div>
     </div>
-    <div class="map-filters">
-      <button class="mf-btn active" data-type="all"><span data-i18n="f_all">🗺️ Všetky</span> <span class="mf-count" id="cnt-all">18</span></button>
-      <button class="mf-btn" data-type="byt"><span data-i18n="f_byt">🏢 Byty</span> <span class="mf-count" id="cnt-byt">3</span></button>
-      <button class="mf-btn" data-type="dom"><span data-i18n="f_dom">🏠 Domy</span> <span class="mf-count" id="cnt-dom">7</span></button>
-      <button class="mf-btn" data-type="pozemok"><span data-i18n="f_pozemok">🌿 Pozemky</span> <span class="mf-count" id="cnt-pozemok">4</span></button>
-      <button class="mf-btn" data-type="chata"><span data-i18n="f_chata">🏡 Chaty</span> <span class="mf-count" id="cnt-chata">2</span></button>
-      <button class="mf-btn" data-type="ostatne"><span data-i18n="f_ostatne">🏭 Ostatné</span> <span class="mf-count" id="cnt-ostatne">2</span></button>
+    <div class="map-filters" role="group" aria-label="Typ nehnuteľnosti">
+      <button type="button" class="mf-btn active" data-type="all" aria-pressed="true"><span data-i18n="f_all">🗺️ Všetky</span> <span class="mf-count"></span></button>
+      <button type="button" class="mf-btn" data-type="byt" aria-pressed="false"><span data-i18n="f_byt">🏢 Byty</span> <span class="mf-count"></span></button>
+      <button type="button" class="mf-btn" data-type="dom" aria-pressed="false"><span data-i18n="f_dom">🏠 Domy</span> <span class="mf-count"></span></button>
+      <button type="button" class="mf-btn" data-type="pozemok" aria-pressed="false"><span data-i18n="f_pozemok">🌿 Pozemky</span> <span class="mf-count"></span></button>
+      <button type="button" class="mf-btn" data-type="chata" aria-pressed="false"><span data-i18n="f_chata">🏡 Chaty</span> <span class="mf-count"></span></button>
+      <button type="button" class="mf-btn" data-type="ostatne" aria-pressed="false"><span data-i18n="f_ostatne">🏭 Ostatné</span> <span class="mf-count"></span></button>
     </div>
     <div class="map-wrap">
       <div id="gmap" style="width:100%;height:100%;"></div>
+      <div class="map-off" id="mapOff" hidden><p data-i18n="map_off">Mapu sa nepodarilo načítať. Všetky ponuky nájdete v zozname pod ňou.</p></div>
       <div class="map-scanline"></div>
       <div class="map-corner tl"></div><div class="map-corner tr"></div>
       <div class="map-corner bl"></div><div class="map-corner br"></div>
-      <div class="map-badge"><div class="map-badge-num">19+</div><div class="map-badge-lbl" data-i18n="badge_lbl">Aktívnych ponúk</div></div>
+      <div class="map-badge" aria-live="polite"><div class="map-badge-num"></div><div class="map-badge-lbl" data-i18n="badge_lbl">Aktívnych ponúk</div></div>
     </div>
     <div class="map-footer">
       <span class="map-footer-text" data-i18n="map_footer_text">Ponuky Reality Najbývanie · aktualizácia priebežne</span>
@@ -139,10 +141,15 @@ body { touch-action: pan-y pinch-zoom; }
   </div>
 </div>
 
+<section class="offers-section" aria-labelledby="offersTitle">
+  <h2 id="offersTitle" data-i18n="list_title">Zoznam ponúk</h2>
+  <ul class="offers" id="offers"></ul>
+</section>
+
 <div class="info-section">
   <div class="info-grid">
-    <div class="info-card reveal"><div class="info-card-ico">📍</div><div class="info-card-title" data-i18n="info1_title">Región pôsobnosti</div><div class="info-card-text" data-i18n="info1_text">Od Liptovského Mikuláša cez Ružomberok až po Vrútky - vrátane okolitých obcí.</div></div>
-    <div class="info-card reveal"><div class="info-card-ico">🏠</div><div class="info-card-title" data-i18n="info2_title">Typy nehnuteľností</div><div class="info-card-text" data-i18n="info2_text">Byty, domy, pozemky, chaty, apartmány. Predaj aj kúpa - sprevádzam vás celým procesom.</div></div>
+    <div class="info-card reveal"><div class="info-card-ico">📍</div><div class="info-card-title" data-i18n="info1_title">Región pôsobnosti</div><div class="info-card-text" data-i18n="info1_text">Od Liptovského Mikuláša cez Ružomberok až po Vrútky, vrátane okolitých obcí.</div></div>
+    <div class="info-card reveal"><div class="info-card-ico">🏠</div><div class="info-card-title" data-i18n="info2_title">Typy nehnuteľností</div><div class="info-card-text" data-i18n="info2_text">Byty, domy, pozemky, chaty, apartmány. Pri predaji aj kúpe vás sprevádzam vás celým procesom.</div></div>
     <div class="info-card reveal"><div class="info-card-ico">📞</div><div class="info-card-title" data-i18n="info3_title">Osobná konzultácia</div><div class="info-card-text" data-i18n="info3_text">Záujem o konkrétnu nehnuteľnosť? Kontaktujte ma priamo - bez záväzkov a poplatkov vopred.</div></div>
   </div>
 </div>
@@ -150,7 +157,7 @@ body { touch-action: pan-y pinch-zoom; }
 <div class="cta-bar reveal">
   <div>
     <div class="cta-bar-title" data-i18n="cta_title">Hľadáte nehnuteľnosť v regióne?</div>
-    <div class="cta-bar-sub" data-i18n="cta_sub">Stiahni bezplatnú príručku alebo ma kontaktuj priamo.</div>
+    <div class="cta-bar-sub" data-i18n="cta_sub">Stiahnite si bezplatnú príručku alebo ma kontaktujte priamo.</div>
   </div>
   <div class="cta-btns">
     <a href="/#books" class="btn-gold" data-i18n="cta_book">Stiahnuť e-knihu zadarmo</a>
@@ -160,35 +167,18 @@ body { touch-action: pan-y pinch-zoom; }
 
 </main>
 
-<!-- FLOATING BUTTONS -->
-<div class="floats" aria-label="Rýchly kontakt">
-  <a href="https://wa.me/421948310950" target="_blank" rel="noopener" class="float-btn float-wa" aria-label="WhatsApp">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    <span class="float-label" data-i18n="float_wa">WhatsApp</span>
-  </a>
-  <a href="tel:+421948310950" class="float-btn float-ph" aria-label="Zavolať">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-    <span class="float-label" data-i18n="float_call">Zavolať</span>
-  </a>
-</div>
 
 <script src="/ponuky.js"></script>
 <script>
 
 const TRANSLATIONS = {
   sk: {
-    nav_home: 'Domov',
-    nav_books: 'E-knihy',
-    nav_about: 'O mne',
-    nav_map: 'Mapa ponúk',
-    nav_faq: 'FAQ',
-    nav_cta: 'Vybrať e-knihu →',
+    list_title: 'Zoznam ponúk',
+    map_off: 'Mapu sa nepodarilo načítať. Všetky ponuky nájdete v zozname pod ňou.',
     hero_h1: 'Mapa <em>ponúk</em>',
     hero_sub: 'Nehnuteľnosti v regióne Liptovský Mikuláš · Ružomberok · Vrútky a okolie',
     map_title: 'Mapa ponúk - región Liptov &amp; Turiec',
     map_sub: 'Od Liptovského Mikuláša po Vrútky',
-    leg_active: 'Aktívna ponuka',
-    leg_sold: 'Predané',
     f_all: '🗺️ Všetky',
     f_byt: '🏢 Byty',
     f_dom: '🏠 Domy',
@@ -199,30 +189,22 @@ const TRANSLATIONS = {
     map_footer_text: 'Ponuky Reality Najbývanie · aktualizácia priebežne',
     map_cta: 'Zobraziť všetky ponuky →',
     info1_title: 'Región pôsobnosti',
-    info1_text: 'Od Liptovského Mikuláša cez Ružomberok až po Vrútky - vrátane okolitých obcí.',
+    info1_text: 'Od Liptovského Mikuláša cez Ružomberok až po Vrútky, vrátane okolitých obcí.',
     info2_title: 'Typy nehnuteľností',
-    info2_text: 'Byty, domy, pozemky, chaty, apartmány. Predaj aj kúpa - sprevádzam vás celým procesom.',
+    info2_text: 'Byty, domy, pozemky, chaty, apartmány. Pri predaji aj kúpe vás sprevádzam vás celým procesom.',
     info3_title: 'Osobná konzultácia',
     info3_text: 'Záujem o konkrétnu nehnuteľnosť? Kontaktujte ma priamo - bez záväzkov a poplatkov vopred.',
     cta_title: 'Hľadáte nehnuteľnosť v regióne?',
-    cta_sub: 'Stiahni bezplatnú príručku alebo ma kontaktuj priamo.',
+    cta_sub: 'Stiahnite si bezplatnú príručku alebo ma kontaktujte priamo.',
     cta_book: 'Stiahnuť e-knihu zadarmo',
-    float_wa: 'WhatsApp',
-    float_call: 'Zavolať'
-  },
+},
   en: {
-    nav_home: 'Home',
-    nav_books: 'E-books',
-    nav_about: 'About',
-    nav_map: 'Listings map',
-    nav_faq: 'FAQ',
-    nav_cta: 'Choose an e-book →',
+    list_title: 'List of properties',
+    map_off: 'The map could not be loaded. All properties are in the list below.',
     hero_h1: 'Listings <em>map</em>',
     hero_sub: 'Properties in the Liptovský Mikuláš · Ružomberok · Vrútky region and surroundings',
     map_title: 'Listings map - Liptov &amp; Turiec region',
     map_sub: 'From Liptovský Mikuláš to Vrútky',
-    leg_active: 'Active listing',
-    leg_sold: 'Sold',
     f_all: '🗺️ All',
     f_byt: '🏢 Apartments',
     f_dom: '🏠 Houses',
@@ -241,22 +223,14 @@ const TRANSLATIONS = {
     cta_title: 'Looking for a property in the region?',
     cta_sub: 'Download the free guide or contact me directly.',
     cta_book: 'Download the e-book for free',
-    float_wa: 'WhatsApp',
-    float_call: 'Call'
-  },
+},
   ua: {
-    nav_home: 'Головна',
-    nav_books: 'Е-книги',
-    nav_about: 'Про мене',
-    nav_map: 'Карта пропозицій',
-    nav_faq: 'FAQ',
-    nav_cta: 'Вибрати е-книгу →',
+    list_title: 'Список пропозицій',
+    map_off: 'Карту не вдалося завантажити. Усі пропозиції є у списку нижче.',
     hero_h1: 'Карта <em>пропозицій</em>',
     hero_sub: 'Нерухомість у регіоні Липтовський Мікулаш · Ружомберок · Вруткы та околиці',
     map_title: 'Карта пропозицій - регіон Липтов &amp; Турець',
     map_sub: 'Від Липтовського Мікулаша до Вруток',
-    leg_active: 'Активна пропозиція',
-    leg_sold: 'Продано',
     f_all: '🗺️ Всі',
     f_byt: '🏢 Квартири',
     f_dom: '🏠 Будинки',
@@ -275,22 +249,14 @@ const TRANSLATIONS = {
     cta_title: 'Шукаєте нерухомість у регіоні?',
     cta_sub: 'Завантажте безкоштовний посібник або зв’яжіться зі мною напряму.',
     cta_book: 'Завантажити е-книгу безкоштовно',
-    float_wa: 'WhatsApp',
-    float_call: 'Подзвонити'
-  },
+},
   de: {
-    nav_home: 'Startseite',
-    nav_books: 'E-Books',
-    nav_about: 'Über mich',
-    nav_map: 'Angebotskarte',
-    nav_faq: 'FAQ',
-    nav_cta: 'E-Book wählen →',
+    list_title: 'Liste der Angebote',
+    map_off: 'Die Karte konnte nicht geladen werden. Alle Angebote finden Sie in der Liste darunter.',
     hero_h1: 'Angebots<em>karte</em>',
     hero_sub: 'Immobilien in der Region Liptovský Mikuláš · Ružomberok · Vrútky und Umgebung',
     map_title: 'Angebotskarte - Region Liptov &amp; Turiec',
     map_sub: 'Von Liptovský Mikuláš bis Vrútky',
-    leg_active: 'Aktives Angebot',
-    leg_sold: 'Verkauft',
     f_all: '🗺️ Alle',
     f_byt: '🏢 Wohnungen',
     f_dom: '🏠 Häuser',
@@ -309,9 +275,7 @@ const TRANSLATIONS = {
     cta_title: 'Suchen Sie eine Immobilie in der Region?',
     cta_sub: 'Laden Sie den kostenlosen Ratgeber herunter oder kontaktieren Sie mich direkt.',
     cta_book: 'E-Book kostenlos herunterladen',
-    float_wa: 'WhatsApp',
-    float_call: 'Anrufen'
-  }
+}
 };
 
 function t(key) {
@@ -375,16 +339,67 @@ function makePinSvg(c) {
   );
 }
 
-// Mapa je najťažšia časť stránky (asi 300 kB skriptov), preto začne až po zobrazení obsahu a keď je na obrazovke.
-function loadMap() {
-fetch('/api/maps-key')
-  .then(r => r.json())
-  .then(({ key }) => {
-    const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${key}&callback=initMap&language=sk`;
-    script.async = true;
-    document.head.appendChild(script);
+// ── Filtre: fungujú v zozname hneď, na mape po jej načítaní ──
+const filters = [...document.querySelectorAll('.mf-btn')];
+const offers = [...document.querySelectorAll('.offer')];
+const pins = [];          // značky v poradí PONUKY
+let map = null, infoWindow = null, activeType = 'all';
+
+function applyFilter(type) {
+  activeType = type;
+  filters.forEach(b => {
+    b.classList.toggle('active', b.dataset.type === type);
+    b.setAttribute('aria-pressed', String(b.dataset.type === type));
   });
+  let visible = 0;
+  offers.forEach(li => { li.hidden = type !== 'all' && li.dataset.type !== type; if (!li.hidden) visible++; });
+  pins.forEach((pin, i) => pin.setMap(offers[i].hidden ? null : map));
+  if (infoWindow) infoWindow.close();
+  document.querySelector('.map-badge-num').textContent = visible;
+}
+filters.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.type)));
+
+function openPin(i) {
+  const p = PONUKY[i];
+  const box = document.createElement('div');
+  box.style.cssText = 'color:#111;font:13px/1.5 Inter,sans-serif;max-width:220px';
+  const name = document.createElement('strong');
+  name.textContent = p.title;
+  box.append(name, document.createElement('br'), p.info);
+  infoWindow.setContent(box);
+  infoWindow.open({ map, anchor: pins[i], shouldFocus: false });
+}
+
+document.getElementById('offers').addEventListener('click', e => {
+  const btn = e.target.closest('[data-offer]');
+  if (!btn || !map) return;
+  const i = +btn.dataset.offer;
+  document.querySelector('.map-wrap').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  map.panTo(pins[i].getPosition());
+  map.setZoom(14);
+  openPin(i);
+});
+
+function mapFailed() {
+  document.getElementById('mapOff').hidden = false;
+  document.querySelectorAll('[data-offer]').forEach(b => { b.hidden = true; });
+}
+window.gm_authFailure = mapFailed; // volá Google, keď kľúč neplatí
+
+// Mapa je najťažšia časť stránky (asi 300 kB skriptov), preto začne až po zobrazení obsahu a keď je na obrazovke.
+const MAP_LANG = { ua: 'uk', en: 'en', de: 'de' };
+async function loadMap() {
+  try {
+    const res = await fetch('/api/maps-key');
+    if (!res.ok) throw new Error('maps-key ' + res.status);
+    const { key } = await res.json();
+    const lang = (location.pathname.match(/^\/(en|ua|de)(?:\/|$)/) || [])[1];
+    const script = document.createElement('script');
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${key}&callback=initMap&loading=async&language=${MAP_LANG[lang] || 'sk'}&region=SK`;
+    script.async = true;
+    script.onerror = mapFailed;
+    document.head.appendChild(script);
+  } catch (_) { mapFailed(); }
 }
 window.addEventListener('load', function () {
   const start = () => (window.requestIdleCallback || (f => setTimeout(f, 200)))(loadMap, { timeout: 1500 });
@@ -394,9 +409,11 @@ window.addEventListener('load', function () {
 });
 
 function initMap() {
-  const map = new google.maps.Map(document.getElementById('gmap'), {
+  map = new google.maps.Map(document.getElementById('gmap'), {
     center: { lat: 49.09, lng: 19.3 },
     zoom: 9,
+    streetViewControl: false,
+    mapTypeControl: false,
     styles: [
       { elementType: 'geometry', stylers: [{ color: '#1a1a1a' }] },
       { elementType: 'labels.text.fill', stylers: [{ color: '#C8851F' }] },
@@ -405,44 +422,22 @@ function initMap() {
       { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0d1b2a' }] }
     ]
   });
-
-  const infoWindow = new google.maps.InfoWindow();
-  const markersArr = [];
-
-  PONUKY.forEach(p => {
-    const c = PIN_COLORS[p.type] || PIN_COLORS.ostatne;
-    const pinSvg = makePinSvg(c);
-    const marker = new google.maps.Marker({
+  infoWindow = new google.maps.InfoWindow();
+  PONUKY.forEach((p, i) => {
+    const pin = new google.maps.Marker({
       position: { lat: p.lat, lng: p.lng },
       map,
       title: p.title,
       icon: {
-        url: 'data:image/svg+xml;charset=UTF-8,' + pinSvg,
+        url: 'data:image/svg+xml;charset=UTF-8,' + makePinSvg(PIN_COLORS[p.type] || PIN_COLORS.ostatne),
         scaledSize: new google.maps.Size(36, 46),
         anchor: new google.maps.Point(18, 46)
       }
     });
-    marker.addListener('click', () => {
-      infoWindow.setContent(`<div style="color:#000;font-family:Inter,sans-serif;font-size:13px;"><strong>${p.title}</strong><br>${p.info}</div>`);
-      infoWindow.open(map, marker);
-    });
-    markersArr.push({ marker, type: p.type });
+    pin.addListener('click', () => openPin(i));
+    pins.push(pin);
   });
-
-  document.querySelectorAll('.mf-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const filterType = btn.dataset.type;
-      document.querySelectorAll('.mf-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      let visible = 0;
-      markersArr.forEach(({ marker, type }) => {
-        const show = filterType === 'all' || type === filterType;
-        marker.setMap(show ? map : null);
-        if (show) visible++;
-      });
-      document.querySelector('.map-badge-num').textContent = visible + (filterType === 'all' ? '+' : '');
-    });
-  });
+  applyFilter(activeType); // filter mohol byť zvolený ešte pred načítaním mapy
 }
 </script>
 

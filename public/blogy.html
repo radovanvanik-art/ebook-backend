@@ -23,13 +23,6 @@
 <meta name="twitter:image" content="https://www.radovanvanik.com/og-image.jpg"/>
   <meta property="og:locale" content="sk_SK" />
 
-  <!-- Google Analytics -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-X4R17WCR42');window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-X4R17WCR42';s.async=true;document.head.appendChild(s);});
-  </script>
 
 
   <style>
@@ -754,20 +747,7 @@
     .featured-wrap::before { content: ''; position: absolute; inset: 0; border-radius: 20px; pointer-events: none; box-shadow: 0 0 48px rgba(200,133,31,0.18); animation: featured-pulse 4.5s ease-in-out infinite; }
     .featured-wrap[hidden] { display: none; }
 
-    /* ── FLOAT BUTTONS ── */
-    .floats { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 190; display: flex; flex-direction: column; gap: 0.65rem; align-items: flex-end; }
-    .float-btn {
-      width: 52px; height: 52px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      border: none; cursor: pointer; font-size: 1.35rem;
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
-      text-decoration: none;
-    }
-    .float-btn:hover { transform: translateY(-3px); }
-    .float-wa { background: #25D366; color: #fff; }
-    .float-ph { background: var(--gold); color: #fff; }
-    @media (max-width: 640px) { .floats { right: 0.9rem; bottom: 1rem; } .float-btn { width: 48px; height: 48px; } }
+                    
   </style>
 </head>
 <body>
@@ -858,13 +838,13 @@
   <!-- FILTER BAR -->
   <div class="filter-bar" role="navigation" aria-label="Kategórie">
     <div class="filter-inner">
-      <button class="filter-btn active" onclick="filterPosts('all', this)" data-i18n="filt_all">Všetky</button>
-      <button class="filter-btn" onclick="filterPosts('predaj', this)" data-i18n="filt_sale">Predaj</button>
-      <button class="filter-btn" onclick="filterPosts('kupа', this)" data-i18n="filt_buy">Kúpa</button>
-      <button class="filter-btn" onclick="filterPosts('dedicstvo', this)" data-i18n="filt_inherit">Dedičstvo</button>
-      <button class="filter-btn" onclick="filterPosts('rozvod', this)" data-i18n="filt_divorce">Rozvod</button>
-      <button class="filter-btn" onclick="filterPosts('exekucia', this)" data-i18n="filt_exec">Exekúcia</button>
-      <button class="filter-btn" onclick="filterPosts('trh', this)" data-i18n="filt_market">Trh & ceny</button>
+      <button type="button" class="filter-btn active" aria-pressed="true" onclick="filterPosts('all', this)" data-i18n="filt_all">Všetky</button>
+      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterPosts('predaj', this)" data-i18n="filt_sale">Predaj</button>
+      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterPosts('kupa', this)" data-i18n="filt_buy">Kúpa</button>
+      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterPosts('dedicstvo', this)" data-i18n="filt_inherit">Dedičstvo</button>
+      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterPosts('rozvod', this)" data-i18n="filt_divorce">Rozvod</button>
+      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterPosts('exekucia', this)" data-i18n="filt_exec">Exekúcia</button>
+      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterPosts('trh', this)" data-i18n="filt_market">Trh & ceny</button>
     </div>
   </div>
 
@@ -926,7 +906,7 @@
       <!-- BLOG GRID -->
       <div class="blog-grid" id="blogGrid">
 
-        <a href="/prvy-byt" class="blog-card reveal" data-category="kupа">
+        <a href="/prvy-byt" class="blog-card reveal" data-category="kupa">
           <div class="card-thumb">
             <div class="card-thumb-placeholder tp-kupa">
               <span class="card-thumb-icon">🔑</span>
@@ -1031,7 +1011,7 @@
           </div>
         </a>
 
-        <a href="/" class="blog-card reveal" data-category="trh">
+        <a href="/ocenenie-bytu" class="blog-card reveal" data-category="trh">
           <div class="card-thumb">
             <div class="card-thumb-placeholder tp-trh">
               <span class="card-thumb-icon">📊</span>
@@ -1047,7 +1027,7 @@
                 <span class="card-meta-dot"></span>
                 <span>2025</span>
               </div>
-              <span class="card-read-more" data-i18n="c6_cta">Domov →</span>
+              <span class="card-read-more" data-i18n="c6_cta">Ocenenie zadarmo →</span>
             </div>
           </div>
         </a>
@@ -1061,11 +1041,12 @@
         </div>
         <div class="cta-strip-actions">
           <form class="cta-email-form" onsubmit="ctaEmailSubmit(event)">
-            <input type="email" class="cta-email-input" id="ctaEmailInput" placeholder="váš@email.sk" required aria-label="Váš email">
+            <input type="email" class="cta-email-input" id="ctaEmailInput" placeholder="vas@email.sk" required aria-label="Váš email">
+            <div class="hp" aria-hidden="true"><input type="text" name="web" tabindex="-1" autocomplete="off"></div>
             <button type="submit" class="cta-email-btn" data-i18n="cta_strip_btn">Rezervovať ocenenie</button>
           </form>
-          <div class="cta-email-success" id="ctaSuccess" style="display:none" data-i18n="cta_strip_success">✅ Ďakujeme! Ozveme sa do 24 hodín.</div>
-          <div class="cta-email-success" id="ctaError" style="display:none;color:#ff6b6b" data-i18n="cta_strip_error">⚠️ Niečo sa nepodarilo. Skúste to znova alebo nám napíšte na WhatsApp.</div>
+          <div class="cta-email-success" id="ctaSuccess" role="status" style="display:none" data-i18n="cta_strip_success">✅ Ďakujeme! Ozvem sa do 24 hodín.</div>
+          <div class="cta-email-success" id="ctaError" role="alert" style="display:none;color:#ff6b6b" data-i18n="cta_strip_error">⚠️ Niečo sa nepodarilo. Skúste to znova alebo mi napíšte na WhatsApp.</div>
           <a href="tel:+421948310950" class="btn-gold">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
             <span data-i18n="cta_strip_call">Zavolať</span>
@@ -1079,16 +1060,6 @@
 
 </main>
 
-<!-- FLOAT BUTTONS -->
-<div class="floats" aria-label="Rýchly kontakt">
-  <a href="https://wa.me/421948310950?text=Dobrý%20deň%2C%20čítal%20som%20váš%20blog%20a%20rád%20by%20som%20sa%20poradiť."
-     class="float-btn float-wa" aria-label="WhatsApp" target="_blank" rel="noopener">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
-  <a href="tel:+421948310950" class="float-btn float-ph" aria-label="Zavolať Radovanovi">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-  </a>
-</div>
 
 <script>
   const TRANSLATIONS = {
@@ -1122,14 +1093,14 @@
       c5_excerpt: '„Predajú rýchlo a kúpia neskoro, mesiac spia u rodičov. Alebo kúpia rýchlo a predajú neskoro, dva mesiace platia dve hypotéky. Načasovanie nie je šťastie, je to plán..."',
       c6_cat: 'Trh & ceny', c6_title: 'Ceny nehnuteľností v Ružomberku 2025 – kde smerujeme?',
       c6_excerpt: '„Pred piatimi rokmi stál trojizbový byt v Ružomberku pod 90 000 eur. Dnes je to vyše 130 000. Nepomohla šikovnosť kupujúcich, zmenili sa úroky, inflácia a migrácia ľudí z väčších miest..."',
-      c6_cta: 'Domov →',
+      c6_cta: 'Ocenenie zadarmo →',
       cta_strip_title: 'Zdedili ste nehnuteľnosť?<br>Nechajte si ju oceniť.',
       cta_strip_btn: 'Rezervovať ocenenie',
       cta_strip_sending: 'Odosielam...',
-      cta_strip_success: '✅ Ďakujeme! Ozveme sa do 24 hodín.',
-      cta_strip_error: '⚠️ Niečo sa nepodarilo. Skúste to znova alebo nám napíšte na WhatsApp.',
+      cta_strip_success: '✅ Ďakujeme! Ozvem sa do 24 hodín.',
+      cta_strip_error: '⚠️ Niečo sa nepodarilo. Skúste to znova alebo mi napíšte na WhatsApp.',
       cta_strip_call: 'Zavolať',
-      email_placeholder: 'váš@email.sk'
+      email_placeholder: 'vas@email.sk'
     },
     en: {
       nav_home: 'Home', nav_about: 'About', nav_map: 'Listings map', nav_faq: 'FAQ', nav_blog: 'Blog',
@@ -1161,7 +1132,7 @@
       c5_excerpt: '"They sell fast and buy late, spend a month sleeping at their parents\'. Or they buy fast and sell late, pay two mortgages for two months. Timing isn\'t luck, it\'s a plan..."',
       c6_cat: 'Market & prices', c6_title: 'Property prices in Ružomberok 2025 – where are we headed?',
       c6_excerpt: '"Five years ago a three-room flat in Ružomberok cost under €90,000. Today it\'s over €130,000. It wasn\'t buyer skill that changed - it was interest rates, inflation and people migrating from bigger cities..."',
-      c6_cta: 'Home →',
+      c6_cta: 'Free valuation →',
       cta_strip_title: 'Inherited a property?<br>Get it valued.',
       cta_strip_btn: 'Book a valuation',
       cta_strip_sending: 'Sending...',
@@ -1200,7 +1171,7 @@
       c5_excerpt: '„Продають швидко і купують пізно, місяць сплять у батьків. Або купують швидко і продають пізно, два місяці платять дві іпотеки. Таймінг - це не удача, це план..."',
       c6_cat: 'Ринок і ціни', c6_title: 'Ціни на нерухомість у Ружомберку 2025 – куди прямуємо?',
       c6_excerpt: '„П’ять років тому трикімнатна квартира в Ружомберку коштувала менше 90 000 євро. Сьогодні це понад 130 000. Допомогла не вправність покупців - змінилися ставки, інфляція і міграція людей з більших міст..."',
-      c6_cta: 'Головна →',
+      c6_cta: 'Безкоштовна оцінка →',
       cta_strip_title: 'Успадкували нерухомість?<br>Дайте її оцінити.',
       cta_strip_btn: 'Забронювати оцінку',
       cta_strip_sending: 'Надсилаємо...',
@@ -1239,7 +1210,7 @@
       c5_excerpt: '„Sie verkaufen schnell und kaufen spät, schlafen einen Monat bei den Eltern. Oder sie kaufen schnell und verkaufen spät, zahlen zwei Monate lang zwei Hypotheken. Timing ist kein Glück, es ist ein Plan..."',
       c6_cat: 'Markt & Preise', c6_title: 'Immobilienpreise in Ružomberok 2025 – wohin geht die Reise?',
       c6_excerpt: '„Vor fünf Jahren kostete eine Dreizimmerwohnung in Ružomberok unter 90.000 Euro. Heute sind es über 130.000. Nicht das Geschick der Käufer half - Zinsen, Inflation und die Migration aus größeren Städten haben sich geändert..."',
-      c6_cta: 'Startseite →',
+      c6_cta: 'Kostenlose Bewertung →',
       cta_strip_title: 'Eine Immobilie geerbt?<br>Lassen Sie sie bewerten.',
       cta_strip_btn: 'Bewertung reservieren',
       cta_strip_sending: 'Wird gesendet...',
@@ -1301,8 +1272,10 @@
 
   function applyFilter(category, btn) {
     // Update buttons
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
 
     // Featured card
     const featured = document.querySelector('.featured-card');
@@ -1345,7 +1318,7 @@
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, bookType: 'blog-cta-dedicstvo' })
+        body: JSON.stringify({ email, bookType: 'blog-cta-dedicstvo', lang: (location.pathname.match(/^\/(en|ua|de)(?:\/|$)/) || [])[1] || 'sk', web: form.elements.web.value })
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error(data.error || 'Chyba servera');

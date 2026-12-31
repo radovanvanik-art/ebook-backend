@@ -136,9 +136,6 @@ footer.sf .sf-brand p a { text-decoration: underline; text-decoration-color: rgb
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* Na mobile je telefón stále v hlavičke; druhý by iba prekrýval text. */
-@media (max-width: 760px) { .floats .float-ph { display: none; } }
-
 /* iPhone pri poli s písmom menším než 16px stránku po ťuknutí priblíži a tá potom presahuje obrazovku. */
 @media (max-width: 1000px) and (pointer: coarse) {
   input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
@@ -171,7 +168,7 @@ footer.sf .sf-brand p a { text-decoration: underline; text-decoration-color: rgb
 .art-body .art-note { margin-top: 2.5rem; font-size: 0.93rem; color: #5C6470; }
 .art-body .art-cta { margin: 2.5rem 0; padding: clamp(1.5rem, 5vw, 2.25rem); border-radius: 14px; background: #0a0d14; color: rgba(255, 255, 255, 0.82); }
 .art-cta h2 { margin: 0 0 0.6rem; color: #fff; }
-.art-body .art-btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0.75rem 1.5rem; border-radius: 10px; background: var(--sh-gold); color: #0a0a0a; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+.art-body .art-btn { border: 0; font: inherit; cursor: pointer; display: inline-flex; align-items: center; min-height: 50px; padding: 0.75rem 1.5rem; border-radius: 10px; background: var(--sh-gold); color: #0a0a0a; font-weight: 600; text-decoration: none; transition: background 0.2s; }
 .art-body .art-btn:hover { background: var(--sh-gold-mid); }
 .art-body .art-tel { margin: 1.1rem 0 0; font-size: 0.95rem; }
 .art-body .art-tel a { color: var(--sh-gold-mid); white-space: nowrap; }
@@ -191,3 +188,43 @@ footer.sf .sf-brand p a { text-decoration: underline; text-decoration-color: rgb
 .art-teaser a { display: block; padding: 1.25rem 0; border-top: 1px solid rgba(140, 100, 30, 0.3); border-bottom: 1px solid rgba(140, 100, 30, 0.3); font-size: 1.1rem; font-weight: 600; line-height: 1.4; color: #0E1016; text-decoration: none; }
 .art-teaser a:hover { text-decoration: underline; }
 .art-teaser span { display: block; font-size: 0.87rem; font-weight: 400; color: #7a4a00; }
+
+/* ── Čiarové ikony (lib/icons.js) ── */
+.icn { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+/* ── Rýchly kontakt vpravo dole ── */
+.floats { position: fixed; right: max(1.25rem, env(safe-area-inset-right)); bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 190; display: flex; flex-direction: column; gap: 0.7rem; }
+.float-btn { position: relative; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; color: #fff; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); transition: transform 0.2s, box-shadow 0.2s; }
+.float-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42); }
+.float-wa { background: #25D366; }
+.float-ph { background: var(--sh-gold); }
+.float-btn svg { width: 22px; height: 22px; }
+.float-tip { position: absolute; right: 62px; padding: 0.35rem 0.7rem; border: 1px solid rgba(200, 133, 31, 0.35); border-radius: 6px; background: #0d0d0d; color: #fff; font: 500 0.78rem/1.4 'Inter', 'Inter nahrada', system-ui, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.float-btn:hover .float-tip, .float-btn:focus-visible .float-tip { opacity: 1; }
+@media (max-width: 760px) {
+  .floats { right: 0.9rem; bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .float-ph, .float-tip { display: none; } /* telefón je na mobile stále v hlavičke */
+}
+
+/* ── Súhlas s meraním návštevnosti (consent.js) ── */
+.cc { position: fixed; left: max(1.25rem, env(safe-area-inset-left)); bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 200; width: min(23rem, calc(100vw - 2.5rem)); padding: 1.25rem; border: 1px solid rgba(200, 133, 31, 0.4); border-radius: 14px; background: #0d0d0d; color: rgba(255, 255, 255, 0.82); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5); font: 400 0.87rem/1.55 'Inter', 'Inter nahrada', system-ui, sans-serif; }
+.cc[hidden] { display: none; }
+.cc h2 { margin: 0 0 0.4rem; font-family: 'Cormorant Garamond', 'Cormorant nahrada', serif; font-size: 1.35rem; font-weight: 700; line-height: 1.2; color: #fff; }
+.cc p { margin: 0; }
+.cc a { color: var(--sh-gold-mid); text-decoration: underline; text-underline-offset: 3px; }
+.cc-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1rem; }
+.cc-btns button { min-height: 44px; padding: 0.4rem 0.8rem; border: 1px solid var(--sh-gold); border-radius: 8px; background: rgba(200, 133, 31, 0.12); color: #fff; font-weight:600;font-size:0.87rem;line-height:1.2;font-family:inherit; font-family: inherit; cursor: pointer; transition: background 0.2s; }
+.cc-btns button:hover { background: rgba(200, 133, 31, 0.32); }
+.sh-open .cc { visibility: hidden; }
+@media (max-width: 640px) {
+  .cc { left: 0.75rem; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); width: auto; padding: 1rem; }
+  .cc-open .floats { visibility: hidden; }
+}
+footer.sf address { padding: 0.28rem 0; font-size: 0.87rem; font-style: normal; line-height: 1.45; color: rgba(255, 255, 255, 0.72); }
+.sf-legal { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+.sf-legal button { padding: 0; border: 0; background: none; color: rgba(255, 255, 255, 0.72); font: inherit; cursor: pointer; transition: color 0.2s; }
+.sf-legal button:hover { color: var(--sh-gold-mid); }
+
+/* ── Ochrana súkromia: rovnaký vzhľad ako články ── */
+.legal .art-body .art-wrap > h2:first-child { margin-top: 0; }
+.hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }

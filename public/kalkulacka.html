@@ -16,8 +16,6 @@
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:image" content="https://www.radovanvanik.com/og-image.jpg"/>
 <meta property="og:locale" content="sk_SK"/>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X4R17WCR42');window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-X4R17WCR42';s.async=true;document.head.appendChild(s);});</script>
-<link rel="preconnect" href="https://images.unsplash.com">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -74,14 +72,14 @@ a{text-decoration:none;color:inherit}
   pointer-events:none;z-index:0;
 }
 .kalk-section>*{position:relative;z-index:1;}
-.kalk-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
-@media(max-width:700px){.kalk-grid{grid-template-columns:1fr;}}
+.kalk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;}
+@media(max-width:700px){.kalk-grid{grid-template-columns:minmax(0,1fr);}}
 .kalk-panel{padding:2rem;border-radius:16px;background:#0d0d0d;border:1px solid rgba(200,133,31,0.45);}
 .kalk-panel-title{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold-mid);margin-bottom:1.5rem;}
 .kalk-slider-group{margin-bottom:1.5rem;}
 .kalk-slider-group:last-child{margin-bottom:0;}
 .kalk-slider-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
-.kalk-slider-label span{font-size:15px;font-weight:500;color:rgba(255,255,255,0.8);}
+.kalk-slider-label label{font-size:15px;font-weight:500;color:rgba(255,255,255,0.8);}
 .kalk-slider-label strong{font-size:18px;font-weight:600;color:var(--gold);}
 /* dráha je tenká, ale prst ju chytí v pásme 28px */
 .kalk-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:-12px 0;cursor:pointer;touch-action:pan-y;background:linear-gradient(to right,var(--gold) 0%,var(--gold) var(--kpct,50%),rgba(255,255,255,0.18) var(--kpct,50%),rgba(255,255,255,0.18) 100%) center/100% 4px no-repeat;}
@@ -91,11 +89,15 @@ a{text-decoration:none;color:inherit}
 .kalk-slider-range{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:rgba(255,255,255,0.6);letter-spacing:.5px;}
 .kalk-result-top{text-align:center;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(200,133,31,0.1);}
 .kalk-result-label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold-mid);margin-bottom:6px;}
-.kalk-result-amount{font-size:3rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:3px;}
+.kalk-result-amount{font-variant-numeric:tabular-nums;font-size:3rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:3px;}
 .kalk-result-per{font-size:13px;color:rgba(255,255,255,0.65);letter-spacing:.5px;}
 .kalk-rows{display:flex;flex-direction:column;gap:0;}
 .kalk-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(200,133,31,0.15);font-size:14px;}
 .kalk-row:last-child{border-bottom:none;}
+.kalk-row[hidden]{display:none;}
+.kalk-row.kalk-row--save span:last-child{color:var(--gold-mid);}
+.kalk-share{display:inline-flex;align-items:center;min-height:44px;margin-top:0.75rem;padding:0;border:0;background:none;color:var(--gold-mid);font-weight:600;font-size:14px;line-height:1.4;font-family:inherit;font-family:inherit;cursor:pointer;}
+.kalk-share:hover{text-decoration:underline;text-underline-offset:3px;}
 .kalk-row span:first-child{color:rgba(255,255,255,0.75);}
 .kalk-row span:last-child{font-weight:600;font-size:15px;color:#fff;}
 .kalk-progress{margin-top:1.25rem;}
@@ -123,8 +125,9 @@ a{text-decoration:none;color:inherit}
 .kalk-amort-toggle:hover{border-color:rgba(200,133,31,0.4);color:var(--gold);}
 .kalk-amort-toggle svg{transition:transform .3s;}
 .kalk-amort-toggle.kalk-open svg{transform:rotate(180deg);}
-.kalk-amort-table{margin-top:1.25rem;width:100%;border-collapse:collapse;display:none;}
-.kalk-amort-table.kalk-show{display:table;}
+.kalk-amort-wrap{margin-top:1.25rem;overflow-x:auto;}
+.kalk-amort-wrap[hidden]{display:none;}
+.kalk-amort-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
 .kalk-amort-table th{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gold-mid);text-align:left;padding:10px 12px;border-bottom:1px solid rgba(200,133,31,0.1);}
 .kalk-amort-table td{font-size:13px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.03);color:rgba(255,255,255,0.8);}
 .kalk-amort-table tr:hover td{background:rgba(200,133,31,0.03);}
@@ -144,14 +147,7 @@ a{text-decoration:none;color:inherit}
 }
 .kalk-cta-box a.cta-btn:hover{background:var(--gold-mid);transform:translateY(-2px)}
 
-/* FLOATS */
-.floats{position:fixed;bottom:1.75rem;right:1.5rem;display:flex;flex-direction:column;align-items:flex-end;gap:0.75rem;z-index:300}
-.float-btn{display:flex;align-items:center;gap:0.6rem;padding:0.65rem 1.1rem;border-radius:999px;font-size:0.82rem;font-weight:700;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,0.35);transition:transform 0.2s,box-shadow 0.2s}
-.float-btn:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,0.4)}
-.float-wa{background:#25D366;color:#0a0a0a}
-.float-ph{background:var(--gold);color:#0a0a0a}
-.float-label{white-space:nowrap}
-@media(max-width:500px){.float-label{display:none}.float-btn.float-btn{padding:0.75rem;color:#fff}}
+
 @media(max-width:480px){
   .page-hero{padding:80px 1.25rem 36px}
   .kalk-panel{padding:1.25rem 1rem}
@@ -190,35 +186,44 @@ a{text-decoration:none;color:inherit}
 
         <div class="kalk-slider-group">
           <div class="kalk-slider-label">
-            <span data-i18n="lbl_loan">Výška úveru</span>
+            <label for="loan" data-i18n="lbl_loan">Výška úveru</label>
             <strong id="loanVal">100 000 €</strong>
           </div>
-          <input type="range" id="loan" min="10000" max="500000" step="5000" value="100000" class="kalk-range" aria-label="Výška úveru">
+          <input type="range" id="loan" min="10000" max="500000" step="5000" value="100000" class="kalk-range">
           <div class="kalk-slider-range"><span>10 000 €</span><span>500 000 €</span></div>
         </div>
 
         <div class="kalk-slider-group">
           <div class="kalk-slider-label">
-            <span data-i18n="lbl_rate">Úroková sadzba</span>
-            <strong id="rateVal">3.5 %</strong>
+            <label for="rate" data-i18n="lbl_rate">Úroková sadzba</label>
+            <strong id="rateVal">3,5 %</strong>
           </div>
-          <input type="range" id="rate" min="0.5" max="10" step="0.1" value="3.5" class="kalk-range" aria-label="Úroková sadzba">
-          <div class="kalk-slider-range"><span>0.5 %</span><span>10 %</span></div>
+          <input type="range" id="rate" min="0.5" max="10" step="0.1" value="3.5" class="kalk-range">
+          <div class="kalk-slider-range"><span>0,5 %</span><span>10 %</span></div>
         </div>
 
         <div class="kalk-slider-group">
           <div class="kalk-slider-label">
-            <span data-i18n="lbl_years">Doba splácania</span>
+            <label for="years" data-i18n="lbl_years">Doba splácania</label>
             <strong id="yearsVal">25 rokov</strong>
           </div>
-          <input type="range" id="years" min="5" max="30" step="1" value="25" class="kalk-range" aria-label="Doba splácania">
+          <input type="range" id="years" min="5" max="30" step="1" value="25" class="kalk-range">
           <div class="kalk-slider-range"><span data-i18n="years_5">5 rokov</span><span data-i18n="years_30">30 rokov</span></div>
+        </div>
+
+        <div class="kalk-slider-group">
+          <div class="kalk-slider-label">
+            <label for="extra" data-i18n="lbl_extra">Mesačne navyše</label>
+            <strong id="extraVal">0 €</strong>
+          </div>
+          <input type="range" id="extra" min="0" max="500" step="10" value="0" class="kalk-range">
+          <div class="kalk-slider-range"><span>0 €</span><span>500 €</span></div>
         </div>
       </div>
 
       <!-- RESULTS -->
       <div class="kalk-panel kalk-result reveal">
-        <div class="kalk-result-top">
+        <div class="kalk-result-top" aria-live="polite">
           <div class="kalk-result-label" data-i18n="result_label">Mesačná splátka</div>
           <div class="kalk-result-amount" id="monthly">500 €</div>
           <div class="kalk-result-per" data-i18n="result_per">mesačne</div>
@@ -228,11 +233,14 @@ a{text-decoration:none;color:inherit}
           <div class="kalk-row"><span data-i18n="row_total">Celková suma</span><span id="resTotal">150 000 €</span></div>
           <div class="kalk-row"><span data-i18n="row_interest">Zaplatené úroky</span><span id="resInterest">50 000 €</span></div>
           <div class="kalk-row"><span data-i18n="row_payments">Počet splátok</span><span id="resPayments">300</span></div>
+          <div class="kalk-row kalk-row--save" id="rowSaved" hidden><span data-i18n="row_saved">Ušetríte na úrokoch</span><span id="resSaved"></span></div>
+          <div class="kalk-row kalk-row--save" id="rowSooner" hidden><span data-i18n="row_sooner">Splatené skôr o</span><span id="resSooner"></span></div>
         </div>
         <div class="kalk-progress">
           <div class="kalk-progress-labels"><span data-i18n="progress_principal">Istina</span><span data-i18n="progress_interest">Úroky</span></div>
           <div class="kalk-progress-bar"><div class="kalk-progress-fill" id="kalkBar" style="width:67%"></div></div>
         </div>
+        <button type="button" class="kalk-share" id="kalkShare" data-i18n="share">Skopírovať odkaz na výpočet</button>
       </div>
 
       <!-- DONUT -->
@@ -240,7 +248,7 @@ a{text-decoration:none;color:inherit}
         <div class="kalk-panel-title" data-i18n="chart_title">Rozloženie platieb</div>
         <div class="kalk-chart-flex">
           <div class="kalk-donut-wrap">
-            <canvas id="donut" width="200" height="200"></canvas>
+            <canvas id="donut" width="200" height="200" aria-hidden="true"></canvas>
             <div class="kalk-donut-center">
               <strong id="donutPct">67%</strong>
               <span data-i18n="donut_principal">istina</span>
@@ -268,12 +276,12 @@ a{text-decoration:none;color:inherit}
       <!-- AMORTIZATION -->
       <div class="kalk-panel kalk-amort reveal">
         <div class="kalk-panel-title" data-i18n="amort_title">Ročný prehľad splátok</div>
-        <button class="kalk-amort-toggle" id="amortToggle" onclick="toggleAmort()">
+        <button type="button" class="kalk-amort-toggle" id="amortToggle" aria-expanded="false" aria-controls="amortWrap">
           <span data-i18n="amort_show">Zobraziť tabuľku</span>
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:1.25rem">
-        <table class="kalk-amort-table" id="amortTable" style="margin-top:0">
+        <div id="amortWrap" class="kalk-amort-wrap" hidden>
+        <table class="kalk-amort-table" id="amortTable">
           <thead><tr>
             <th data-i18n="amort_year">Rok</th>
             <th data-i18n="amort_payment">Splátka / rok</th>
@@ -300,22 +308,17 @@ a{text-decoration:none;color:inherit}
 <!-- FOOTER -->
 </main>
 
-<!-- FLOATING BUTTONS -->
-<div class="floats" aria-label="Rýchly kontakt">
-  <a href="https://wa.me/421948310950" target="_blank" rel="noopener" class="float-btn float-wa" aria-label="WhatsApp">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    <span class="float-label">WhatsApp</span>
-  </a>
-  <a href="tel:+421948310950" class="float-btn float-ph" aria-label="Zavolať">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-    <span class="float-label" data-i18n="float_call">Zavolať</span>
-  </a>
-</div>
 
 <script>
 const TRANSLATIONS = {
   sk: {
-    nav_back: 'Späť na hlavnú',
+    lbl_extra: 'Mesačne navyše',
+    row_saved: 'Ušetríte na úrokoch',
+    row_sooner: 'Splatené skôr o',
+    unit_y: 'r.',
+    unit_m: 'mes.',
+    share: 'Skopírovať odkaz na výpočet',
+    share_done: 'Odkaz je skopírovaný',
     hero_eyebrow: 'Bezplatný nástroj',
     hero_h1: 'Hypotekárna <em>kalkulačka</em>',
     hero_sub: 'Nastavte si parametre a okamžite uvidíte mesačnú splátku, celkovú sumu aj pomer istiny a úrokov.',
@@ -349,11 +352,15 @@ const TRANSLATIONS = {
     amort_balance: 'Zostatok',
     cta_text: 'Potrebujete presné čísla pre konkrétnu banku?<br>Radovan Vaník vám bezplatne pomôže porovnať hypotekárne ponuky a vybrať tú najvýhodnejšiu.',
     cta_btn: '📞 Zavolať Radovanovi zadarmo',
-    float_wa: 'WhatsApp',
-    float_call: 'Zavolať'
-  },
+},
   en: {
-    nav_back: 'Back to homepage',
+    lbl_extra: 'Extra per month',
+    row_saved: 'Interest saved',
+    row_sooner: 'Paid off sooner by',
+    unit_y: 'yr',
+    unit_m: 'mo',
+    share: 'Copy a link to this calculation',
+    share_done: 'Link copied',
     hero_eyebrow: 'Free tool',
     hero_h1: 'Mortgage <em>calculator</em>',
     hero_sub: 'Set your parameters and instantly see the monthly payment, total amount and the principal-to-interest ratio.',
@@ -387,11 +394,15 @@ const TRANSLATIONS = {
     amort_balance: 'Balance',
     cta_text: 'Need exact figures for a specific bank?<br>Radovan Vaník will help you compare mortgage offers for free and pick the best one.',
     cta_btn: '📞 Call Radovan for free',
-    float_wa: 'WhatsApp',
-    float_call: 'Call'
-  },
+},
   ua: {
-    nav_back: 'Назад на головну',
+    lbl_extra: 'Додатково щомісяця',
+    row_saved: 'Заощадите на відсотках',
+    row_sooner: 'Погашено раніше на',
+    unit_y: 'р.',
+    unit_m: 'міс.',
+    share: 'Скопіювати посилання на розрахунок',
+    share_done: 'Посилання скопійовано',
     hero_eyebrow: 'Безкоштовний інструмент',
     hero_h1: 'Іпотечний <em>калькулятор</em>',
     hero_sub: 'Налаштуйте параметри та миттєво побачите щомісячний платіж, загальну суму та співвідношення тіла кредиту й відсотків.',
@@ -425,11 +436,15 @@ const TRANSLATIONS = {
     amort_balance: 'Залишок',
     cta_text: 'Потрібні точні цифри для конкретного банку?<br>Радован Ваник безкоштовно допоможе порівняти іпотечні пропозиції та вибрати найвигіднішу.',
     cta_btn: '📞 Зателефонувати Радовану безкоштовно',
-    float_wa: 'WhatsApp',
-    float_call: 'Зателефонувати'
-  },
+},
   de: {
-    nav_back: 'Zurück zur Startseite',
+    lbl_extra: 'Zusätzlich pro Monat',
+    row_saved: 'Gesparte Zinsen',
+    row_sooner: 'Früher abbezahlt um',
+    unit_y: 'J.',
+    unit_m: 'Mon.',
+    share: 'Link zur Berechnung kopieren',
+    share_done: 'Link kopiert',
     hero_eyebrow: 'Kostenloses Tool',
     hero_h1: 'Hypotheken<em>rechner</em>',
     hero_sub: 'Stellen Sie Ihre Parameter ein und sehen Sie sofort die monatliche Rate, den Gesamtbetrag und das Verhältnis von Tilgung zu Zinsen.',
@@ -463,9 +478,7 @@ const TRANSLATIONS = {
     amort_balance: 'Restschuld',
     cta_text: 'Brauchen Sie genaue Zahlen für eine bestimmte Bank?<br>Radovan Vaník hilft Ihnen kostenlos, Hypothekenangebote zu vergleichen und das beste auszuwählen.',
     cta_btn: '📞 Radovan kostenlos anrufen',
-    float_wa: 'WhatsApp',
-    float_call: 'Anrufen'
-  }
+}
 };
 
 function t(key) {
@@ -487,51 +500,68 @@ function setLang(lang){
     const b = document.getElementById('lang-' + l);
     if (b) b.classList.toggle('active', l === lang);
   });
-  const yearsEl = document.getElementById('years');
-  if (yearsEl) document.getElementById('yearsVal').textContent = yearsEl.value + ' ' + t('years_suffix');
-  const amortTable = document.getElementById('amortTable');
-  const amortBtn = document.getElementById('amortToggle');
-  if (amortTable && amortBtn) {
-    amortBtn.querySelector('span').textContent = amortTable.classList.contains('kalk-show')
-      ? t('amort_hide')
-      : t('amort_show');
-  }
 }
 
 (function(){
+  const $ = id => document.getElementById(id);
   const fmtK = v => Math.round(v).toLocaleString('sk') + ' €';
-  const loanEl = document.getElementById('loan');
-  const rateEl = document.getElementById('rate');
-  const yearsEl = document.getElementById('years');
+  const fmtPct = v => v.toLocaleString(document.documentElement.lang === 'en' ? 'en' : 'sk', { minimumFractionDigits: 1 }) + ' %';
+  const loanEl = $('loan'), rateEl = $('rate'), yearsEl = $('years'), extraEl = $('extra');
+  const INPUTS = [['uver', loanEl], ['urok', rateEl], ['roky', yearsEl], ['navyse', extraEl]];
 
-  function updateTrack(el) {
-    const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
-    el.style.setProperty('--kpct', pct + '%');
+  function show(input, label, text) {
+    label.textContent = text;
+    input.setAttribute('aria-valuetext', text);
+    input.style.setProperty('--kpct', ((input.value - input.min) / (input.max - input.min)) * 100 + '%');
+  }
+
+  /** Splácanie po mesiacoch; extra je suma nad rámec splátky. Vráti ročné súčty. */
+  function repay(loan, r, payment, extra) {
+    const years = [];
+    let balance = loan, months = 0, interest = 0;
+    while (balance > 0.005 && months < 600) {
+      if (months % 12 === 0) years.push({ p: 0, i: 0, balance: 0 });
+      const ip = balance * r;
+      const pp = Math.min(payment + extra - ip, balance);
+      balance -= pp; interest += ip; months++;
+      const y = years[years.length - 1];
+      y.p += pp; y.i += ip; y.balance = balance;
+    }
+    return { months, interest, years };
   }
 
   function kCalc() {
-    const L = +loanEl.value;
-    const r = +rateEl.value / 100 / 12;
-    const n = +yearsEl.value * 12;
-    document.getElementById('loanVal').textContent = fmtK(L);
-    document.getElementById('rateVal').textContent = (+rateEl.value).toFixed(1) + ' %';
-    document.getElementById('yearsVal').textContent = yearsEl.value + ' ' + t('years_suffix');
-    updateTrack(loanEl); updateTrack(rateEl); updateTrack(yearsEl);
-    const M = r > 0 ? L * (r * Math.pow(1+r,n)) / (Math.pow(1+r,n)-1) : L / n;
-    const total = M * n;
-    const interest = total - L;
+    const L = +loanEl.value, r = +rateEl.value / 100 / 12, n = +yearsEl.value * 12, extra = +extraEl.value;
+    show(loanEl, $('loanVal'), fmtK(L));
+    show(rateEl, $('rateVal'), fmtPct(+rateEl.value));
+    show(yearsEl, $('yearsVal'), yearsEl.value + ' ' + yearsWord(+yearsEl.value));
+    show(extraEl, $('extraVal'), fmtK(extra));
+    const M = L * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1); // úrok je vždy aspoň 0,5 %
+    const plan = repay(L, r, M, extra);
+    const total = L + plan.interest;
     const pctP = Math.round(L / total * 100);
-    document.getElementById('monthly').textContent = fmtK(M);
-    document.getElementById('resLoan').textContent = fmtK(L);
-    document.getElementById('resTotal').textContent = fmtK(total);
-    document.getElementById('resInterest').textContent = fmtK(interest);
-    document.getElementById('resPayments').textContent = n;
-    document.getElementById('kalkBar').style.width = pctP + '%';
-    document.getElementById('donutPct').textContent = pctP + '%';
-    document.getElementById('legendPrincipal').textContent = fmtK(L);
-    document.getElementById('legendInterest').textContent = fmtK(interest);
-    drawDonut(pctP / 100);
-    buildAmort(L, +rateEl.value / 100, +yearsEl.value, M);
+    $('monthly').textContent = fmtK(M + extra);
+    $('resLoan').textContent = $('legendPrincipal').textContent = fmtK(L);
+    $('resTotal').textContent = fmtK(total);
+    $('resInterest').textContent = $('legendInterest').textContent = fmtK(plan.interest);
+    $('resPayments').textContent = plan.months;
+    $('kalkBar').style.width = pctP + '%';
+    $('donutPct').textContent = pctP + ' %';
+    $('rowSaved').hidden = $('rowSooner').hidden = !extra;
+    if (extra) {
+      const less = n - plan.months;
+      $('resSaved').textContent = fmtK(M * n - L - plan.interest);
+      $('resSooner').textContent = [[Math.floor(less / 12), t('unit_y')], [less % 12, t('unit_m')]].filter(x => x[0]).map(x => x.join(' ')).join(' ') || '0 ' + t('unit_m');
+    }
+    drawDonut(L / total);
+    $('amortBody').innerHTML = plan.years.map((y, i) =>
+      `<tr><td>${i + 1}.</td><td>${fmtK(y.p + y.i)}</td><td>${fmtK(y.p)}</td><td>${fmtK(y.i)}</td><td>${fmtK(y.balance)}</td></tr>`).join('');
+  }
+
+  // Po ukrajinsky: 21 рік, 22 роки, 25 років. V ostatných jazykoch je od 5 rokov tvar rovnaký.
+  function yearsWord(v) {
+    if (document.documentElement.lang !== 'uk') return t('years_suffix');
+    return { one: 'рік', few: 'роки' }[new Intl.PluralRules('uk').select(v)] || 'років';
   }
 
   function drawDonut(pct) {
@@ -550,44 +580,32 @@ function setLang(lang){
     ctx.strokeStyle = '#C8851F'; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.stroke();
   }
 
-  function buildAmort(principal, annualRate, totalYears, monthlyPayment) {
-    const tbody = document.getElementById('amortBody');
-    tbody.innerHTML = '';
-    let balance = principal;
-    const mr = annualRate / 12;
-    for (let year = 1; year <= totalYears; year++) {
-      let yP = 0, yI = 0;
-      for (let m = 0; m < 12; m++) {
-        if (balance <= 0) break;
-        const ip = balance * mr;
-        const pp = Math.min(monthlyPayment - ip, balance);
-        yI += ip; yP += pp; balance -= pp;
-      }
-      if (balance < 0) balance = 0;
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${year}.</td><td>${fmtK(yP+yI)}</td><td>${fmtK(yP)}</td><td>${fmtK(yI)}</td><td>${fmtK(balance)}</td>`;
-      tbody.appendChild(tr);
-    }
-  }
+  $('amortToggle').addEventListener('click', () => {
+    const wrap = $('amortWrap'), btn = $('amortToggle');
+    wrap.hidden = !wrap.hidden;
+    btn.classList.toggle('kalk-open', !wrap.hidden);
+    btn.setAttribute('aria-expanded', String(!wrap.hidden));
+    btn.querySelector('span').textContent = t(wrap.hidden ? 'amort_show' : 'amort_hide');
+  });
 
-  window.toggleAmort = function() {
-    const table = document.getElementById('amortTable');
-    const btn = document.getElementById('amortToggle');
-    table.classList.toggle('kalk-show');
-    btn.classList.toggle('kalk-open');
-    btn.querySelector('span').textContent = table.classList.contains('kalk-show')
-      ? t('amort_hide')
-      : t('amort_show');
-  };
-
-  loanEl.addEventListener('input', kCalc);
-  rateEl.addEventListener('input', kCalc);
-  yearsEl.addEventListener('input', kCalc);
-  // Hodnoty nastavené v malej kalkulačke na úvodnej stránke
+  // Hodnoty sú v adrese: prenesú sa z úvodnej stránky a výpočet sa dá poslať ďalej.
+  const query = () => '?' + INPUTS.map(([key, el]) => key + '=' + el.value).join('&');
   const preset = new URLSearchParams(location.search);
-  [['uver', loanEl], ['urok', rateEl], ['roky', yearsEl]].forEach(([key, el]) => {
+  INPUTS.forEach(([key, el]) => {
     const v = parseFloat(preset.get(key));
     if (Number.isFinite(v)) el.value = v; // rozsah si stráži samotný posuvník
+    el.addEventListener('input', kCalc);
+    el.addEventListener('change', () => history.replaceState(history.state, '', query()));
+  });
+
+  const shareBtn = $('kalkShare');
+  shareBtn.addEventListener('click', async () => {
+    const url = location.origin + location.pathname + query();
+    try {
+      await navigator.clipboard.writeText(url);
+      shareBtn.textContent = t('share_done');
+      setTimeout(() => { shareBtn.textContent = t('share'); }, 2500);
+    } catch (_) { history.replaceState(history.state, '', query()); prompt(t('share'), url); }
   });
   kCalc();
 })();

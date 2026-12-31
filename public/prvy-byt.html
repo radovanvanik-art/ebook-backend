@@ -21,7 +21,6 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Book","name":"Váš prvý byt","author":{"@type":"Person","name":"Radovan Vaník"},"description":"Kompletný návod pre prvopoberateľov, ktorí kupujú svoju prvú nehnuteľnosť. Od stanovenia rozpočtu, cez výber lokality a bytu, hypotéku, obhliadky, až po podpis zmluvy a prevzatie kľúčov.","inLanguage":"sk","isAccessibleForFree":true,"url":"https://www.radovanvanik.com/prvy-byt"}
 </script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X4R17WCR42');window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-X4R17WCR42';s.async=true;document.head.appendChild(s);});</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -38,12 +37,6 @@ html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 body{font-family:'Inter', 'Inter nahrada',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{text-decoration:none;color:inherit}
-.floats{position:fixed;bottom:1.75rem;right:1.5rem;display:flex;flex-direction:column;align-items:flex-end;gap:0.75rem;z-index:300}
-.float-btn{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,0.25);transition:transform 0.2s,box-shadow 0.2s;position:relative}
-.float-btn:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
-.float-wa{background:#25D366}.float-ph{background:var(--gold)}
-.float-tip{position:absolute;right:62px;background:var(--dark);color:rgba(255,255,255,0.82);font-size:0.73rem;font-weight:500;padding:0.28rem 0.65rem;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s;font-family:inherit}
-.float-btn:hover .float-tip{opacity:1}
 html, body { overscroll-behavior-x: none; }
 body { touch-action: pan-y pinch-zoom; }
 </style>
@@ -197,6 +190,11 @@ body { touch-action: pan-y pinch-zoom; }
   margin-bottom:1rem;font-style:italic;
 }
 .form-success {display:none;text-align:center;padding:1rem 0}
+.form-success:focus {outline:none}
+.form-label {display:block;font-size:0.88rem;font-weight:600;margin-bottom:0.45rem}
+.form-note {font-size:0.82rem;line-height:1.5;color:var(--muted);margin-top:0.6rem}
+.form-note a,.form-again {color:#7d4f0c;text-decoration:underline;text-underline-offset:3px}
+.form-again {display:inline-flex;align-items:center;min-height:40px;font-weight:600}
 .form-success-icon {font-size:2.5rem;margin-bottom:0.75rem}
 .form-success h3 {font-family:'Cormorant Garamond', 'Cormorant nahrada',serif;font-size:1.3rem;font-weight:700;margin-bottom:0.4rem}
 .form-success p {font-size:0.95rem;color:var(--muted)}
@@ -326,7 +324,7 @@ body { touch-action: pan-y pinch-zoom; }
         </div>
         <div class="hero-sub-meta-item">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
-          <span data-i18n="meta_updated">Aktualizované 2025</span>
+          <span data-i18n="meta_updated">Aktualizované 2026</span>
         </div>
       </div>
     </div>
@@ -355,23 +353,26 @@ body { touch-action: pan-y pinch-zoom; }
         <div class="form-card-tag" data-i18n="form_card_tag">Prvá kúpa · Nový začiatok</div>
         <h2 class="form-h" data-i18n="form_h3">Stiahnuť zadarmo</h2>
         <div class="form-card-hook" data-i18n="form_hook">Pamätám si ten pocit – chcete vlastné bývanie, ale neviete, kde začať. Hypotéka, právnik, kataster, skryté vady... Každý vám radí niečo iné a vy sa bojíte urobiť chybu za desaťtisíce eur. Tento e-book je váš kompas.</div>
-        <div class="form-quote" data-i18n="form_quote">„Mal som pocit, že kupujem naslepo. Po prečítaní som presne vedel, čo robiť." - Klient, apríl 2025</div>
+        <div class="form-quote" data-i18n="form_quote">„Mal som pocit, že kupujem naslepo. Po prečítaní som presne vedel, čo robiť.“ - Klient, apríl 2025</div>
         <div class="form-card-lock">
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="2" y="5" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 5V3.5a2 2 0 0 1 4 0V5" stroke="currentColor" stroke-width="1.2"/></svg>
           <span data-i18n="form_lock">Vaše informácie sú v bezpečí. Diskrétnosť je prioritou.</span>
         </div>
-        <div id="form-wrap">
+        <form id="form-wrap" data-book="ebook-prvy-byt" novalidate>
+          <label class="form-label" for="email-input" data-i18n="form_label">Váš e-mail</label>
+          <div class="hp" aria-hidden="true"><input type="text" name="web" tabindex="-1" autocomplete="off"></div>
           <div class="form-row">
-            <input type="email" id="email-input" class="form-email" placeholder="tvoj@email.sk" autocomplete="email"/>
-            <button class="form-submit" id="submit-btn" onclick="handleDownload()" data-i18n="form_submit">Stiahnuť →</button>
+            <input type="email" id="email-input" class="form-email" placeholder="vas@email.sk" autocomplete="email" inputmode="email" required aria-describedby="err-el"/>
+            <button type="submit" class="form-submit" id="submit-btn" data-i18n="form_submit">Stiahnuť →</button>
           </div>
-          <p class="form-err" id="err-el"></p>
-          <p style="font-size:0.82rem;color:var(--muted);margin-top:0.6rem" data-i18n="form_spam">🔒 Žiadny spam. Odhlásenie kedykoľvek.</p>
-        </div>
-        <div class="form-success" id="success-wrap">
+          <p class="form-err" id="err-el" role="alert"></p>
+          <p class="form-note" data-i18n="form_spam">🔒 E-mail použijem len na zaslanie e-knihy a prípadný kontakt. <a href="/ochrana-sukromia">Ochrana súkromia</a></p>
+        </form>
+        <div class="form-success" id="success-wrap" tabindex="-1" role="status">
           <div class="form-success-icon">✅</div>
           <h3 data-i18n="form_success_title">Výborne! Sťahovanie začína.</h3>
-          <p data-i18n="form_success_p">Skontroluj svoju emailovú schránku - pošleme ti aj potvrdenie.</p>
+          <p data-i18n="form_success_p">E-kniha sa sťahuje. Odkaz na ňu vám príde aj e-mailom.</p>
+          <p><a id="download-link" class="form-again" href="/download/ebook-prvy-byt" download data-i18n="form_again">Stiahnuť znova</a></p>
           <a href="tel:+421948310950" class="form-success-cta">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
             <span data-i18n="form_success_cta">Zavolajte mi: +421 948 310 950</span>
@@ -470,32 +471,23 @@ body { touch-action: pan-y pinch-zoom; }
 </section>
 
 </main>
-<div class="floats" aria-label="Kontakt">
-  <a href="https://wa.me/421948310950?text=Dobrý%20deň%2C%20rád%20by%20som%20sa%20poradil%20ohľadom%20nehnuteľnosti."
-     class="float-btn float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <span class="float-tip" data-i18n="float_wa">Napíšte na WhatsApp</span>
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
-  <a href="tel:+421948310950" class="float-btn float-ph" aria-label="Zavolať">
-    <span class="float-tip" data-i18n="float_ph">Zavolať Radovanovi</span>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-  </a>
-</div>
 
 <script>
 const TRANSLATIONS = {
   sk: {
-    nav_cta_phone:'📞 Poradiť sa', float_wa:'Napíšte na WhatsApp', float_ph:'Zavolať Radovanovi', nav_dedicstvo:'Dedičstvo', nav_exekucia:'Exekúcia', nav_prvybyt:'Prvý byt', nav_retazovy:'Reťazový obchod', nav_rozvod:'Rozvod', nav_omne:'O mne', crumb_home:'Domov', crumb_eknihy:'E-knihy', meta_free:'Zadarmo · PDF', meta_updated:'Aktualizované 2025', meta_pages:'26 strán', meta_pages_word:'strán',
+    form_again:'Stiahnuť znova',
+    form_label:'Váš e-mail',
+    nav_cta_phone:'📞 Poradiť sa', nav_dedicstvo:'Dedičstvo', nav_exekucia:'Exekúcia', nav_prvybyt:'Prvý byt', nav_retazovy:'Reťazový obchod', nav_rozvod:'Rozvod', nav_omne:'O mne', crumb_home:'Domov', crumb_eknihy:'E-knihy', meta_free:'Zadarmo · PDF', meta_updated:'Aktualizované 2026', meta_pages:'26 strán', meta_pages_word:'strán',
     hero_tag:'✨ Prvá kúpa · Nový začiatok', hero_h1:'Váš prvý byt',
     hero_desc:'Kompletný návod pre prvopoberateľov, ktorí kupujú svoju prvú nehnuteľnosť. Od stanovenia rozpočtu, cez výber lokality a bytu, hypotéku, obhliadky, až po podpis zmluvy a prevzatie kľúčov.',
     form_card_tag:'Prvá kúpa · Nový začiatok', form_h3:'Stiahnuť zadarmo',
     form_hook:'Pamätám si ten pocit – chcete vlastné bývanie, ale neviete, kde začať. Hypotéka, právnik, kataster, skryté vady... Každý vám radí niečo iné a vy sa bojíte urobiť chybu za desaťtisíce eur. Tento e-book je váš kompas.',
     form_lock:'Vaše informácie sú v bezpečí. Diskrétnosť je prioritou.',
-    form_quote:'„Mal som pocit, že kupujem naslepo. Po prečítaní som presne vedel, čo robiť." - Klient, apríl 2025',
-    form_submit:'Stiahnuť →', form_sending:'Posielam…', form_spam:'🔒 Žiadny spam. Odhlásenie kedykoľvek.',
-    form_err_email:'Zadaj platný email.', form_err_server:'Nastala chyba. Skús to znova.',
+    form_quote:'„Mal som pocit, že kupujem naslepo. Po prečítaní som presne vedel, čo robiť.“ - Klient, apríl 2025',
+    form_submit:'Stiahnuť →', form_sending:'Posielam…', form_spam:'🔒 E-mail použijem len na zaslanie e-knihy a prípadný kontakt. <a href="/ochrana-sukromia">Ochrana súkromia</a>',
+    form_err_email:'Zadajte platný e-mail.', form_err_server:'Nastala chyba. Skúste to znova.',
     form_success_title:'Výborne! Sťahovanie začína.',
-    form_success_p:'Skontroluj svoju emailovú schránku - pošleme ti aj potvrdenie.',
+    form_success_p:'E-kniha sa sťahuje. Odkaz na ňu vám príde aj e-mailom.',
     form_success_cta:'Zavolajte mi: +421 948 310 950', form_success_note:'Konzultácia zadarmo · Online aj osobne',
     for_who_eyebrow:'Pre koho je táto e-kniha', for_who_p:'Pre každého, kto kupuje prvú nehnuteľnosť a nechce urobiť chybu za desaťtisíce eur.',
     chapters_eyebrow:'Čo sa dozviete', chapters_h2:'Obsah e-knihy', chapters_p:'Konkrétne témy, žiadna zbytočná teória.',
@@ -504,17 +496,19 @@ const TRANSLATIONS = {
     ob_ded_tag:'Dedičstvo · Zmätok, papierovačky', ob_ded_title:'Zdedili ste nehnuteľnosť?', ob_ded_pages:'20 strán', ob_exe_tag:'Dlhová kríza · Strach, naliehavosť', ob_exe_title:'Exekúcia na dverách', ob_exe_pages:'26 strán', ob_roz_tag:'Rozvod · Bolesť, nový začiatok', ob_roz_title:'Rozvod a predaj majetku', ob_roz_pages:'24 strán', ob_ret_tag:'Predaj + kúpa · Koordinácia', ob_ret_title:'Reťazový obchod', ob_ret_pages:'32 strán',
   },
   en: {
-    nav_cta_phone:'📞 Get Advice', float_wa:'Write on WhatsApp', float_ph:'Call Radovan', nav_dedicstvo:'Inheritance', nav_exekucia:'Enforcement', nav_prvybyt:'First home', nav_retazovy:'Chain transaction', nav_rozvod:'Divorce', nav_omne:'About me', crumb_home:'Home', crumb_eknihy:'E-books', meta_free:'Free · PDF', meta_updated:'Updated 2025', meta_pages:'26 pages', meta_pages_word:'pages',
+    form_again:'Download again',
+    form_label:'Your email',
+    nav_cta_phone:'📞 Get Advice', nav_dedicstvo:'Inheritance', nav_exekucia:'Enforcement', nav_prvybyt:'First home', nav_retazovy:'Chain transaction', nav_rozvod:'Divorce', nav_omne:'About me', crumb_home:'Home', crumb_eknihy:'E-books', meta_free:'Free · PDF', meta_updated:'Updated 2026', meta_pages:'26 pages', meta_pages_word:'pages',
     hero_tag:'✨ First purchase · New beginning', hero_h1:'Your first flat',
     hero_desc:'Complete guide for first-time buyers. From setting a budget, choosing a location and flat, mortgage, viewings, through to signing the contract and receiving the keys.',
     form_card_tag:'First purchase · New beginning', form_h3:'Download free',
     form_hook:'I remember that feeling – you want your own home but don\'t know where to start. Mortgage, solicitor, land registry, hidden defects... This e-book is your compass.',
     form_lock:'Your info is safe. Discretion is a priority.',
     form_quote:'„I felt like I was buying blind. After reading, I knew exactly what to do.“ - Client, April 2025',
-    form_submit:'Download →', form_sending:'Sending…', form_spam:'🔒 No spam. Unsubscribe anytime.',
+    form_submit:'Download →', form_sending:'Sending…', form_spam:'🔒 I only use your email to send the e-book and to get in touch if needed. <a href="/ochrana-sukromia">Privacy</a>',
     form_err_email:'Enter a valid email.', form_err_server:'An error occurred. Please try again.',
     form_success_title:'Great! Download starting.',
-    form_success_p:'Check your inbox - we\'ll also send a confirmation.',
+    form_success_p:'Your e-book is downloading. We will also email you the link.',
     form_success_cta:'Call me: +421 948 310 950', form_success_note:'Free consultation · Online or in person',
     for_who_eyebrow:'Who is this e-book for', for_who_p:'For anyone buying their first property who wants to avoid costly mistakes.',
     chapters_eyebrow:'What you\'ll learn', chapters_h2:'E-book contents', chapters_p:'Specific topics, no unnecessary theory.',
@@ -523,17 +517,19 @@ const TRANSLATIONS = {
     ob_ded_tag:'Inheritance · Confusion, paperwork', ob_ded_title:'Did you inherit a property?', ob_ded_pages:'20 pages', ob_exe_tag:'Debt crisis · Fear, urgency', ob_exe_title:'Bailiff at the door', ob_exe_pages:'26 pages', ob_roz_tag:'Divorce · Pain, new beginning', ob_roz_title:'Divorce and property sale', ob_roz_pages:'24 pages', ob_ret_tag:'Sale + purchase · Coordination', ob_ret_title:'Chain deal', ob_ret_pages:'32 pages',
   },
   ua: {
-    nav_cta_phone:'📞 Порадитися', float_wa:'Написати у WhatsApp', float_ph:'Подзвонити Радовану', nav_dedicstvo:'Спадщина', nav_exekucia:'Виконавче провадження', nav_prvybyt:'Перше житло', nav_retazovy:'Ланцюгова угода', nav_rozvod:'Розлучення', nav_omne:'Про мене', crumb_home:'Головна', crumb_eknihy:'Електронні книги', meta_free:'Безкоштовно · PDF', meta_updated:'Оновлено 2025', meta_pages:'26 сторінок', meta_pages_word:'сторінок',
+    form_again:'Завантажити ще раз',
+    form_label:'Ваш email',
+    nav_cta_phone:'📞 Порадитися', nav_dedicstvo:'Спадщина', nav_exekucia:'Виконавче провадження', nav_prvybyt:'Перше житло', nav_retazovy:'Ланцюгова угода', nav_rozvod:'Розлучення', nav_omne:'Про мене', crumb_home:'Головна', crumb_eknihy:'Електронні книги', meta_free:'Безкоштовно · PDF', meta_updated:'Оновлено 2026', meta_pages:'26 сторінок', meta_pages_word:'сторінок',
     hero_tag:'✨ Перша купівля · Новий початок', hero_h1:'Ваша перша квартира',
     hero_desc:'Повний посібник для тих, хто вперше купує нерухомість. Від визначення бюджету до підписання договору та отримання ключів.',
     form_card_tag:'Перша купівля · Новий початок', form_h3:'Завантажити безкоштовно',
     form_hook:'Памʼятаю це відчуття – хочеш власне житло, але не знаєш, з чого почати. Іпотека, юрист, кадастр, приховані дефекти... Ця е-книга - твій компас.',
     form_lock:'Ваші дані в безпеці. Конфіденційність - пріоритет.',
     form_quote:'„Я відчував, що купую наосліп. Після прочитання я точно знав, що робити." - Клієнт, квітень 2025',
-    form_submit:'Завантажити →', form_sending:'Надсилаю…', form_spam:'🔒 Жодного спаму. Відписатися будь-коли.',
+    form_submit:'Завантажити →', form_sending:'Надсилаю…', form_spam:'🔒 Email використаю лише для надсилання книги та можливого контакту. <a href="/ochrana-sukromia">Конфіденційність</a>',
     form_err_email:'Введіть дійсний email.', form_err_server:'Виникла помилка. Спробуйте ще раз.',
     form_success_title:'Чудово! Завантаження розпочинається.',
-    form_success_p:'Перевірте поштову скриньку - ми також надішлемо підтвердження.',
+    form_success_p:'Книга завантажується. Посилання на неї надійде також на email.',
     form_success_cta:'Подзвоніть мені: +421 948 310 950', form_success_note:'Консультація безкоштовно · Онлайн або особисто',
     for_who_eyebrow:'Для кого ця е-книга', for_who_p:'Для всіх, хто купує першу нерухомість і хоче уникнути помилок.',
     chapters_eyebrow:'Що ви дізнаєтесь', chapters_h2:'Зміст е-книги', chapters_p:'Конкретні теми, ніякої зайвої теорії.',
@@ -542,17 +538,19 @@ const TRANSLATIONS = {
     ob_ded_tag:'Спадщина · Нерозуміння, папери', ob_ded_title:'Ви успадкували нерухомість?', ob_ded_pages:'20 сторінок', ob_exe_tag:'Боргова криза · Страх, терміновість', ob_exe_title:'Виконавець біля дверей', ob_exe_pages:'26 сторінок', ob_roz_tag:'Розлучення · Біль, новий початок', ob_roz_title:'Розлучення та продаж майна', ob_roz_pages:'24 сторінки', ob_ret_tag:'Продаж + купівля · Координація', ob_ret_title:'Ланцюгова угода', ob_ret_pages:'32 сторінки',
   },
   de: {
-    nav_cta_phone:'📞 Beratung anfordern', float_wa:'WhatsApp schreiben', float_ph:'Radovan anrufen', nav_dedicstvo:'Erbschaft', nav_exekucia:'Zwangsvollstreckung', nav_prvybyt:'Erste Wohnung', nav_retazovy:'Kettengeschäft', nav_rozvod:'Scheidung', nav_omne:'Über mich', crumb_home:'Start', crumb_eknihy:'E-Books', meta_free:'Kostenlos · PDF', meta_updated:'Aktualisiert 2025', meta_pages:'26 Seiten', meta_pages_word:'Seiten',
+    form_again:'Erneut herunterladen',
+    form_label:'Ihre E-Mail',
+    nav_cta_phone:'📞 Beratung anfordern', nav_dedicstvo:'Erbschaft', nav_exekucia:'Zwangsvollstreckung', nav_prvybyt:'Erste Wohnung', nav_retazovy:'Kettengeschäft', nav_rozvod:'Scheidung', nav_omne:'Über mich', crumb_home:'Start', crumb_eknihy:'E-Books', meta_free:'Kostenlos · PDF', meta_updated:'Aktualisiert 2026', meta_pages:'26 Seiten', meta_pages_word:'Seiten',
     hero_tag:'✨ Erstkauf · Neuer Anfang', hero_h1:'Ihre erste Wohnung',
     hero_desc:'Vollständiger Leitfaden für Erstkäufer. Von der Budgetplanung bis zur Vertragsunterzeichnung und Schlüsselübergabe.',
     form_card_tag:'Erstkauf · Neuer Anfang', form_h3:'Kostenlos herunterladen',
     form_hook:'Ich erinnere mich an dieses Gefühl – Sie wollen eine eigene Wohnung, wissen aber nicht, wo anfangen. Dieses E-Book ist Ihr Kompass.',
     form_lock:'Ihre Daten sind sicher. Diskretion hat Priorität.',
     form_quote:'„Ich hatte das Gefühl, blind zu kaufen. Nach dem Lesen wusste ich genau, was zu tun ist.“ - Kunde, April 2025',
-    form_submit:'Herunterladen →', form_sending:'Wird gesendet…', form_spam:'🔒 Kein Spam. Jederzeit abmeldbar.',
-    form_err_email:'Bitte gültige E-Mail eingeben.', form_err_server:'Ein Fehler ist aufgetreten. Bitte erneut versuchen.',
+    form_submit:'Herunterladen →', form_sending:'Wird gesendet…', form_spam:'🔒 Ihre E-Mail nutze ich nur für den Versand des E-Books und eine mögliche Kontaktaufnahme. <a href="/ochrana-sukromia">Datenschutz</a>',
+    form_err_email:'Bitte geben Sie eine gültige E-Mail ein.', form_err_server:'Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.',
     form_success_title:'Prima! Download startet.',
-    form_success_p:'Prüfen Sie Ihren Posteingang - wir senden auch eine Bestätigung.',
+    form_success_p:'Das E-Book wird heruntergeladen. Den Link erhalten Sie auch per E-Mail.',
     form_success_cta:'Rufen Sie mich an: +421 948 310 950', form_success_note:'Kostenlose Beratung · Online oder persönlich',
     for_who_eyebrow:'Für wen ist dieses E-Book', for_who_p:'Für alle, die ihre erste Immobilie kaufen und Fehler vermeiden wollen.',
     chapters_eyebrow:'Was Sie lernen werden', chapters_h2:'E-Book Inhalt', chapters_p:'Konkrete Themen, keine unnötige Theorie.',
@@ -572,44 +570,7 @@ function setLang(lang){
   ['sk','en','ua','de'].forEach(l=>{const b=document.getElementById('lang-'+l);if(b)b.classList.toggle('active',l===lang)});
 }
 (function(){const s=(location.pathname.match(/^\/(en|ua|de)(?:\/|$)/)||[])[1] || localStorage.getItem('lang') || 'sk';if(s!=='sk')setLang(s);else['sk','en','ua','de'].forEach(l=>{const b=document.getElementById('lang-'+l);if(b)b.classList.toggle('active',l==='sk')})})();
-async function handleDownload() {
-  const emailEl = document.getElementById('email-input');
-  const btnEl   = document.getElementById('submit-btn');
-  const errEl   = document.getElementById('err-el');
-  const email   = emailEl.value.trim();
-  errEl.style.display = 'none';
-  emailEl.style.borderColor = '';
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    emailEl.style.borderColor = '#D94F3B';
-    errEl.textContent = t('form_err_email');
-    errEl.style.display = 'block';
-    emailEl.focus(); return;
-  }
-  btnEl.textContent = t('form_sending'); btnEl.disabled = true;
-  try {
-    const res = await fetch('/api/subscribe', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ email, bookType: 'ebook-prvy-byt' })
-    });
-    const data = await res.json();
-    if (res.ok && data.success) {
-      window.location.href = '/download/ebook-prvy-byt';
-      document.getElementById('form-wrap').style.display = 'none';
-      document.getElementById('success-wrap').style.display = 'block';
-      if (typeof gtag !== 'undefined') gtag('event','ebook_download',{ebook:'prvy-byt'});
-      return;
-    }
-    throw new Error(data.error || 'Chyba servera');
-  } catch(err) {
-    btnEl.textContent = t('form_submit'); btnEl.disabled = false;
-    emailEl.style.borderColor = '#D94F3B';
-    errEl.textContent = t('form_err_server');
-    errEl.style.display = 'block';
-  }
-}
-document.getElementById('email-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); handleDownload(); }
-});
 </script>
+<script src="/ebook-form.js"></script>
 </body>
 </html>
