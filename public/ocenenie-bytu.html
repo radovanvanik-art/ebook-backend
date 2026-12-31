@@ -1078,16 +1078,17 @@
 
 
 <script>
-// Orientačné ceny v €/m² podľa najbližšieho mesta, odhad pre rok 2026.
-const PRICE_M2 = { ruzomberok: 2150, liptovsky_mikulas: 2400, martin: 2300, dolny_kubin: 1950 };
+// Základ v €/m² pre nehnuteľnosť v dobrom stave v meste. Vychádza z mediánov ponukových cien v okresoch
+// (december 2026: realityradar.eu, realitymap.sk, pozemky.sk), znížených asi o 8 %, lebo predajné ceny bývajú nižšie.
+// Pri domoch a pozemkoch je v mediáne okresu veľa obcí, preto je základ pre mesto vyšší.
+const PRICE_M2 = {
+  byt: { ruzomberok: 2300, liptovsky_mikulas: 2800, martin: 2100, dolny_kubin: 2500 },
+  dom: { ruzomberok: 1750, liptovsky_mikulas: 1900, martin: 2100, dolny_kubin: 1900 },
+  pozemok: { ruzomberok: 120, liptovsky_mikulas: 120, martin: 85, dolny_kubin: 80 }
+};
 
 // Koeficienty
 const COEF = {
-  type: {
-    byt: 1.0,
-    dom: 1.15,
-    pozemok: 0.12
-  },
   rooms: { "1": 1.08, "2": 1.04, "3": 1.0, "4": 0.97, "5": 0.94 },
   condition: {
     novostavba: 1.20,
@@ -1196,7 +1197,7 @@ function goToStep2() {
   ]);
   if (!ok) return;
 
-  let pm2 = PRICE_M2[$("location").value] * COEF.type[type] * COEF.locationType[state.locationType] * COEF.encumbrance[$("encumbrance").value];
+  let pm2 = PRICE_M2[type][$("location").value] * COEF.locationType[state.locationType] * COEF.encumbrance[$("encumbrance").value];
   let countedArea = area;
   if (!land) {
     pm2 *= COEF.rooms[state.rooms] * COEF.condition[state.condition]
@@ -1209,7 +1210,7 @@ function goToStep2() {
     countedArea += num("balconyArea") * 0.25 + num("cellarArea") * 0.15;
   }
   const round = v => Math.round(v / 1000) * 1000;
-  const spread = land ? 0.10 : 0.07;
+  const spread = { byt: 0.08, dom: 0.15, pozemok: 0.20 }[type];
   const mid = countedArea * pm2;
   showResult({ mid: round(mid), low: round(mid * (1 - spread)), high: round(mid * (1 + spread)), pm2: Math.round(pm2) });
   setStep(2);
@@ -1223,7 +1224,8 @@ function showResult(r) {
   $("resultRange").textContent = `${t("range_prefix")} ${formatEur(r.low)} – ${formatEur(r.high)}`;
   $("statPriceM2").textContent = r.pm2.toLocaleString("sk-SK");
   $("statTime").classList.toggle("hidden", state.type !== "byt");
-  $("landNote").classList.toggle("hidden", state.type !== "dom");
+  $("landNote").classList.toggle("hidden", state.type === "byt");
+  $("landNote").textContent = t(state.type === "pozemok" ? "plot_note" : "land_note");
 }
 
 function goToStep3() { setStep(3); }
@@ -1320,6 +1322,7 @@ const TRANSLATIONS = {
     stat2_lbl: "mesiace trvá obvyklý predaj<br>pri správnej cene",
     next_title: "Čo online odhad nevidí",
     next_text: "Skutočný stav, výhľad, susedov ani posledné predaje v okolí. Preto sa oplatí nechať si cenu potvrdiť skôr, než ju dáte do inzerátu.",
+    plot_note: "Odhad platí pre stavebný pozemok. Záhrada, orná pôda alebo les majú výrazne nižšiu cenu.",
     land_note: "Pri dome odhad nezahŕňa hodnotu väčšieho pozemku, tú doplním v presnom ocenení.",
     btn_step2: "Chcem presnejšiu cenu →",
     lead_title: "Presnejšie ocenenie zadarmo",
@@ -1430,6 +1433,7 @@ const TRANSLATIONS = {
     stat2_lbl: "months is a typical sale<br>at the right price",
     next_title: "What an online estimate cannot see",
     next_text: "The real condition, the view, the neighbours or recent sales nearby. That is why it pays to have the price confirmed before you advertise.",
+    plot_note: "The estimate applies to building land. A garden, farmland or forest is worth considerably less.",
     land_note: "For a house, the estimate does not include the value of a larger plot. I will add it in the detailed valuation.",
     btn_step2: "I want a more accurate price →",
     lead_title: "A more accurate valuation for free",
@@ -1540,6 +1544,7 @@ const TRANSLATIONS = {
     stat2_lbl: "місяці триває звичайний продаж<br>за правильної ціни",
     next_title: "Чого не бачить онлайн-оцінка",
     next_text: "Реального стану, виду, сусідів і останніх продажів поблизу. Тому варто підтвердити ціну до публікації оголошення.",
+    plot_note: "Оцінка стосується ділянки під забудову. Сад, рілля або ліс коштують значно менше.",
     land_note: "Для будинку оцінка не включає вартість більшої ділянки, її я додам у точній оцінці.",
     btn_step2: "Хочу точнішу ціну →",
     lead_title: "Точніша оцінка безкоштовно",
@@ -1650,6 +1655,7 @@ const TRANSLATIONS = {
     stat2_lbl: "Monate dauert ein üblicher Verkauf<br>beim richtigen Preis",
     next_title: "Was die Online-Schätzung nicht sieht",
     next_text: "Den tatsächlichen Zustand, die Aussicht, die Nachbarn und die letzten Verkäufe in der Umgebung. Deshalb lohnt es sich, den Preis vor dem Inserat bestätigen zu lassen.",
+    plot_note: "Die Schätzung gilt für Bauland. Garten, Ackerland oder Wald haben einen deutlich niedrigeren Preis.",
     land_note: "Beim Haus enthält die Schätzung nicht den Wert eines größeren Grundstücks. Den ergänze ich in der genauen Bewertung.",
     btn_step2: "Ich möchte einen genaueren Preis →",
     lead_title: "Genauere Bewertung kostenlos",
