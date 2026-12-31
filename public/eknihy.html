@@ -16,7 +16,6 @@
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:image" content="https://www.radovanvanik.com/og-image.jpg"/>
 <meta property="og:locale" content="sk_SK"/>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X4R17WCR42');window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-X4R17WCR42';s.async=true;document.head.appendChild(s);});</script>
 <link rel="preconnect" href="https://images.unsplash.com">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -135,13 +134,6 @@ a{text-decoration:none;color:inherit}
   .bc-face-title{max-width:100%;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;font-size:0.85rem}
 }
 
-/* FLOATS */
-.floats{position:fixed;bottom:1.75rem;right:1.5rem;display:flex;flex-direction:column;align-items:flex-end;gap:0.75rem;z-index:300}
-.float-btn{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.25);transition:transform 0.2s,box-shadow 0.2s;position:relative}
-.float-btn:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
-.float-wa{background:#25D366}.float-ph{background:var(--gold)}
-.float-tip{position:absolute;right:62px;background:rgba(13,13,13,0.95);color:#fff;font-size:12px;font-weight:500;white-space:nowrap;padding:6px 12px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity 0.2s}
-.float-btn:hover .float-tip{opacity:1}
 @media(max-width:480px){
   .page-hero{padding:80px 1.25rem 36px}
   .books-wrap{padding:32px 1rem 48px}
@@ -156,8 +148,8 @@ a{text-decoration:none;color:inherit}
 <!-- HERO -->
 <div class="page-hero">
   <span class="eyebrow" data-i18n="hero_eyebrow">Bezplatné príručky</span>
-  <h1><span data-i18n="hero_h1_1">Vyber si svoju</span> <em data-i18n="hero_h1_em">e-knihu</em></h1>
-  <p data-i18n="hero_sub">Každá je zadarmo. Stačí zadať email a PDF ti príde okamžite.</p>
+  <h1><span data-i18n="hero_h1_1">Vyberte si svoju</span> <em data-i18n="hero_h1_em">e-knihu</em></h1>
+  <p data-i18n="hero_sub">Každá je zadarmo. Stačí zadať e-mail, PDF sa hneď stiahne a odkaz vám príde aj do schránky.</p>
 </div>
 
 <!-- BOOKS -->
@@ -270,27 +262,15 @@ a{text-decoration:none;color:inherit}
 <!-- FOOTER -->
 </main>
 
-<!-- FLOATING BUTTONS -->
-<div class="floats" aria-label="Kontakt">
-  <a href="https://wa.me/421948310950?text=Dobrý%20deň%2C%20rád%20by%20som%20sa%20poradil%20ohľadom%20nehnuteľnosti."
-     class="float-btn float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <span class="float-tip" data-i18n="float_wa">Napíšte na WhatsApp</span>
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
-  <a href="tel:+421948310950" class="float-btn float-ph" aria-label="Zavolať Radovanovi">
-    <span class="float-tip" data-i18n="float_ph">Zavolať Radovanovi</span>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-  </a>
-</div>
 
 <script>
 const TRANSLATIONS = {
   sk: {
     nav_back: 'Späť na hlavnú',
     hero_eyebrow: 'Bezplatné príručky',
-    hero_h1_1: 'Vyber si svoju',
+    hero_h1_1: 'Vyberte si svoju',
     hero_h1_em: 'e-knihu',
-    hero_sub: 'Každá je zadarmo. Stačí zadať email a PDF ti príde okamžite.',
+    hero_sub: 'Každá je zadarmo. Stačí zadať e-mail, PDF sa hneď stiahne a odkaz vám príde aj do schránky.',
     book_btn: 'Chcem tento plán zadarmo →',
     book1_tag: 'Prvá kúpa · Nový začiatok',
     book1_title: 'Váš prvý byt',
@@ -308,8 +288,6 @@ const TRANSLATIONS = {
     book5_tag: 'Predaj + kúpa · Koordinácia',
     book5_title: 'Reťazový obchod',
     book5_desc: 'Predávate byt s hypotékou a zároveň kupujete nový? Zladiť dve banky, dva katastre a dva predaje bez stresu - váš kompas krok za krokom.',
-    float_wa: 'Napíšte na WhatsApp',
-    float_ph: 'Zavolať Radovanovi',
   },
   en: {
     nav_back: 'Back to home',
@@ -334,8 +312,6 @@ const TRANSLATIONS = {
     book5_tag: 'Sell + buy · Coordination',
     book5_title: 'Chain transaction',
     book5_desc: "Selling a mortgaged property while buying a new one? Coordinate two banks, two land registries and two sales without stress - your compass, step by step.",
-    float_wa: 'Message on WhatsApp',
-    float_ph: 'Call Radovan',
   },
   ua: {
     nav_back: 'Назад на головну',
@@ -360,8 +336,6 @@ const TRANSLATIONS = {
     book5_tag: 'Продаж + купівля · Координація',
     book5_title: 'Ланцюгова угода',
     book5_desc: 'Продаєте квартиру з іпотекою і водночас купуєте нову? Узгодьте два банки, два кадастри та два продажі без стресу - ваш компас крок за кроком.',
-    float_wa: 'Написати у WhatsApp',
-    float_ph: 'Зателефонувати Радовану',
   },
   de: {
     nav_back: 'Zurück zur Startseite',
@@ -386,8 +360,6 @@ const TRANSLATIONS = {
     book5_tag: 'Verkauf + Kauf · Koordination',
     book5_title: 'Kettengeschäft',
     book5_desc: 'Verkaufen Sie eine Immobilie mit Hypothek und kaufen gleichzeitig eine neue? Koordinieren Sie zwei Banken, zwei Grundbücher und zwei Verkäufe ohne Stress - Ihr Kompass, Schritt für Schritt.',
-    float_wa: 'Auf WhatsApp schreiben',
-    float_ph: 'Radovan anrufen',
   },
 };
 function t(key) {
